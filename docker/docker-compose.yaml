@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      PGDATA: /data/postgres
+    volumes:
+       - postgres:/data/postgres
+    ports:
+      - "5432:5432"
+    networks:
+      - postgres
+  redis:
+    image: redis/redis-stack:7.2.0-v6
+    ports:
+      - "${REDIS_SERVER_PORT:-6379}:6379"
+      - "${REDIS_ENDPOINT_PORT:-8001}:8001"
+    healthcheck:
+      test: "bash -c 'redis-cli ping'"
+      retries: 5
+      interval: 10s
+    restart: always
+networks:
+  postgres:
+    driver: bridge
+volumes:
+    postgres:

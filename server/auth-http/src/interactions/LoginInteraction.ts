@@ -1,0 +1,64 @@
+import { BodyParams, Inject, Post } from "@tsed/common";
+import { Env } from "@tsed/core";
+import { Constant } from "@tsed/di";
+import { Interaction, OidcCtx } from "@tsed/oidc-provider";
+import { Name } from "@tsed/schema";
+import { Vite } from "@tsed/vite-ssr-plugin";
+import { AccountService } from "~/services";
+
+class LoginPayload {
+  email: string;
+  password: string;
+}
+
+@Interaction({
+  name: "login",
+  requestable: true,
+})
+@Name("Oidc")
+export class LoginInteraction {
+  @Constant("env")
+  env: Env;
+
+  @Inject()
+  accounts: AccountService;
+
+  $onCreate() {}
+
+  @Vite()
+  async $prompt(@OidcCtx() oidcCtx: OidcCtx) {
+    await oidcCtx.checkClientId();
+
+    return oidcCtx.interactionPrompt({
+      title: "Sign-in",
+      flash: false,
+    });
+  }
+
+  @Post("/login")
+  @Vite()
+  async submit(
+    @BodyParams() payload: LoginPayload,
+    @OidcCtx() oidcCtx: OidcCtx,
+  ) {
+    oidcCtx.checkInteractionName("login");
+
+    const account = await this.accounts.authenticate(payload.email);
+
+    if (!account) {
+      return oidcCtx.interactionPrompt({
+        params: {
+          login_hint: payload.email,
+        },
+        title: "Sign-in",
+        flash: "Invalid email or password.",
+      });
+    }
+
+    return oidcCtx.interactionFinished({
+      login: {
+        accountId: account.accountId,
+      },
+    });
+  }
+}

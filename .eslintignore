@@ -1,0 +1,10 @@
+# lingui
+**/locales/_build/
+**/locales/**/*.js
+**/dist/**/*
+**/node_modules
+**/resources
+**/*.js
+**/*.cjs
+**/migrations
+packages/types

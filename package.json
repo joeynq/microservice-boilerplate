@@ -4,13 +4,44 @@
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
-    "lint": "turbo lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\""
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "prepare": "husky install",
+    "migrate": "@cli migrate"
   },
   "devDependencies": {
+    "@commitlint/cli": "^18.4.3",
+    "@commitlint/config-conventional": "^18.4.3",
+    "@repo/cli": "*",
     "@repo/eslint-config": "*",
     "@repo/typescript-config": "*",
-    "prettier": "^3.1.0",
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/commit-analyzer": "^11.1.0",
+    "@semantic-release/exec": "^6.0.3",
+    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/gitlab": "^12.1.1",
+    "@semantic-release/release-notes-generator": "^12.1.0",
+    "@tsed/cli": "^4.6.4",
+    "@types/node": "^20.10.4",
+    "@typescript-eslint/eslint-plugin": "^6.13.2",
+    "@typescript-eslint/parser": "^6.13.2",
+    "commitlint": "^18.4.3",
+    "conventional-changelog-conventionalcommits": "^7.0.2",
+    "eslint": "^8.55.0",
+    "eslint-config-custom": "^0.0.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-formatter-gitlab": "^5.1.0",
+    "eslint-import-resolver-typescript": "^3.6.1",
+    "eslint-plugin-import": "^2.29.0",
+    "eslint-plugin-prettier": "^5.0.1",
+    "eslint-plugin-react-refresh": "^0.4.5",
+    "eslint-plugin-sonarjs": "^0.23.0",
+    "eslint-plugin-unused-imports": "^3.0.0",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.1.1",
+    "semantic-release": "^22.0.10",
+    "tslib": "^2.6.2",
     "turbo": "latest"
   },
   "engines": {
@@ -18,7 +49,9 @@
   },
   "packageManager": "npm@8.19.2",
   "workspaces": [
-    "apps/*",
-    "packages/*"
+    "client/*",
+    "server/*",
+    "domain/*",
+    "shared/*"
   ]
 }

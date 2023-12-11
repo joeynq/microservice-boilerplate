@@ -1,0 +1,38 @@
+{
+  "name": "@repo/cli",
+  "version": "1.0.0",
+  "description": "",
+  "source": "./src/index.ts",
+  "main": "./src/index.ts",
+  "type": "commonjs",
+  "bin": {
+    "@cli": "./src/bootstrap.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@mikro-orm/core": "^6.0.0-dev.237",
+    "@mikro-orm/migrations": "^6.0.0-dev.237",
+    "@mikro-orm/postgresql": "^6.0.0-dev.237",
+    "@types/node": "^20.5.0",
+    "@types/webpack-env": "^1.18.1",
+    "archiver": "^6.0.1",
+    "barrelsby": "^2.8.1",
+    "chalk": "4.1.2",
+    "commander": "^11.0.0",
+    "dotenv": "^16.0.3",
+    "promptly": "^3.2.0",
+    "reflect-metadata": "^0.1.13",
+    "rimraf": "^4.1.2",
+    "ts-import": "4.0.0-beta.10"
+  },
+  "devDependencies": {
+    "@types/archiver": "^5.3.3",
+    "@types/promptly": "^3.0.2",
+    "@types/signale": "^1.4.6"
+  }
+}

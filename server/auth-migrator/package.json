@@ -1,0 +1,33 @@
+{
+  "name": "@auth/migrator",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@domain/auth": "*",
+    "@domain/shared": "*",
+    "@mikro-orm/cli": "^6.0.0-dev.237",
+    "@mikro-orm/core": "^6.0.0-dev.237",
+    "@mikro-orm/migrations": "^6.0.0-dev.237",
+    "@mikro-orm/postgresql": "^6.0.0-dev.237",
+    "reflect-metadata": "^0.1.14",
+    "ts-node": "^10.9.1",
+    "tslib": "^2.6.2"
+  },
+  "devDependencies": {
+    "@repo/cli": "*",
+    "@types/node": "^20.10.3",
+    "typescript": "^5.3.2"
+  },
+  "mikro-orm": {
+    "useTsNode": true,
+    "configPaths": [
+      "./src/config.ts"
+    ]
+  }
+}
