@@ -3,13 +3,13 @@ import { Model } from "./Model";
 import { Data } from "./Data";
 
 @Entity()
-class ReplayDetectionData extends Data {}
+class ReplayDetectionData extends Data {
+  @Property()
+  kind!: "ReplayDetection";
+}
 
 @Entity({ discriminatorValue: "ReplayDetection" })
 export class ReplayDetection extends Model {
-  @Property()
-  kind = "ReplayDetection";
-
   @OneToOne(() => ReplayDetectionData)
   data!: ReplayDetectionData;
 }

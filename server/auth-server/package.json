@@ -9,7 +9,7 @@
     "start:prod": "cross-env NODE_ENV=production node dist/index.js"
   },
   "dependencies": {
-    "@auth/http": "*",
+    "@auth/http": "workspace:*",
     "@tsed/adapters": "^7.52.0",
     "@tsed/ajv": "^7.52.0",
     "@tsed/common": "^7.52.0",

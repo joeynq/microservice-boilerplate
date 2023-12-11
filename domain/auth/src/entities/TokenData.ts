@@ -1,15 +1,14 @@
-import { Entity, Enum, ManyToOne, Property, type Ref } from "@mikro-orm/core";
-import { Data } from "./Data";
+import { Entity, ManyToOne, Property, type Ref } from "@mikro-orm/core";
 import { Account } from "./Account";
 import { Client } from "./Client";
+import { Data } from "./Data";
 
 @Entity({
   discriminatorColumn: "kind",
   abstract: true,
 })
 export abstract class TokenData extends Data {
-  @Enum()
-  kind!:
+  abstract kind:
     | "AccessToken"
     | "AuthorizationCode"
     | "RefreshToken"

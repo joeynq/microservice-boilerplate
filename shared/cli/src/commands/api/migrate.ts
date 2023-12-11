@@ -1,30 +1,41 @@
-import { MikroORM, Options } from "@mikro-orm/core";
+import { MikroORM } from "@mikro-orm/core";
+import { Migrator } from "@mikro-orm/migrations";
+import { Command } from "commander";
 import { resolve } from "node:path";
 import { choose } from "promptly";
 import { rimraf } from "rimraf";
-import { requireArg } from "../utils/requireArg";
 
 interface MigrateOptions {
-  config: string;
-  dir: string;
+  config?: string;
   help?: boolean;
   reset?: boolean;
   yes?: boolean;
 }
 
-export const migrate = async (env: string, options: MigrateOptions) => {
-  requireArg(options, ["config", "dir"]);
+export const migrate = async (domain: string, options: MigrateOptions) => {
+  if (!domain) {
+    console.error("Missing <domain> argument");
+    process.exit(0);
+  }
 
-  const configPath = resolve(process.cwd(), options.config);
-  const migrationsDir = `${options.dir}/${env}`;
+  const [domainName, env = "local"] = domain.split(":");
+
+  const migrationsDir = resolve(
+    process.cwd(),
+    `migrations/${domainName}/${env}`,
+  );
+  const { config } = await import(`@domain/${domainName}`);
 
   console.log(`Running migrations for ${env} environment...`);
 
-  const config = (await import(configPath)).default as Options;
   config.migrations = {
     snapshot: true,
     pathTs: migrationsDir,
   };
+  if (!config.extensions) {
+    config.extensions = [];
+  }
+  config.extensions.push(Migrator);
 
   const orm = await MikroORM.init(config);
 
@@ -55,3 +66,15 @@ export const migrate = async (env: string, options: MigrateOptions) => {
 
   await orm.close(true);
 };
+
+export const command = new Command()
+  .description("run migrations")
+  .argument("<domain>", "domain name.")
+  .option(
+    "-c, --config <path>",
+    "path to config file. default to <domain_dir>/src/config.ts",
+    "<domain_dir>/src/config.ts",
+  )
+  .option("-r, --reset", "reset migrations")
+  .option("-y, --yes", "skip confirmation")
+  .action(migrate);

@@ -1,5 +1,8 @@
-import { Entity } from "@mikro-orm/core";
+import { Entity, Property } from "@mikro-orm/core";
 import { Model } from "./Model";
 
 @Entity()
-export class ClientCredentials extends Model {}
+export class ClientCredentials extends Model {
+  @Property({ type: "jsonb", nullable: true })
+  data?: object;
+}

@@ -7,14 +7,14 @@
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "prepare": "husky install",
-    "migrate": "@cli migrate"
+    "migrate": "@cli api:migrate"
   },
   "devDependencies": {
     "@commitlint/cli": "^18.4.3",
     "@commitlint/config-conventional": "^18.4.3",
-    "@repo/cli": "*",
-    "@repo/eslint-config": "*",
-    "@repo/typescript-config": "*",
+    "@repo/cli": "workspace:*",
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
     "@semantic-release/changelog": "^6.0.3",
     "@semantic-release/commit-analyzer": "^11.1.0",
     "@semantic-release/exec": "^6.0.3",
@@ -41,6 +41,7 @@
     "lint-staged": "^15.2.0",
     "prettier": "^3.1.1",
     "semantic-release": "^22.0.10",
+    "ts-node": "^10.9.1",
     "tslib": "^2.6.2",
     "turbo": "latest"
   },

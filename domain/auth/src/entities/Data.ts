@@ -1,13 +1,9 @@
 import { BaseEntity } from "@domain/shared";
-import { Entity, Enum, Property } from "@mikro-orm/core";
+import { Entity, Property } from "@mikro-orm/core";
 
 @Entity({ abstract: true })
 export abstract class Data extends BaseEntity {
-  @Property()
-  jti!: string;
-
-  @Enum()
-  kind!:
+  abstract kind:
     | "AccessToken"
     | "AuthorizationCode"
     | "RefreshToken"
@@ -19,6 +15,9 @@ export abstract class Data extends BaseEntity {
     | "Interaction"
     | "ReplayDetection"
     | "PushedAuthorizationRequest";
+
+  @Property()
+  jti!: string;
 
   @Property()
   exp!: number;

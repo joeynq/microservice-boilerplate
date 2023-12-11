@@ -1,9 +1,6 @@
-import { program } from "../program";
+import { program } from "../main/program";
 
-export const requireArg = <T extends Record<string, unknown>>(
-  options: T,
-  name: (keyof T)[],
-) => {
+export const requireArg = <T extends object>(options: T, name: (keyof T)[]) => {
   const missing = name.filter((n) => !options[n]);
   if (missing.length) {
     console.error(`Missing --${missing.join(", --")}`);

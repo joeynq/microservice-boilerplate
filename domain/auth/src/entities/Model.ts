@@ -4,7 +4,7 @@ import { Entity, Property } from "@mikro-orm/core";
 @Entity({ abstract: true })
 export abstract class Model extends Thing {
   @Property({ type: "jsonb", nullable: true })
-  data?: object;
+  abstract data?: object;
 
   @Property({ nullable: true })
   expiresAt?: Date;

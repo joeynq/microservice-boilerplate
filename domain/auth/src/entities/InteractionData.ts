@@ -46,6 +46,9 @@ interface InteractionResult {
 @Entity()
 export class InteractionData extends Data {
   @Property()
+  kind!: "Interaction";
+
+  @Property()
   uid!: string;
 
   @Property()
