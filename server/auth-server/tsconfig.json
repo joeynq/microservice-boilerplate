@@ -1,13 +1,11 @@
 {
+  "extends": "@repo/typescript-config/tsed.json",
   "compilerOptions": {
     "baseUrl": ".",
     "sourceRoot": "src",
     "module": "commonjs",
     "target": "esnext",
     "sourceMap": true,
-    "declaration": false,
-    "experimentalDecorators": true,
-    "emitDecoratorMetadata": true,
     "moduleResolution": "node",
     "isolatedModules": false,
     "suppressImplicitAnyIndexErrors": false,
@@ -17,15 +15,9 @@
     "noUnusedParameters": false,
     "allowSyntheticDefaultImports": true,
     "importHelpers": true,
-    "newLine": "LF",
     "noEmit": true,
-    "esModuleInterop": true,
-    "resolveJsonModule": true,
     "lib": ["es7", "dom", "ESNext.AsyncIterable"],
     "typeRoots": ["./node_modules/@types"]
   },
-  "include": ["src"],
-  "linterOptions": {
-    "exclude": []
-  }
+  "include": ["src"]
 }

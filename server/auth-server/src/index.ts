@@ -13,8 +13,8 @@ async function bootstrap() {
   } catch (error) {
     $log.error({
       event: "SERVER_BOOTSTRAP_ERROR",
-      message: error.message,
-      stack: error.stack,
+      message: (error as Error).message,
+      stack: (error as Error).stack,
     });
   }
 }
