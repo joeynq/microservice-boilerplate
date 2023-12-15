@@ -1,6 +1,7 @@
-import { Email, Name, Property } from "@tsed/schema";
+import { AdapterModel } from "@tsed/adapters";
+import { Email, Hidden, Name, Property } from "@tsed/schema";
 
-export class Account {
+export class Account implements AdapterModel {
   @Name("id")
   _id: string;
 
@@ -10,6 +11,9 @@ export class Account {
   @Property()
   @Name("email_verified")
   emailVerified: boolean;
+
+  @Hidden()
+  password: string;
 
   [key: string]: unknown;
 

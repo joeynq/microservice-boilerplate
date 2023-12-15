@@ -3,10 +3,10 @@
   "compilerOptions": {
     "baseUrl": ".",
     "sourceRoot": "src",
-    "module": "commonjs",
+    "module": "NodeNext",
     "target": "esnext",
     "sourceMap": true,
-    "moduleResolution": "node",
+    "moduleResolution": "NodeNext",
     "isolatedModules": false,
     "suppressImplicitAnyIndexErrors": false,
     "noImplicitAny": true,

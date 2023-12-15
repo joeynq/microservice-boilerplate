@@ -2,7 +2,6 @@ import { Inject, Post } from "@tsed/common";
 import { Interaction, OidcCtx, OidcProvider } from "@tsed/oidc-provider";
 import { Name } from "@tsed/schema";
 import { Vite } from "@tsed/vite-ssr-plugin";
-import { InteractionResults } from "oidc-provider";
 
 @Interaction({
   name: "consent",
@@ -55,7 +54,7 @@ export class ConsentInteraction {
     }
 
     const grantId = await grant.save();
-    const consent: InteractionResults["consent"] = {};
+    const consent: Record<string, unknown> = {};
 
     if (!oidcCtx.grantId) {
       // we don't have to pass grantId to consent, we're just modifying existing one

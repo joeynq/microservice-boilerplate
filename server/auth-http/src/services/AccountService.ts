@@ -1,7 +1,7 @@
 import { Adapter, InjectAdapter } from "@tsed/adapters";
 import { Injectable } from "@tsed/di";
 import { OidcAccountsMethods } from "@tsed/oidc-provider";
-import { Account } from "../dto/Account";
+import { Account } from "../dto";
 
 @Injectable()
 export class AccountService implements OidcAccountsMethods {
@@ -12,7 +12,11 @@ export class AccountService implements OidcAccountsMethods {
     return this.adapter.findById(id);
   }
 
-  async authenticate(email: string) {
-    return this.adapter.findOne({ email });
+  async authenticate(email: string, password: string) {
+    const account = await this.adapter.findOne({ email });
+    if (account?.password !== password) {
+      return;
+    }
+    return account;
   }
 }

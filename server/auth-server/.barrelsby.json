@@ -1,5 +1,5 @@
 {
-  "directory": ["./src/rest","./src/controllers/pages","./src/interactions"],
+  "directory": [],
   "exclude": [
     "__mock__",
     "__mocks__",

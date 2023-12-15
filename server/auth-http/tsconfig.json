@@ -4,10 +4,9 @@
     "outDir": "dist",
     "baseUrl": ".",
     "sourceRoot": "src",
-    "module": "commonjs",
     "target": "esnext",
     "sourceMap": true,
-    "moduleResolution": "node",
+    "moduleResolution": "NodeNext",
     "isolatedModules": false,
     "suppressImplicitAnyIndexErrors": false,
     "noImplicitAny": true,
@@ -18,7 +17,6 @@
     "importHelpers": true,
     "resolveJsonModule": true,
     "lib": ["es7", "dom", "ESNext.AsyncIterable"],
-    "typeRoots": ["./node_modules/@types"]
   },
   "include": ["src"]
 }

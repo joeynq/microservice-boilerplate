@@ -3,35 +3,41 @@
   "version": "1.0.0",
   "description": "",
   "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./controllers": "./src/controllers/index.ts",
+    "./dto": "./src/dto/index.ts",
+    "./services": "./src/services/index.ts"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@domain/shared": "workspace:*",
-    "@mikro-orm/core": "^6.0.0-dev.237",
-    "@mikro-orm/postgresql": "^6.0.0-dev.237",
-    "@types/node": "^20.10.3",
-    "@types/oidc-provider": "^8.4.3",
-    "oidc-provider": "^8.4.2",
-    "typescript": "^5.3.2"
-  },
-  "peerDependencies": {
-    "@domain/shared": "workspace:*",
-    "@mikro-orm/core": "^6.0.0-dev.237",
-    "@mikro-orm/postgresql": "^6.0.0-dev.237",
     "@tsed/adapters": "^7.52.0",
     "@tsed/common": "^7.52.0",
     "@tsed/core": "^7.52.0",
     "@tsed/di": "^7.52.0",
-    "@tsed/ioredis": "^7.51.2",
-    "@tsed/mikro-orm": "^7.51.2",
+    "@tsed/ioredis": "^7.52.0",
     "@tsed/oidc-provider": "^7.52.0",
     "@tsed/platform-params": "^7.52.0",
     "@tsed/schema": "^7.52.0",
-    "@tsed/swagger": "^7.52.0",
     "@tsed/vite-ssr-plugin": "^7.52.0",
+    "@types/node": "^20.10.3",
+    "oidc-provider": "^8.4.2"
+  },
+  "peerDependencies": {
+    "@tsed/adapters": "^7.52.0",
+    "@tsed/common": "^7.52.0",
+    "@tsed/core": "^7.52.0",
+    "@tsed/di": "^7.52.0",
+    "@tsed/ioredis": "^7.52.0",
+    "@tsed/oidc-provider": "^7.52.0",
+    "@tsed/platform-params": "^7.52.0",
+    "@tsed/schema": "^7.52.0",
+    "@tsed/vite-ssr-plugin": "^7.52.0",
+    "@types/oidc-provider": "^8.4.3",
     "oidc-provider": "^8.4.2"
   }
 }

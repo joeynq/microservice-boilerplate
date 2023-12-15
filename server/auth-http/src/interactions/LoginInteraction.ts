@@ -5,11 +5,7 @@ import { Interaction, OidcCtx } from "@tsed/oidc-provider";
 import { Name } from "@tsed/schema";
 import { Vite } from "@tsed/vite-ssr-plugin";
 import { AccountService } from "../services";
-
-class LoginPayload {
-  email: string;
-  password: string;
-}
+import { LoginPayload } from "../dto/LoginPayload";
 
 @Interaction({
   name: "login",
@@ -43,7 +39,10 @@ export class LoginInteraction {
   ) {
     oidcCtx.checkInteractionName("login");
 
-    const account = await this.accounts.authenticate(payload.email);
+    const account = await this.accounts.authenticate(
+      payload.email,
+      payload.password,
+    );
 
     if (!account) {
       return oidcCtx.interactionPrompt({
