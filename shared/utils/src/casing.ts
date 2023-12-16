@@ -64,3 +64,10 @@ export const convertToCamelCase = <T extends object>(
   }
   return camelCaseObj;
 };
+
+declare global {
+  interface String {
+    toSnakeCase(): string;
+    toCamelCase(): string;
+  }
+}

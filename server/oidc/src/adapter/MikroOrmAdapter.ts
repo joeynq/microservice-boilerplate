@@ -1,31 +1,31 @@
 import {
-  EntityClass,
-  EntityManager,
-  Loaded,
   MikroORM,
-  Options,
-  FilterQuery,
   wrap,
+  type EntityClass,
+  type EntityManager,
+  type FilterQuery,
+  type Loaded,
+  type Options,
 } from "@mikro-orm/core";
 import { convertToCamelCase, convertToSnakeCase, ensure } from "@repo/utils";
 import {
   Adapter,
-  AdapterConstructorOptions,
-  AdapterModel,
+  type AdapterConstructorOptions,
+  type AdapterModel,
 } from "@tsed/adapters";
 import { Hooks } from "@tsed/core";
 import {
   Configuration,
   Constant,
   Injectable,
-  OnInit,
   Opts,
   ProviderScope,
   Scope,
+  type OnInit,
 } from "@tsed/di";
-import { OidcAdapterMethods } from "@tsed/oidc-provider";
-import { ModelEntity } from "./types";
 import { Em } from "@tsed/mikro-orm";
+import { type OidcAdapterMethods } from "@tsed/oidc-provider";
+import { type ModelEntity } from "./types";
 
 export interface MikroOrmAdapterOptions<
   Entity extends EntityClass<ModelEntity> = EntityClass<ModelEntity>,
@@ -52,11 +52,10 @@ export class MikroOrmAdapter<Model extends AdapterModel>
 
   get entity() {
     const entity = this.modelMap[this.collectionName];
-    if (!entity) {
-      throw new Error(
-        `Entity class for collection "${this.collectionName}" is not defined`,
-      );
-    }
+    ensure(
+      entity,
+      `Entity class for collection "${this.collectionName}" not found`,
+    );
 
     return entity;
   }
@@ -95,7 +94,7 @@ export class MikroOrmAdapter<Model extends AdapterModel>
       return entity.map((e) => this.returnEntity(e));
     }
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    return convertToSnakeCase((entity as any).toJSON() as any) as Model;
+    return convertToSnakeCase((entity as any).toJSON()) as Model;
   }
 
   async create(value: Partial<Model>, expiresAt?: Date): Promise<Model> {
@@ -122,8 +121,7 @@ export class MikroOrmAdapter<Model extends AdapterModel>
     value: Partial<Model>,
     expiresAt?: Date,
   ): Promise<Model | undefined> {
-    const db = await this.db;
-    const entity = await db.findOne(
+    const entity = await this.db.findOne(
       convertToCamelCase(predicate) as FilterQuery<ModelEntity>,
     );
     ensure(entity, `Entity with id "${predicate}" not found`);

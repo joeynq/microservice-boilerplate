@@ -1,9 +1,10 @@
+import { ensure } from "@repo/utils";
 import { Type } from "@tsed/core";
 import { Constant, Inject, InjectorService, Module } from "@tsed/di";
 import "@tsed/mikro-orm";
 import { OidcSettings } from "@tsed/oidc-provider";
-import { type OidcClientsMethods } from "./interfaces/OidcClientsMethods";
 import { ModelEntity } from "./adapter";
+import { type OidcClientsMethods } from "./interfaces/OidcClientsMethods";
 
 declare global {
   namespace TsED {
@@ -29,11 +30,10 @@ export class OidcMikroOrmPlugin {
 
   async $alterOidcConfiguration(config: OidcSettings): Promise<OidcSettings> {
     const client = this.injector.get<OidcClientsMethods>(this.Clients);
-    if (!client) {
-      throw new Error(
-        `OidcClientsMethods service "${this.clientEntity}" not found`,
-      );
-    }
+    ensure(
+      client,
+      `OidcClientsMethods service "${this.clientEntity}" not found`,
+    );
     return {
       ...config,
       clients: await client.findClients(),
