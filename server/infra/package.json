@@ -13,8 +13,9 @@
   "author": "",
   "license": "ISC",
   "peerDependencies": {
-    "@mikro-orm/core": "^5.9.4",
+    "@mikro-orm/core": "^5.9.5",
     "@module/oidc": "workspace:*",
+    "@repo/utils": "workspace:*",
     "@tsed/adapters": "^7.52.0",
     "@tsed/core": "^7.52.0",
     "@tsed/di": "^7.52.0",
@@ -30,8 +31,9 @@
     "oidc-provider": "^8.4.2"
   },
   "devDependencies": {
-    "@mikro-orm/core": "^5.9.4",
+    "@mikro-orm/core": "^5.9.5",
     "@module/oidc": "workspace:*",
+    "@repo/utils": "workspace:*",
     "@tsed/adapters": "^7.52.0",
     "@tsed/core": "^7.52.0",
     "@tsed/di": "^7.52.0",

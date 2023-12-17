@@ -1,4 +1,4 @@
-import { program } from "../main/program";
+import { program } from "../program";
 
 export const requireArg = <T extends object>(options: T, name: (keyof T)[]) => {
   const missing = name.filter((n) => !options[n]);

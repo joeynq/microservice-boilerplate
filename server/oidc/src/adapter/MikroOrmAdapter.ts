@@ -7,7 +7,8 @@ import {
   type Loaded,
   type Options,
 } from "@mikro-orm/core";
-import { convertToCamelCase, convertToSnakeCase, ensure } from "@repo/utils";
+import { convertToCamelCase, convertToSnakeCase } from "@repo/utils/casing";
+import { ensure } from "@repo/utils/ensure";
 import {
   Adapter,
   type AdapterConstructorOptions,

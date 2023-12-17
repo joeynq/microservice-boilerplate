@@ -3,10 +3,8 @@
   "compilerOptions": {
     "baseUrl": ".",
     "sourceRoot": "src",
-    "module": "CommonJS",
     "target": "esnext",
     "sourceMap": true,
-    "moduleResolution": "Node",
     "isolatedModules": false,
     "suppressImplicitAnyIndexErrors": false,
     "noImplicitAny": true,
@@ -20,5 +18,5 @@
     "lib": ["es7", "dom", "ESNext.AsyncIterable"],
     "typeRoots": ["./node_modules/@types"]
   },
-  "include": ["src", "../auth-http/src/dto/Account.ts", "../auth-http/src/dto/Client.ts", "../auth-http/src/services/AccountService.ts", "../auth-http/src/services/ClientService.ts"]
+  "include": ["src"]
 }

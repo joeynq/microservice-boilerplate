@@ -4,9 +4,8 @@
   "description": "",
   "source": "./src/index.ts",
   "main": "./src/index.ts",
-  "type": "commonjs",
   "bin": {
-    "@cli": "./src/bootstrap.js"
+    "@cli": "./src/index.ts"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -15,24 +14,29 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@mikro-orm/core": "^5.9.4",
-    "@mikro-orm/migrations": "^5.9.4",
-    "@mikro-orm/postgresql": "^5.9.4",
-    "@types/node": "^20.5.0",
+    "@mikro-orm/core": "^5.9.5",
+    "@mikro-orm/migrations": "^5.9.5",
+    "@mikro-orm/postgresql": "^5.9.5",
     "@types/webpack-env": "^1.18.1",
-    "archiver": "^6.0.1",
     "barrelsby": "^2.8.1",
     "chalk": "4.1.2",
     "commander": "^11.0.0",
-    "dotenv": "^16.0.3",
     "promptly": "^3.2.0",
     "reflect-metadata": "^0.1.13",
     "rimraf": "^4.1.2",
     "ts-import": "4.0.0-beta.10"
   },
   "devDependencies": {
+    "@domain/auth": "workspace:*",
+    "@module/infra": "workspace:*",
+    "@repo/utils": "workspace:*",
     "@types/archiver": "^5.3.3",
+    "@types/node": "^20.10.4",
     "@types/promptly": "^3.0.2",
-    "@types/signale": "^1.4.6"
+    "@types/signale": "^1.4.6",
+    "@types/uuid": "^9.0.7",
+    "dotenv": "^16.3.1",
+    "ts-node": "^10.9.1",
+    "tsx": "^4.6.2"
   }
 }

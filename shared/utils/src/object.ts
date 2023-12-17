@@ -116,3 +116,16 @@ export const flatten = (obj: unknown) => {
   recurse(obj, "");
   return result;
 };
+
+export type AnyClass<T = unknown> = new (...args: unknown[]) => T;
+
+export const arrayToRecord = <T extends AnyClass>(arr: T[]) => {
+  return arr.reduce(
+    (acc, curr) => {
+      const prop = curr.name;
+      acc[String(prop)] = curr;
+      return acc;
+    },
+    {} as Record<string, AnyClass>,
+  );
+};

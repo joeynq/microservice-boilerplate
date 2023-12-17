@@ -1,7 +1,6 @@
-import { PostgreSqlDriver } from "@mikro-orm/postgresql";
-import { AccountService, ClientService } from "@auth/http/services";
 import { InteractionsController } from "@auth/http/controllers";
-import { configure } from "@module/infra";
+import { AccountService, ClientService } from "@auth/http/services";
+import { configure, requireDomain } from "@module/infra";
 import {
   useExpressMiddlewares,
   useMikroOrm,
@@ -12,8 +11,11 @@ import {
 } from "@module/infra/bootstrap";
 import { readFileSync } from "fs";
 import { envs, isProduction } from "./envs";
+import { authMikro } from "./mikro-orm";
 
 const pkg = JSON.parse(readFileSync("./package.json", { encoding: "utf8" }));
+
+const domainAuth = requireDomain("@domain/auth");
 
 export const config: Partial<TsED.Configuration> = configure(
   {
@@ -40,14 +42,7 @@ export const config: Partial<TsED.Configuration> = configure(
   }),
   useExpressMiddlewares(),
   useMikroOrm({
-    default: {
-      domain: require("@domain/auth"),
-      dbName: "auth",
-      host: "localhost",
-      user: "postgres",
-      password: "postgres",
-      driver: PostgreSqlDriver,
-    },
+    default: authMikro,
   }),
   useVite({ package: require.resolve("@auth/web") }),
   useOidc({
@@ -56,14 +51,6 @@ export const config: Partial<TsED.Configuration> = configure(
       accounts: AccountService,
       clients: ClientService,
     },
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    entities: require("@domain/auth").entities.reduce(
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (acc: any, entity: any) => ({
-        ...acc,
-        [entity.name]: entity,
-      }),
-      {} as Record<string, never>,
-    ),
+    entities: domainAuth.entities,
   }),
 );

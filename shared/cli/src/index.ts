@@ -1,3 +1,4 @@
+#!/usr/bin/env tsx
 import "reflect-metadata";
 import { program } from "./program";
 

@@ -9,7 +9,7 @@
     "moduleResolution": "Node16",
     "isolatedModules": false,
     "suppressImplicitAnyIndexErrors": false,
-    "noImplicitAny": true,
+    "noImplicitAny": false,
     "strictNullChecks": true,
     "noUnusedLocals": false,
     "noUnusedParameters": false,

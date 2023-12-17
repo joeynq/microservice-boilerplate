@@ -24,10 +24,10 @@ export const convertToSnakeCase = <T extends object>(
   for (const [key, value] of Object.entries(obj)) {
     if (typeof value === "object" && value !== null) {
       // @ts-ignore
-      snakeCaseObj[camelToSnakeCase(key)] = convertToSnakeCase(value);
+      snakeCaseObj[key.toSnakeCase()] = convertToSnakeCase(value);
     } else {
       // @ts-ignore
-      snakeCaseObj[camelToSnakeCase(key)] = value;
+      snakeCaseObj[key.toSnakeCase()] = value;
     }
   }
   return snakeCaseObj;
@@ -56,10 +56,10 @@ export const convertToCamelCase = <T extends object>(
   for (const [key, value] of Object.entries(obj)) {
     if (typeof value === "object" && value !== null) {
       // @ts-ignore
-      camelCaseObj[snakeToCamelCase(key)] = convertToCamelCase(value);
+      camelCaseObj[key.toCamelCase()] = convertToCamelCase(value);
     } else {
       // @ts-ignore
-      camelCaseObj[snakeToCamelCase(key)] = value;
+      camelCaseObj[key.toCamelCase()] = value;
     }
   }
   return camelCaseObj;
@@ -71,3 +71,11 @@ declare global {
     toCamelCase(): string;
   }
 }
+
+String.prototype.toSnakeCase = function () {
+  return camelToSnakeCase(this.valueOf());
+};
+
+String.prototype.toCamelCase = function () {
+  return snakeToCamelCase(this.valueOf());
+};

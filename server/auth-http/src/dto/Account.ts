@@ -1,6 +1,13 @@
 import { AdapterModel } from "@tsed/adapters";
-import { Email, Hidden, Name, Property } from "@tsed/schema";
+import {
+  AdditionalProperties,
+  Email,
+  Hidden,
+  Name,
+  Property,
+} from "@tsed/schema";
 
+@AdditionalProperties(true)
 export class Account implements AdapterModel {
   @Name("id")
   _id: string;

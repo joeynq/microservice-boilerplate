@@ -1,17 +1,16 @@
-import * as tsImport from "ts-import";
 import { Command } from "commander";
-import { version } from "../../package.json";
-import { walk } from "../utils/walk";
 import { resolve } from "node:path";
+import { version } from "../package.json";
+import { walk } from "./utils/walk";
 
 export const program = new Command();
 
-const commandsRoot = resolve(__dirname, "../commands");
+const commandsRoot = resolve(__dirname, "./commands");
 
 const files = walk(commandsRoot);
 
 files.map((file) => {
-  const { command } = tsImport.loadSync(file);
+  const { command } = require(file);
   const cmd = command as Command;
   const name = file
     .replace(commandsRoot, "")

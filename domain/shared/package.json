@@ -14,7 +14,7 @@
     "typescript": "^5.3.2"
   },
   "peerDependencies": {
-    "@mikro-orm/core": "^5.9.4",
+    "@mikro-orm/core": "^5.9.5",
     "uuid": "^9.0.1"
   }
 }

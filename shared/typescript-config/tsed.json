@@ -10,6 +10,8 @@
     "isolatedModules": true,
     "strictPropertyInitialization": false,
     "resolveJsonModule": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "module": "nodenext",
+    "moduleResolution": "nodenext"
   }
 }

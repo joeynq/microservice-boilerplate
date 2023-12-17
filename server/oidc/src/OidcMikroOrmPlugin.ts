@@ -1,9 +1,9 @@
-import { ensure } from "@repo/utils";
+import { AnyClass } from "@repo/utils";
+import { ensure } from "@repo/utils/ensure";
 import { Type } from "@tsed/core";
 import { Constant, Inject, InjectorService, Module } from "@tsed/di";
 import "@tsed/mikro-orm";
 import { OidcSettings } from "@tsed/oidc-provider";
-import { ModelEntity } from "./adapter";
 import { type OidcClientsMethods } from "./interfaces/OidcClientsMethods";
 
 declare global {
@@ -11,7 +11,7 @@ declare global {
     interface OIDCPluginSettings {
       mikroOrm?: {
         Clients?: Type<OidcClientsMethods>;
-        entities: Record<string, ModelEntity>;
+        entities: Record<string, AnyClass>;
       };
     }
   }

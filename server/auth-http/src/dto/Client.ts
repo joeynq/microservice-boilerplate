@@ -1,5 +1,12 @@
 import { AdapterModel } from "@tsed/adapters";
-import { CollectionOf, Enum, Name, Property, Required } from "@tsed/schema";
+import {
+  AdditionalProperties,
+  CollectionOf,
+  Enum,
+  Name,
+  Property,
+  Required,
+} from "@tsed/schema";
 
 type ResponseType =
   | "code"
@@ -26,11 +33,8 @@ type SigningAlgorithmWithNone =
   | "RS384"
   | "RS512";
 
-export class Client implements AdapterModel {
-  @Name("id")
-  @Required()
-  _id: string;
-
+@AdditionalProperties(true)
+export class ClientData {
   @Enum("web", "native")
   @Required()
   application_type: "web" | "native";
@@ -132,6 +136,18 @@ export class Client implements AdapterModel {
 
   @Property()
   user_info_signed_response_alg?: SigningAlgorithmWithNone;
+
+  [key: string]: unknown;
+}
+
+@AdditionalProperties(true)
+export class Client implements AdapterModel {
+  @Name("id")
+  @Required()
+  _id: string;
+
+  @Property()
+  data: ClientData;
 
   [key: string]: unknown;
 }

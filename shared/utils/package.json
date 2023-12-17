@@ -1,10 +1,21 @@
 {
-  "name": "@repo/utils",
-  "version": "0.0.0",
-  "private": true,
-  "main": "src/index.ts",
-  "devDependencies": {
-    "@repo/typescript-config": "workspace:*",
-    "typescript": "^5.2.2"
-  }
+	"name": "@repo/utils",
+	"version": "0.0.0",
+	"private": true,
+	"main": "src/index.ts",
+	"exports": {
+		".": "./src/index.ts",
+		"./casing": "./src/casing.ts",
+		"./ensure": "./src/ensure.ts",
+		"./file": "./src/file.ts",
+		"./nil": "./src/nil.ts",
+		"./number": "./src/number.ts",
+		"./object": "./src/object.ts",
+		"./string": "./src/string.ts",
+		"./url": "./src/url.ts"
+	},
+	"devDependencies": {
+		"@repo/typescript-config": "workspace:*",
+		"typescript": "^5.2.2"
+	}
 }
