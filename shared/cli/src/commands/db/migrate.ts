@@ -1,16 +1,11 @@
-import { MikroORM, defineConfig } from "@mikro-orm/core";
-import { Migrator } from "@mikro-orm/migrations";
 import { PostgreSqlDriver } from "@mikro-orm/postgresql";
-import { requireDomain } from "@module/infra";
-import { ensure, ensureTruthy } from "@repo/utils/ensure";
-import { isNumberString } from "@repo/utils/number";
-import { parse as urlParse } from "@repo/utils/url";
+import { ensure } from "@repo/utils/ensure";
 import { Command } from "commander";
-import { config } from "dotenv";
+import { config as dotenv } from "dotenv";
 import { resolve } from "node:path";
 import { choose } from "promptly";
 import { rimraf } from "rimraf";
-import { requireArg } from "../../utils/requireArg";
+import { configDb } from "../../utils/configDb";
 
 interface MigrateOptions {
   env: string;
@@ -20,60 +15,22 @@ interface MigrateOptions {
 }
 
 export const migrate = async (domain: string, options: MigrateOptions) => {
-  if (!domain) {
-    console.error("Missing <domain> argument");
-    process.exit(0);
-  }
-
-  requireArg(options, ["env"]);
-  config({ path: resolve(process.cwd(), options.env) });
-
-  ensure(process.env.DATABASE_URL, "Missing DATABASE_URL");
-
-  const parsed = urlParse(process.env.DATABASE_URL);
-  ensure(parsed, "Invalid DATABASE_URL");
-
-  const {
-    protocol = "postgresql:",
-    username = "postgres",
-    password = "postgres",
-    hostname = "localhost",
-    port = "5432",
-    path: database,
-  } = parsed;
-  ensureTruthy(protocol === "postgresql:", "Invalid DATABASE_URL");
-  ensureTruthy(isNumberString(port), "Invalid DATABASE_URL");
-  ensure(database, "Invalid DATABASE_URL");
-
-  const [domainName, env = "local"] = domain.split(":");
-
-  console.log(`Running migrations for domain ${domainName}...`);
+  ensure(domain, "Missing <domain> argument");
+  ensure(options.env, "Missing --env option");
+  dotenv({ path: resolve(process.cwd(), options.env) });
 
   const migrationsDir = resolve(
     process.cwd(),
-    `migrations/${domainName}/${env}`,
+    `migrations/${domain}/${process.env.NODE_ENV || "local"}`,
   );
 
-  console.log(`Setting up connection to ${process.env.DATABASE_URL}...`);
-
-  const { entities } = requireDomain(`@domain/${domainName}`);
-
-  const dbConfig = defineConfig({
-    dbName: database,
-    host: hostname,
-    user: username,
-    password: password,
-    port: parseInt(port),
+  const orm = await configDb(domain, {
     driver: PostgreSqlDriver,
     migrations: {
       snapshot: true,
       pathTs: migrationsDir,
     },
-    extensions: [Migrator],
-    entities,
   });
-
-  const orm = await MikroORM.init(dbConfig);
 
   if (options.reset) {
     if (options.yes) {

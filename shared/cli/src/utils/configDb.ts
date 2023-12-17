@@ -1,0 +1,46 @@
+import {
+  IDatabaseDriver,
+  MikroORM,
+  Options,
+  defineConfig,
+} from "@mikro-orm/core";
+import { requireDomain } from "@module/infra";
+import { ensure, ensureTruthy } from "@repo/utils/ensure";
+import { isNumberString } from "@repo/utils/number";
+import { parse } from "@repo/utils/url";
+
+export const configDb = async (
+  domain: string,
+  options: Partial<Options<IDatabaseDriver>> = {},
+) => {
+  ensure(process.env.DATABASE_URL, "Missing DATABASE_URL");
+
+  const parsed = parse(process.env.DATABASE_URL);
+  ensure(parsed, "Invalid DATABASE_URL");
+
+  const {
+    protocol = "postgresql:",
+    username = "postgres",
+    password = "postgres",
+    hostname = "localhost",
+    port = "5432",
+    path: database,
+  } = parsed;
+  ensureTruthy(protocol === "postgresql:", "Invalid DATABASE_URL");
+  ensureTruthy(isNumberString(port), "Invalid DATABASE_URL");
+  ensure(database, "Invalid DATABASE_URL");
+
+  console.log(`Setting up connection to ${process.env.DATABASE_URL}...`);
+
+  const config = defineConfig({
+    dbName: database,
+    host: hostname,
+    user: username,
+    password: password,
+    port: parseInt(port),
+    entities: requireDomain(`@domain/${domain}`).entities,
+    ...options,
+  });
+
+  return MikroORM.init(config);
+};

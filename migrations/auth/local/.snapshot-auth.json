@@ -45,42 +45,42 @@
         },
         "date_create": {
           "name": "date_create",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "date_update": {
           "name": "date_update",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "expires_at": {
           "name": "expires_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "consumed_at": {
           "name": "consumed_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "grant_id": {
@@ -111,14 +111,12 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
       ],
       "checks": [],
-      "foreignKeys": {},
-      "nativeEnums": {}
+      "foreignKeys": {}
     },
     {
       "columns": {
@@ -161,42 +159,42 @@
         },
         "date_create": {
           "name": "date_create",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "date_update": {
           "name": "date_update",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "expires_at": {
           "name": "expires_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "consumed_at": {
           "name": "consumed_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "data": {
@@ -218,14 +216,12 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
       ],
       "checks": [],
-      "foreignKeys": {},
-      "nativeEnums": {}
+      "foreignKeys": {}
     },
     {
       "columns": {
@@ -268,22 +264,22 @@
         },
         "date_create": {
           "name": "date_create",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "date_update": {
           "name": "date_update",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "name": {
@@ -305,14 +301,12 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
       ],
       "checks": [],
-      "foreignKeys": {},
-      "nativeEnums": {}
+      "foreignKeys": {}
     },
     {
       "columns": {
@@ -658,7 +652,6 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
@@ -677,8 +670,7 @@
           "referencedTableName": "public.customer",
           "updateRule": "cascade"
         }
-      },
-      "nativeEnums": {}
+      }
     },
     {
       "columns": {
@@ -721,42 +713,42 @@
         },
         "date_create": {
           "name": "date_create",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "date_update": {
           "name": "date_update",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "expires_at": {
           "name": "expires_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "consumed_at": {
           "name": "consumed_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "data__id": {
@@ -778,7 +770,6 @@
           ],
           "composite": false,
           "keyName": "client_data__id_unique",
-          "constraint": true,
           "primary": false,
           "unique": true
         },
@@ -788,7 +779,6 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
@@ -807,8 +797,7 @@
           "referencedTableName": "public.client_metadata",
           "updateRule": "cascade"
         }
-      },
-      "nativeEnums": {}
+      }
     },
     {
       "columns": {
@@ -930,14 +919,12 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
       ],
       "checks": [],
-      "foreignKeys": {},
-      "nativeEnums": {}
+      "foreignKeys": {}
     },
     {
       "columns": {
@@ -980,42 +967,42 @@
         },
         "date_create": {
           "name": "date_create",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "date_update": {
           "name": "date_update",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "expires_at": {
           "name": "expires_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "consumed_at": {
           "name": "consumed_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "data__id": {
@@ -1037,7 +1024,6 @@
           ],
           "composite": false,
           "keyName": "interaction_data__id_unique",
-          "constraint": true,
           "primary": false,
           "unique": true
         },
@@ -1047,7 +1033,6 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
@@ -1066,8 +1051,7 @@
           "referencedTableName": "public.interaction_data",
           "updateRule": "cascade"
         }
-      },
-      "nativeEnums": {}
+      }
     },
     {
       "columns": {
@@ -1130,14 +1114,12 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
       ],
       "checks": [],
-      "foreignKeys": {},
-      "nativeEnums": {}
+      "foreignKeys": {}
     },
     {
       "columns": {
@@ -1180,22 +1162,22 @@
         },
         "date_create": {
           "name": "date_create",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "date_update": {
           "name": "date_update",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "password": {
@@ -1275,7 +1257,6 @@
           ],
           "composite": false,
           "keyName": "account_primary_email_unique",
-          "constraint": true,
           "primary": false,
           "unique": true
         },
@@ -1285,7 +1266,6 @@
           ],
           "composite": false,
           "keyName": "account_profile__id_unique",
-          "constraint": true,
           "primary": false,
           "unique": true
         },
@@ -1295,7 +1275,6 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
@@ -1314,8 +1293,7 @@
           "referencedTableName": "public.profile",
           "updateRule": "cascade"
         }
-      },
-      "nativeEnums": {}
+      }
     },
     {
       "columns": {
@@ -1374,14 +1352,12 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
       ],
       "checks": [],
-      "foreignKeys": {},
-      "nativeEnums": {}
+      "foreignKeys": {}
     },
     {
       "columns": {
@@ -1424,22 +1400,22 @@
         },
         "date_create": {
           "name": "date_create",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "date_update": {
           "name": "date_update",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "data__id": {
@@ -1453,22 +1429,22 @@
         },
         "expires_at": {
           "name": "expires_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "consumed_at": {
           "name": "consumed_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         }
       },
@@ -1481,7 +1457,6 @@
           ],
           "composite": false,
           "keyName": "replay_detection_data__id_unique",
-          "constraint": true,
           "primary": false,
           "unique": true
         },
@@ -1491,7 +1466,6 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
@@ -1510,8 +1484,7 @@
           "referencedTableName": "public.replay_detection_data",
           "updateRule": "cascade"
         }
-      },
-      "nativeEnums": {}
+      }
     },
     {
       "columns": {
@@ -1642,7 +1615,6 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
@@ -1661,8 +1633,7 @@
           "referencedTableName": "public.account",
           "updateRule": "cascade"
         }
-      },
-      "nativeEnums": {}
+      }
     },
     {
       "columns": {
@@ -1705,42 +1676,42 @@
         },
         "date_create": {
           "name": "date_create",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "date_update": {
           "name": "date_update",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "expires_at": {
           "name": "expires_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "consumed_at": {
           "name": "consumed_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "data__id": {
@@ -1771,7 +1742,6 @@
           ],
           "composite": false,
           "keyName": "session_data__id_unique",
-          "constraint": true,
           "primary": false,
           "unique": true
         },
@@ -1781,7 +1751,6 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
@@ -1800,8 +1769,7 @@
           "referencedTableName": "public.session_data",
           "updateRule": "cascade"
         }
-      },
-      "nativeEnums": {}
+      }
     },
     {
       "columns": {
@@ -2147,7 +2115,6 @@
           ],
           "composite": false,
           "keyName": "token_data_kind_index",
-          "constraint": false,
           "primary": false,
           "unique": false
         },
@@ -2157,7 +2124,6 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
@@ -2188,8 +2154,7 @@
           "referencedTableName": "public.client",
           "updateRule": "cascade"
         }
-      },
-      "nativeEnums": {}
+      }
     },
     {
       "columns": {
@@ -2232,42 +2197,42 @@
         },
         "date_create": {
           "name": "date_create",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "date_update": {
           "name": "date_update",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "expires_at": {
           "name": "expires_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "consumed_at": {
           "name": "consumed_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "data__id": {
@@ -2289,7 +2254,6 @@
           ],
           "composite": false,
           "keyName": "registration_access_token_data__id_unique",
-          "constraint": true,
           "primary": false,
           "unique": true
         },
@@ -2299,7 +2263,6 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
@@ -2318,8 +2281,7 @@
           "referencedTableName": "public.token_data",
           "updateRule": "cascade"
         }
-      },
-      "nativeEnums": {}
+      }
     },
     {
       "columns": {
@@ -2362,42 +2324,42 @@
         },
         "date_create": {
           "name": "date_create",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "date_update": {
           "name": "date_update",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "expires_at": {
           "name": "expires_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "consumed_at": {
           "name": "consumed_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "grant_id": {
@@ -2428,7 +2390,6 @@
           ],
           "composite": false,
           "keyName": "refresh_token_data__id_unique",
-          "constraint": true,
           "primary": false,
           "unique": true
         },
@@ -2438,7 +2399,6 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
@@ -2457,8 +2417,7 @@
           "referencedTableName": "public.token_data",
           "updateRule": "cascade"
         }
-      },
-      "nativeEnums": {}
+      }
     },
     {
       "columns": {
@@ -2501,42 +2460,42 @@
         },
         "date_create": {
           "name": "date_create",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "date_update": {
           "name": "date_update",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "expires_at": {
           "name": "expires_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "consumed_at": {
           "name": "consumed_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "data__id": {
@@ -2558,7 +2517,6 @@
           ],
           "composite": false,
           "keyName": "pushed_authorization_request_data__id_unique",
-          "constraint": true,
           "primary": false,
           "unique": true
         },
@@ -2568,7 +2526,6 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
@@ -2587,8 +2544,7 @@
           "referencedTableName": "public.token_data",
           "updateRule": "cascade"
         }
-      },
-      "nativeEnums": {}
+      }
     },
     {
       "columns": {
@@ -2631,42 +2587,42 @@
         },
         "date_create": {
           "name": "date_create",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "date_update": {
           "name": "date_update",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "expires_at": {
           "name": "expires_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "consumed_at": {
           "name": "consumed_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "data__id": {
@@ -2688,7 +2644,6 @@
           ],
           "composite": false,
           "keyName": "initial_access_token_data__id_unique",
-          "constraint": true,
           "primary": false,
           "unique": true
         },
@@ -2698,7 +2653,6 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
@@ -2717,8 +2671,7 @@
           "referencedTableName": "public.token_data",
           "updateRule": "cascade"
         }
-      },
-      "nativeEnums": {}
+      }
     },
     {
       "columns": {
@@ -2761,42 +2714,42 @@
         },
         "date_create": {
           "name": "date_create",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "date_update": {
           "name": "date_update",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "expires_at": {
           "name": "expires_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "consumed_at": {
           "name": "consumed_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "grant_id": {
@@ -2836,7 +2789,6 @@
           ],
           "composite": false,
           "keyName": "device_code_data__id_unique",
-          "constraint": true,
           "primary": false,
           "unique": true
         },
@@ -2846,7 +2798,6 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
@@ -2865,8 +2816,7 @@
           "referencedTableName": "public.token_data",
           "updateRule": "cascade"
         }
-      },
-      "nativeEnums": {}
+      }
     },
     {
       "columns": {
@@ -2909,42 +2859,42 @@
         },
         "date_create": {
           "name": "date_create",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "date_update": {
           "name": "date_update",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "expires_at": {
           "name": "expires_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "consumed_at": {
           "name": "consumed_at",
-          "type": "timestamptz",
+          "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 6,
+          "length": 0,
           "mappedType": "datetime"
         },
         "grant_id": {
@@ -2975,7 +2925,6 @@
           ],
           "composite": false,
           "keyName": "access_token_data__id_unique",
-          "constraint": true,
           "primary": false,
           "unique": true
         },
@@ -2985,7 +2934,6 @@
             "_id"
           ],
           "composite": false,
-          "constraint": true,
           "primary": true,
           "unique": true
         }
@@ -3004,9 +2952,7 @@
           "referencedTableName": "public.token_data",
           "updateRule": "cascade"
         }
-      },
-      "nativeEnums": {}
+      }
     }
-  ],
-  "nativeEnums": {}
+  ]
 }

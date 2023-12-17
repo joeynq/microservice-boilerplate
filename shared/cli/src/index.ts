@@ -1,4 +1,4 @@
-#!/usr/bin/env tsx
+#!/usr/bin/env ts-node
 import "reflect-metadata";
 import { program } from "./program";
 
