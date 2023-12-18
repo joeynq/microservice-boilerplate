@@ -27,9 +27,7 @@ export const config: Partial<TsED.Configuration> = configure(
   useRedis(
     {
       default: {
-        host: "localhost",
-        port: 6379,
-        db: 0,
+        connectionString: envs.REDIS_URL ?? "redis://localhost:6379/0",
       },
     },
     {

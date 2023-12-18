@@ -10,6 +10,7 @@ declare global {
   namespace TsED {
     interface OIDCPluginSettings {
       mikroOrm?: {
+        contextName?: string;
         Clients?: Type<OidcClientsMethods>;
         entities: Record<string, AnyClass>;
       };
@@ -34,10 +35,8 @@ export class OidcMikroOrmPlugin {
       client,
       `OidcClientsMethods service "${this.clientEntity}" not found`,
     );
-    const clients = await client.findClients();
-    return {
-      ...config,
-      clients,
-    };
+    config.clients = await client.findClients();
+
+    return config;
   }
 }

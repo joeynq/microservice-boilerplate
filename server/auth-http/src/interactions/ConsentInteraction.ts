@@ -1,5 +1,11 @@
 import { Inject, Post } from "@tsed/common";
-import { Interaction, OidcCtx, OidcProvider } from "@tsed/oidc-provider";
+import {
+  Interaction,
+  InteractionMethods,
+  OidcCtx,
+  OidcProvider,
+  Prompt,
+} from "@tsed/oidc-provider";
 import { Name } from "@tsed/schema";
 import { Vite } from "@tsed/vite-ssr-plugin";
 
@@ -8,12 +14,12 @@ import { Vite } from "@tsed/vite-ssr-plugin";
   requestable: true,
 })
 @Name("Oidc")
-export class ConsentInteraction {
+export class ConsentInteraction implements InteractionMethods {
   @Inject()
   oidc: OidcProvider;
 
   @Vite()
-  async $prompt(@OidcCtx() oidcCtx: OidcCtx) {
+  async $prompt(@OidcCtx() oidcCtx: OidcCtx): Promise<any> {
     const account = await oidcCtx.findAccount();
     return oidcCtx.interactionPrompt({
       title: "Authorize",
@@ -23,11 +29,11 @@ export class ConsentInteraction {
   }
 
   @Post("/confirm")
-  async confirm(@OidcCtx() oidcCtx: OidcCtx) {
-    oidcCtx.checkInteractionName("content");
+  async confirm(@OidcCtx() oidcCtx: OidcCtx, @Prompt() prompt: Prompt) {
+    oidcCtx.checkInteractionName("consent");
 
     const grant = await oidcCtx.getGrant();
-    const details = oidcCtx.prompt.details as {
+    const details = prompt.details as {
       missingOIDCScope: string[];
       missingResourceScopes: Record<string, string[]>;
       missingOIDClaims: string[];
@@ -41,7 +47,7 @@ export class ConsentInteraction {
       // use grant.rejectOIDCScope to reject a subset or the whole thing
     }
     if (missingOIDClaims) {
-      grant.addOIDCClaims(missingOIDClaims);
+      grant.addOIDCClaims(missingOIDCScope);
       // use grant.rejectOIDCClaims to reject a subset or the whole thing
     }
 
@@ -54,7 +60,8 @@ export class ConsentInteraction {
     }
 
     const grantId = await grant.save();
-    const consent: Record<string, unknown> = {};
+
+    const consent: any = {};
 
     if (!oidcCtx.grantId) {
       // we don't have to pass grantId to consent, we're just modifying existing one

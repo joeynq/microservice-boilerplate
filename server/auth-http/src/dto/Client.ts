@@ -34,7 +34,11 @@ type SigningAlgorithmWithNone =
   | "RS512";
 
 @AdditionalProperties(true)
-export class ClientData {
+export class Client implements AdapterModel {
+  @Name("id")
+  @Required()
+  _id: string;
+
   @Enum("web", "native")
   @Required()
   application_type: "web" | "native";
@@ -136,18 +140,6 @@ export class ClientData {
 
   @Property()
   user_info_signed_response_alg?: SigningAlgorithmWithNone;
-
-  [key: string]: unknown;
-}
-
-@AdditionalProperties(true)
-export class Client implements AdapterModel {
-  @Name("id")
-  @Required()
-  _id: string;
-
-  @Property()
-  data: ClientData;
 
   [key: string]: unknown;
 }

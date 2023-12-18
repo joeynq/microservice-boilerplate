@@ -1,18 +1,25 @@
 import { BodyParams, Inject, Post } from "@tsed/common";
 import { Env } from "@tsed/core";
 import { Constant } from "@tsed/di";
-import { Interaction, OidcCtx } from "@tsed/oidc-provider";
+import {
+  Interaction,
+  InteractionMethods,
+  OidcCtx,
+  OidcSession,
+  Params,
+  Prompt,
+  Uid,
+} from "@tsed/oidc-provider";
 import { Name } from "@tsed/schema";
 import { Vite } from "@tsed/vite-ssr-plugin";
 import { AccountService } from "../services";
-import { LoginPayload } from "../dto/LoginPayload";
 
 @Interaction({
   name: "login",
   requestable: true,
 })
 @Name("Oidc")
-export class LoginInteraction {
+export class LoginInteraction implements InteractionMethods {
   @Constant("env")
   env: Env;
 
@@ -22,7 +29,13 @@ export class LoginInteraction {
   $onCreate() {}
 
   @Vite()
-  async $prompt(@OidcCtx() oidcCtx: OidcCtx) {
+  async $prompt(
+    @OidcCtx() oidcCtx: OidcCtx,
+    @Prompt() prompt: Prompt,
+    @OidcSession() session: OidcSession,
+    @Params() params: Params,
+    @Uid() uid: Uid,
+  ): Promise<any> {
     await oidcCtx.checkClientId();
 
     return oidcCtx.interactionPrompt({
@@ -33,10 +46,7 @@ export class LoginInteraction {
 
   @Post("/login")
   @Vite()
-  async submit(
-    @BodyParams() payload: LoginPayload,
-    @OidcCtx() oidcCtx: OidcCtx,
-  ) {
+  async submit(@BodyParams() payload: any, @OidcCtx() oidcCtx: OidcCtx) {
     oidcCtx.checkInteractionName("login");
 
     const account = await this.accounts.authenticate(

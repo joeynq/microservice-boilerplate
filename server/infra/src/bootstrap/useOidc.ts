@@ -1,10 +1,12 @@
-import { MikroOrmAdapter, OidcClientsMethods } from "@module/oidc";
+import { OidcClientsMethods } from "@module/oidc";
 import { AnyClass, arrayToRecord } from "@repo/utils/object";
+import { OIDCRedisAdapter, RedisAdapter } from "@tsed/adapters-redis";
 import { Type } from "@tsed/core";
 import { OidcAccountsMethods, OidcSettings } from "@tsed/oidc-provider";
 import { PlatformViewsSettings } from "@tsed/platform-views";
 
 export interface UseOidcConfig extends Omit<OidcSettings, "Accounts"> {
+  connectionName?: string;
   interactionControllers: { new (): unknown };
   services: {
     accounts: Type<OidcAccountsMethods>;
@@ -17,7 +19,13 @@ export interface UseOidcConfig extends Omit<OidcSettings, "Accounts"> {
 export const useOidc = (
   options: UseOidcConfig,
 ): Partial<TsED.Configuration> => {
-  const { interactionControllers, views, services, ...other } = options;
+  const {
+    interactionControllers,
+    views,
+    services,
+    connectionName = "default",
+    ...other
+  } = options;
   const entities = arrayToRecord(options.entities);
   entities.clients = entities.Client!;
   return {
@@ -25,10 +33,13 @@ export const useOidc = (
       "/": [interactionControllers],
     },
     adapters: {
-      Adapter: MikroOrmAdapter,
+      Adapter: RedisAdapter,
+      connectionName,
     },
     oidc: {
       path: "/oidc",
+      Adapter: OIDCRedisAdapter,
+      connectionName,
       plugins: {
         mikroOrm: {
           Clients: services.clients,
@@ -40,7 +51,8 @@ export const useOidc = (
       pkce: {
         methods: ["S256"],
         required: (ctx) => {
-          return !ctx.oidc.params?.id_token_hint;
+          // return !ctx.oidc.params?.id_token_hint;
+          return false;
         },
       },
       features: {
@@ -50,7 +62,7 @@ export const useOidc = (
       issueRefreshToken() {
         return true;
       },
-      scopes: ["address", "email", "phone", "profile", "offline_access"],
+      scopes: ["address", "email", "phone", "profile", "offline_access", "openid"],
       allowHttpLocalhost: true,
       ...other,
     },

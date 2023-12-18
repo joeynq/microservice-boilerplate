@@ -1,3 +1,6 @@
+import { ensureTruthy } from "@repo/utils/ensure";
+import { isNumberString } from "@repo/utils/number";
+import { parse } from "@repo/utils/url";
 import {
   ClusterConfiguration,
   registerConnectionProvider,
@@ -8,7 +11,7 @@ import Redis, { Cluster, RedisOptions } from "ioredis";
 type RedisInstance = (RedisOptions | ClusterConfiguration) & {
   redisInstance?: Redis | Cluster;
   sentinelName?: string;
-  connectionString?: string;
+  connectionString: string;
 };
 
 export interface UseRedisConfiguration {
@@ -23,10 +26,30 @@ export const useRedis = (
   const cacheName = cache?.name || "default";
   return {
     ioredis: Object.entries(config).map(([name, options]) => {
+      const {
+        protocol = "redis:",
+        username,
+        password,
+        hostname = "localhost",
+        port = "6379",
+        path = "/",
+      } = parse(options.connectionString) || {};
+
+      ensureTruthy(
+        protocol === "redis:" || protocol === "rediss:",
+        `Invalid redis protocol "${protocol}"`,
+      );
+      ensureTruthy(isNumberString(port), `Invalid redis port "${port}"`);
+
       return {
-        ...options,
         name,
         cache: cacheName === name,
+        db: path === "/" ? 0 : parseInt(path.slice(1)),
+        host: hostname,
+        password,
+        port: parseInt(port),
+        username,
+        ...options,
       };
     }),
     cache,

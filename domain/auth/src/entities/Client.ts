@@ -20,7 +20,7 @@ import { Model } from "./Model";
 
 @Entity()
 export class Client extends Model {
-  data?: object | undefined;
+  data?: object;
 
   @ManyToOne(() => Customer)
   customer!: Customer;
