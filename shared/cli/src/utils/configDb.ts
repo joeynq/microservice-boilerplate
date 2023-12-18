@@ -28,12 +28,12 @@ export const configDb = async (
   } = parsed;
   ensureTruthy(protocol === "postgresql:", "Invalid DATABASE_URL");
   ensureTruthy(isNumberString(port), "Invalid DATABASE_URL");
-  ensure(database, "Invalid DATABASE_URL");
+  ensureTruthy(database !== "/" || database, "Invalid DATABASE_URL");
 
   console.log(`Setting up connection to ${process.env.DATABASE_URL}...`);
 
   const config = defineConfig({
-    dbName: database,
+    dbName: database!.slice(1),
     host: hostname,
     user: username,
     password: password,

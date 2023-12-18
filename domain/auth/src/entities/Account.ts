@@ -1,6 +1,7 @@
-import { Entity, OneToOne, Property } from "@mikro-orm/core";
+import { Entity, ManyToOne, OneToOne, Property } from "@mikro-orm/core";
 import { Thing } from "@domain/shared";
 import { Profile } from "./Profile";
+import { Customer } from ".";
 
 @Entity()
 export class Account extends Thing {
@@ -9,6 +10,9 @@ export class Account extends Thing {
 
   @Property({ unique: true })
   primaryEmail!: string;
+
+  @ManyToOne(() => Customer)
+  customer!: Customer;
 
   @Property({ default: false })
   emailVerified?: boolean = false;

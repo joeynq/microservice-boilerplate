@@ -18,18 +18,21 @@ export const useOidc = (
   options: UseOidcConfig,
 ): Partial<TsED.Configuration> => {
   const { interactionControllers, views, services, ...other } = options;
-  console.log("options", options.entities);
+  const entities = arrayToRecord(options.entities);
+  entities.clients = entities.Client!;
   return {
     mount: {
       "/": [interactionControllers],
     },
+    adapters: {
+      Adapter: MikroOrmAdapter,
+    },
     oidc: {
       path: "/oidc",
-      Adapter: MikroOrmAdapter,
       plugins: {
         mikroOrm: {
           Clients: services.clients,
-          entities: arrayToRecord(options.entities),
+          entities,
         },
       },
       Accounts: services.accounts,

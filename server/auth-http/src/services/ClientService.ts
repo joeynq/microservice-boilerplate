@@ -4,13 +4,10 @@ import { Client } from "../dto";
 
 @Injectable()
 export class ClientService {
-  @InjectAdapter("clients", Client)
+  @InjectAdapter("clients", Client, {})
   adapter: Adapter<Client>;
 
   async findClients() {
-    const clients = await this.adapter.findAll();
-    return clients.map((client) => {
-      return client.data;
-    });
+    return this.adapter.findAll();
   }
 }

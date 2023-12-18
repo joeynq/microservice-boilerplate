@@ -1,14 +1,14 @@
 import { Thing } from "@domain/shared";
 import { Collection, Entity, OneToMany, Property } from "@mikro-orm/core";
-import { ClientMetadata } from "./ClientMetadata";
+import { Client } from "./Client";
 
 @Entity()
 export class Customer extends Thing {
   @Property()
   name!: string;
 
-  @OneToMany(() => ClientMetadata, "customer", {
+  @OneToMany(() => Client, "customer", {
     orphanRemoval: true,
   })
-  clients = new Collection<ClientMetadata>(this);
+  clients = new Collection<Client>(this);
 }

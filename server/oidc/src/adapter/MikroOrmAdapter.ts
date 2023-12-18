@@ -39,7 +39,7 @@ export interface MikroOrmAdapterOptions<
 @Scope(ProviderScope.INSTANCE)
 export class MikroOrmAdapter<Model extends AdapterModel>
   extends Adapter<Model>
-  implements OidcAdapterMethods, OnInit
+  implements OidcAdapterMethods
 {
   readonly hooks = new Hooks();
   readonly contextName: string;
@@ -48,10 +48,12 @@ export class MikroOrmAdapter<Model extends AdapterModel>
   @Constant("oidc.plugins.mikroOrm.entities")
   readonly modelMap: Record<string, EntityClass<ModelEntity>>;
 
-  @Em()
   protected em!: EntityManager;
 
   get entity() {
+    if (this.collectionName === "clients") {
+      return this.modelMap["Client"]!;
+    }
     const entity = this.modelMap[this.collectionName];
     ensure(
       entity,
@@ -61,8 +63,12 @@ export class MikroOrmAdapter<Model extends AdapterModel>
     return entity;
   }
 
-  get db() {
+  async db() {
     const entity = this.entity;
+    if (!this.em) {
+      const orm = await MikroORM.init(this.context);
+      this.em = orm.em.fork();
+    }
     return this.em.getRepository(entity);
   }
 
@@ -71,11 +77,10 @@ export class MikroOrmAdapter<Model extends AdapterModel>
     @Configuration() protected configuration: Configuration,
   ) {
     super(options, configuration);
-  }
-
-  async $onInit() {
-    const orm = await MikroORM.init(this.context);
-    this.em = orm.em.fork();
+    this.contextName = options.contextName || "default";
+    this.context = configuration.mikroOrm?.find(
+      (ctx) => ctx.contextName === this.contextName,
+    ) as Options;
   }
 
   protected async save<T = never>(...entities: T[]) {
@@ -94,8 +99,13 @@ export class MikroOrmAdapter<Model extends AdapterModel>
     if (Array.isArray(entity)) {
       return entity.map((e) => this.returnEntity(e));
     }
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    return convertToSnakeCase((entity as any).toJSON()) as Model;
+
+    const entityData = (entity as any).toJSON();
+    if (this.collectionName === "clients" || this.collectionName === "Client") {
+      entityData.clientId = entityData._id;
+    }
+
+    return convertToSnakeCase(entityData) as Model;
   }
 
   async create(value: Partial<Model>, expiresAt?: Date): Promise<Model> {
@@ -122,7 +132,8 @@ export class MikroOrmAdapter<Model extends AdapterModel>
     value: Partial<Model>,
     expiresAt?: Date,
   ): Promise<Model | undefined> {
-    const entity = await this.db.findOne(
+    const db = await this.db();
+    const entity = await db.findOne(
       convertToCamelCase(predicate) as FilterQuery<ModelEntity>,
     );
     ensure(entity, `Entity with id "${predicate}" not found`);
@@ -133,7 +144,8 @@ export class MikroOrmAdapter<Model extends AdapterModel>
   }
 
   async upsert(id: string, value: Model, expiresAt?: Date): Promise<Model> {
-    const entity = await this.db.upsert({
+    const db = await this.db();
+    const entity = await db.upsert({
       ...value,
       _id: id,
       expiresAt: expiresAt,
@@ -144,7 +156,8 @@ export class MikroOrmAdapter<Model extends AdapterModel>
   async findOne(
     predicate: Partial<Model> | { _id: string },
   ): Promise<Model | undefined> {
-    const entity = await this.db.findOne(predicate);
+    const db = await this.db();
+    const entity = await db.findOne(predicate);
     if (!entity) {
       return;
     }
@@ -156,7 +169,9 @@ export class MikroOrmAdapter<Model extends AdapterModel>
   }
 
   async findAll(predicate: Partial<Model> = {}): Promise<Model[]> {
-    const entities = await this.db.find(predicate);
+    const db = await this.db();
+    const entities = await db.find(predicate);
+    console.log(JSON.stringify(entities, null, 2));
     return this.returnEntity(entities);
   }
 

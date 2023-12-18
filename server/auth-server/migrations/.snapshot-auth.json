@@ -319,6 +319,83 @@
           "nullable": false,
           "mappedType": "string"
         },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(255)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "mappedType": "string"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(255)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "mappedType": "string"
+        },
+        "is_deleted": {
+          "name": "is_deleted",
+          "type": "boolean",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "default": "false",
+          "mappedType": "boolean"
+        },
+        "date_create": {
+          "name": "date_create",
+          "type": "timestamptz(0)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "length": 0,
+          "mappedType": "datetime"
+        },
+        "date_update": {
+          "name": "date_update",
+          "type": "timestamptz(0)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "length": 0,
+          "mappedType": "datetime"
+        },
+        "data": {
+          "name": "data",
+          "type": "jsonb",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "mappedType": "json"
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamptz(0)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "length": 0,
+          "mappedType": "datetime"
+        },
+        "consumed_at": {
+          "name": "consumed_at",
+          "type": "timestamptz(0)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "length": 0,
+          "mappedType": "datetime"
+        },
         "customer__id": {
           "name": "customer__id",
           "type": "varchar(255)",
@@ -351,16 +428,6 @@
           "nullable": false,
           "mappedType": "string"
         },
-        "client_id": {
-          "name": "client_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 255,
-          "mappedType": "string"
-        },
         "client_secret": {
           "name": "client_secret",
           "type": "varchar(255)",
@@ -386,7 +453,7 @@
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
-          "nullable": true,
+          "nullable": false,
           "mappedType": "json"
         },
         "default_acr_values": {
@@ -413,7 +480,7 @@
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
-          "nullable": false,
+          "nullable": true,
           "mappedType": "json"
         },
         "grant_types": {
@@ -643,136 +710,9 @@
           "mappedType": "enum"
         }
       },
-      "name": "client_metadata",
-      "schema": "public",
-      "indexes": [
-        {
-          "keyName": "client_metadata_pkey",
-          "columnNames": [
-            "_id"
-          ],
-          "composite": false,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {
-        "client_metadata_customer__id_foreign": {
-          "constraintName": "client_metadata_customer__id_foreign",
-          "columnNames": [
-            "customer__id"
-          ],
-          "localTableName": "public.client_metadata",
-          "referencedColumnNames": [
-            "_id"
-          ],
-          "referencedTableName": "public.customer",
-          "updateRule": "cascade"
-        }
-      }
-    },
-    {
-      "columns": {
-        "_id": {
-          "name": "_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "created_by": {
-          "name": "created_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "is_deleted": {
-          "name": "is_deleted",
-          "type": "boolean",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "default": "false",
-          "mappedType": "boolean"
-        },
-        "date_create": {
-          "name": "date_create",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "date_update": {
-          "name": "date_update",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "consumed_at": {
-          "name": "consumed_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "data__id": {
-          "name": "data__id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        }
-      },
       "name": "client",
       "schema": "public",
       "indexes": [
-        {
-          "columnNames": [
-            "data__id"
-          ],
-          "composite": false,
-          "keyName": "client_data__id_unique",
-          "primary": false,
-          "unique": true
-        },
         {
           "keyName": "client_pkey",
           "columnNames": [
@@ -785,16 +725,16 @@
       ],
       "checks": [],
       "foreignKeys": {
-        "client_data__id_foreign": {
-          "constraintName": "client_data__id_foreign",
+        "client_customer__id_foreign": {
+          "constraintName": "client_customer__id_foreign",
           "columnNames": [
-            "data__id"
+            "customer__id"
           ],
           "localTableName": "public.client",
           "referencedColumnNames": [
             "_id"
           ],
-          "referencedTableName": "public.client_metadata",
+          "referencedTableName": "public.customer",
           "updateRule": "cascade"
         }
       }
@@ -1198,6 +1138,15 @@
           "nullable": false,
           "mappedType": "string"
         },
+        "customer__id": {
+          "name": "customer__id",
+          "type": "varchar(255)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "mappedType": "string"
+        },
         "email_verified": {
           "name": "email_verified",
           "type": "boolean",
@@ -1281,6 +1230,18 @@
       ],
       "checks": [],
       "foreignKeys": {
+        "account_customer__id_foreign": {
+          "constraintName": "account_customer__id_foreign",
+          "columnNames": [
+            "customer__id"
+          ],
+          "localTableName": "public.account",
+          "referencedColumnNames": [
+            "_id"
+          ],
+          "referencedTableName": "public.customer",
+          "updateRule": "cascade"
+        },
         "account_profile__id_foreign": {
           "constraintName": "account_profile__id_foreign",
           "columnNames": [

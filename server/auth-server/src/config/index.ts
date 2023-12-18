@@ -41,9 +41,6 @@ export const config: Partial<TsED.Configuration> = configure(
     enabled: !isProduction,
   }),
   useExpressMiddlewares(),
-  useMikroOrm({
-    default: authMikro,
-  }),
   useVite({ package: require.resolve("@auth/web") }),
   useOidc({
     interactionControllers: InteractionsController,
@@ -52,5 +49,8 @@ export const config: Partial<TsED.Configuration> = configure(
       clients: ClientService,
     },
     entities: domainAuth.entities,
+  }),
+  useMikroOrm({
+    default: authMikro,
   }),
 );

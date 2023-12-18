@@ -3,7 +3,6 @@ export * from "./Account";
 export * from "./AuthorizationCode";
 export * from "./Client";
 export * from "./ClientCredentials";
-export * from "./ClientMetadata";
 export * from "./Customer";
 export * from "./Data";
 export * from "./DeviceCode";

@@ -1,5 +1,5 @@
-import { ClientMetadata } from "oidc-provider";
+// import { ClientMetadata } from "oidc-provider";
 
 export interface OidcClientsMethods {
-  findClients(): Promise<ClientMetadata[]>;
+  findClients(): Promise<any>;
 }

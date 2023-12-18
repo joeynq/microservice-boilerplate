@@ -34,9 +34,10 @@ export class OidcMikroOrmPlugin {
       client,
       `OidcClientsMethods service "${this.clientEntity}" not found`,
     );
+    const clients = await client.findClients();
     return {
       ...config,
-      clients: await client.findClients(),
+      clients,
     };
   }
 }

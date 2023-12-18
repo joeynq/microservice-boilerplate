@@ -6,7 +6,7 @@ export type CamelToSnakeCase<S extends string> =
         : ""}${Lowercase<T>}${CamelToSnakeCase<U>}`
     : S;
 
-// object keys to snake case, recursively
+// object keys to snake case, recursively, convert null to undefined
 export type SnakeCaseKeys<T> = {
   [K in keyof T as CamelToSnakeCase<K & string>]: T[K] extends object
     ? SnakeCaseKeys<T[K]>
@@ -17,12 +17,22 @@ export const camelToSnakeCase = (str: string): string => {
   return str.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
 };
 
-export const convertToSnakeCase = <T extends object>(
-  obj: T,
-): SnakeCaseKeys<T> => {
+export function convertToSnakeCase<T extends object>(obj: T): SnakeCaseKeys<T> | undefined;
+export function convertToSnakeCase<T extends object>(
+  obj: T[],
+): SnakeCaseKeys<T>[];
+export function convertToSnakeCase<T extends object>(
+  obj: T | T[],
+): SnakeCaseKeys<T> | SnakeCaseKeys<T>[] | undefined {
+  if (Array.isArray(obj)) {
+    return obj.filter(Boolean).map((o) => convertToSnakeCase(o)!);
+  }
+  if (typeof obj !== "object" || obj === null) {
+    return obj === null ? undefined : obj;
+  }
   const snakeCaseObj = {} as SnakeCaseKeys<T>;
   for (const [key, value] of Object.entries(obj)) {
-    if (typeof value === "object" && value !== null) {
+    if (typeof value === "object") {
       // @ts-ignore
       snakeCaseObj[key.toSnakeCase()] = convertToSnakeCase(value);
     } else {
@@ -31,7 +41,7 @@ export const convertToSnakeCase = <T extends object>(
     }
   }
   return snakeCaseObj;
-};
+}
 
 export type SnakeToCamelCase<S extends string> =
   S extends `${infer T}_${infer U}`

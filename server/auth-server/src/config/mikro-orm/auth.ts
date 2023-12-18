@@ -1,14 +1,18 @@
 import { defineConfig } from "@mikro-orm/core";
 import { PostgreSqlDriver } from "@mikro-orm/postgresql";
 import { requireDomain } from "@module/infra";
+import { ensure } from "@repo/utils";
+import { parse } from "@repo/utils/url";
 
 const domainAuth = requireDomain("@domain/auth");
 
+ensure(process.env.DATABASE_URL, "DATABASE_URL is not defined");
+
+const parsed = parse(process.env.DATABASE_URL);
+ensure(parsed, "DATABASE_URL is not valid");
+
 export default defineConfig({
   entities: domainAuth.entities,
-  dbName: "auth",
-  host: "localhost",
-  user: "postgres",
-  password: "postgres",
+  clientUrl: process.env.DATABASE_URL,
   driver: PostgreSqlDriver,
 });

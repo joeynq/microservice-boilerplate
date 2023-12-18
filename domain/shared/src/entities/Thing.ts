@@ -4,7 +4,7 @@ import { BaseEntity } from "./BaseEntity";
 @Entity({ abstract: true })
 export abstract class Thing extends BaseEntity {
   @Property({ nullable: true })
-  createdBy!: string;
+  createdBy?: string;
 
   @Property({ nullable: true })
   updatedBy?: string;
