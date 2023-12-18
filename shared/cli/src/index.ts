@@ -1,4 +1,4 @@
-#!/usr/bin/env ts-node
+#!/usr/bin/env node -r ts-node/register
 import "reflect-metadata";
 import { program } from "./program";
 

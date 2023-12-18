@@ -5,9 +5,6 @@ import { TokenData } from "./TokenData";
 @Entity({ discriminatorValue: "DeviceCode" })
 export class DeviceCodeData extends TokenData {
   @Property()
-  kind!: "DeviceCode";
-
-  @Property()
   errorDescription?: string;
 
   @Property()

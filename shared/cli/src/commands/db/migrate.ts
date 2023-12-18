@@ -6,9 +6,10 @@ import { resolve } from "node:path";
 import { choose } from "promptly";
 import { rimraf } from "rimraf";
 import { configDb } from "../../utils/configDb";
+import { guessDotEnv } from "../../utils/guessDotEnv";
 
 interface MigrateOptions {
-  env: string;
+  env?: string;
   help?: boolean;
   reset?: boolean;
   yes?: boolean;
@@ -16,8 +17,8 @@ interface MigrateOptions {
 
 export const migrate = async (domain: string, options: MigrateOptions) => {
   ensure(domain, "Missing <domain> argument");
-  ensure(options.env, "Missing --env option");
-  dotenv({ path: resolve(process.cwd(), options.env) });
+
+  dotenv({ path: resolve(process.cwd(), guessDotEnv(options.env)) });
 
   const migrationsDir = resolve(
     process.cwd(),
@@ -29,6 +30,7 @@ export const migrate = async (domain: string, options: MigrateOptions) => {
     migrations: {
       snapshot: true,
       pathTs: migrationsDir,
+      emit: "js",
     },
   });
 

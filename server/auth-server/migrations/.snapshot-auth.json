@@ -1809,6 +1809,23 @@
           "nullable": false,
           "mappedType": "integer"
         },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "enumItems": [
+            "AccessToken",
+            "DeviceCode",
+            "InitialAccessToken",
+            "PushedAuthorizationRequest",
+            "RefreshToken",
+            "RegistrationAccessToken"
+          ],
+          "mappedType": "enum"
+        },
         "format": {
           "name": "format",
           "type": "varchar(255)",
@@ -2069,23 +2086,6 @@
           "primary": false,
           "nullable": true,
           "mappedType": "integer"
-        },
-        "kind": {
-          "name": "kind",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "enumItems": [
-            "AccessToken",
-            "DeviceCode",
-            "InitialAccessToken",
-            "PushedAuthorizationRequest",
-            "RefreshToken",
-            "RegistrationAccessToken"
-          ],
-          "mappedType": "string"
         },
         "gty": {
           "name": "gty",

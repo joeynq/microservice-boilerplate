@@ -5,9 +5,6 @@ import { TokenData } from "./TokenData";
 @Entity({ discriminatorValue: "RefreshToken" })
 export class RefreshTokenData extends TokenData {
   @Property()
-  kind!: "RefreshToken";
-
-  @Property()
   rotations!: number;
 
   @Property()

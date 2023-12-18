@@ -5,9 +5,6 @@ import { TokenData } from "./TokenData";
 @Entity({ discriminatorValue: "AccessToken" })
 export class AccessTokenData extends TokenData {
   @Property()
-  kind!: "AccessToken";
-
-  @Property()
   gty!: string;
 }
 

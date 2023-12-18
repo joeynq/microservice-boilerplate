@@ -5,9 +5,6 @@ import { TokenData } from "./TokenData";
 @Entity({ discriminatorValue: "PushedAuthorizationRequest" })
 export class PushedAuthorizationRequestData extends TokenData {
   @Property()
-  kind!: "PushedAuthorizationRequest";
-
-  @Property()
   request!: object;
 }
 
