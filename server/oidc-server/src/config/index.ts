@@ -1,5 +1,5 @@
-import { InteractionsController } from "@auth/http/controllers";
-import { AccountService, ClientService } from "@auth/http/services";
+import { InteractionsController } from "@oidc/rest/controllers";
+import { AccountService, ClientService } from "@oidc/rest/services";
 import { configure, requireDomain } from "@module/infra";
 import {
   useExpressMiddlewares,
@@ -11,11 +11,11 @@ import {
 } from "@module/infra/bootstrap";
 import { readFileSync } from "fs";
 import { envs, isProduction } from "./envs";
-import { authMikro } from "./mikro-orm";
+import { oidcDb } from "./mikro-orm";
 
 const pkg = JSON.parse(readFileSync("./package.json", { encoding: "utf8" }));
 
-const domainAuth = requireDomain("@domain/auth");
+const domainAuth = requireDomain("@domain/oidc");
 
 export const config: Partial<TsED.Configuration> = configure(
   {
@@ -39,7 +39,7 @@ export const config: Partial<TsED.Configuration> = configure(
     enabled: !isProduction,
   }),
   useExpressMiddlewares(),
-  useVite({ package: require.resolve("@auth/web") }),
+  useVite({ package: require.resolve("@oidc/web") }),
   useOidc({
     interactionControllers: InteractionsController,
     services: {
@@ -49,6 +49,6 @@ export const config: Partial<TsED.Configuration> = configure(
     entities: domainAuth.entities,
   }),
   useMikroOrm({
-    default: authMikro,
+    default: oidcDb,
   }),
 );

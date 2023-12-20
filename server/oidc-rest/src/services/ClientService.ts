@@ -3,7 +3,7 @@ import "@module/oidc";
 import { ensure } from "@repo/utils/ensure";
 import { Configuration, Injectable } from "@tsed/di";
 import "@tsed/mikro-orm";
-import { Client } from "@domain/auth/entities";
+import { Client } from "@domain/oidc/entities";
 import { Client as Model } from "../dto";
 import { convertToSnakeCase } from "@repo/utils";
 

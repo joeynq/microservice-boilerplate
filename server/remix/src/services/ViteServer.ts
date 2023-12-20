@@ -2,7 +2,7 @@ import { Logger } from "@tsed/common";
 import { Env } from "@tsed/core";
 import { Configuration, registerProvider } from "@tsed/di";
 import sirv from "sirv";
-import { createServer, ViteDevServer } from "vite";
+import { createServer, LogLevel, ViteDevServer } from "vite";
 import { ViteConfig } from "../interfaces/ViteConfig";
 
 export const VITE_SERVER = Symbol.for("VITE_DEV_SERVER");
@@ -27,7 +27,8 @@ registerProvider({
           ...(config?.server || {}),
           middlewareMode: true,
         },
-        logLevel: String(config.logLevel || level) as any,
+        appType: "custom",
+        logLevel: String(config.logLevel || level) as LogLevel,
       });
     }
 
@@ -42,7 +43,7 @@ registerProvider({
     });
   },
   hooks: {
-    $onDestroy(viteDevServer: Partial<ViteDevServer>): Promise<any> | void {
+    $onDestroy(viteDevServer: Partial<ViteDevServer>): Promise<unknown> | void {
       return viteDevServer.close && viteDevServer.close();
     },
   },

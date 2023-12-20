@@ -4,7 +4,7 @@ import { requireDomain } from "@module/infra";
 import { ensure } from "@repo/utils";
 import { parse } from "@repo/utils/url";
 
-const domainAuth = requireDomain("@domain/auth");
+const domainAuth = requireDomain("@domain/oidc");
 
 ensure(process.env.DATABASE_URL, "DATABASE_URL is not defined");
 

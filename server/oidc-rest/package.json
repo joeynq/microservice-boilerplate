@@ -1,5 +1,5 @@
 {
-  "name": "@auth/http",
+  "name": "@oidc/rest",
   "version": "1.0.0",
   "description": "",
   "main": "./src/index.ts",
@@ -15,7 +15,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@domain/auth": "workspace:^",
+    "@domain/oidc": "workspace:^",
     "@mikro-orm/core": "^5.9.5",
     "@module/oidc": "workspace:^",
     "@module/vite-remix": "workspace:*",
@@ -33,7 +33,7 @@
     "oidc-provider": "^8.4.2"
   },
   "peerDependencies": {
-    "@domain/auth": "workspace:^",
+    "@domain/oidc": "workspace:^",
     "@mikro-orm/core": "^5.9.5",
     "@module/oidc": "workspace:^",
     "@module/vite-remix": "workspace:*",

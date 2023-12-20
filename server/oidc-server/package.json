@@ -1,5 +1,5 @@
 {
-  "name": "@auth/server",
+  "name": "@oidc/server",
   "version": "1.0.0",
   "description": "",
   "scripts": {
@@ -11,9 +11,9 @@
     "seed": "pnpm @cli db:seed auth"
   },
   "dependencies": {
-    "@auth/http": "workspace:*",
-    "@auth/web": "workspace:*",
-    "@domain/auth": "workspace:*",
+    "@oidc/rest": "workspace:*",
+    "@oidc/web": "workspace:*",
+    "@domain/oidc": "workspace:*",
     "@mikro-orm/core": "^5.9.5",
     "@mikro-orm/postgresql": "^5.9.5",
     "@module/infra": "workspace:*",
@@ -61,7 +61,7 @@
     "method-override": "^3.0.0",
     "oidc-provider": "^8.4.2",
     "uuid": "^9.0.1",
-    "vite": "^4.5.1"
+    "vite": "^5.0.10"
   },
   "devDependencies": {
     "@mikro-orm/cli": "^5.9.5",

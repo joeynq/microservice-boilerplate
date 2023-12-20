@@ -27,7 +27,7 @@
     "ts-import": "4.0.0-beta.10"
   },
   "devDependencies": {
-    "@domain/auth": "workspace:*",
+    "@domain/oidc": "workspace:*",
     "@module/infra": "workspace:*",
     "@repo/utils": "workspace:*",
     "@types/archiver": "^5.3.3",

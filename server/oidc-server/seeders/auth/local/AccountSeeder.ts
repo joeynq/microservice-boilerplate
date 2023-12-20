@@ -1,7 +1,7 @@
-import { Account, Client, Customer } from "@domain/auth/entities";
+import { Account, Client, Customer } from "@domain/oidc/entities";
 import { EntityManager } from "@mikro-orm/core";
 import { Seeder } from "@mikro-orm/seeder";
-import { GrantType, ResponseType, Scope } from "@domain/auth/value-objects";
+import { GrantType, ResponseType, Scope } from "@domain/oidc/value-objects";
 import { hash } from "argon2";
 
 export class AccountSeeder extends Seeder {
