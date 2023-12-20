@@ -1,0 +1,39 @@
+import { PlatformApplication } from "@tsed/common";
+import { Inject, Module } from "@tsed/di";
+import { PlatformRenderOptions, PlatformViews } from "@tsed/platform-views";
+import { ViteRendererMiddleware } from "./middlewares/ViteRendererMiddleware";
+import { VITE_SERVER, ViteService } from "./services";
+
+@Module({
+  imports: [],
+})
+export class ViteModule {
+  @Inject()
+  protected app: PlatformApplication;
+
+  @Inject()
+  protected platformView: PlatformViews;
+
+  @Inject()
+  protected viteService: ViteService;
+
+  @Inject(VITE_SERVER)
+  protected viteServer: VITE_SERVER;
+
+  $onInit() {
+    this.platformView.registerEngine("vite", {
+      options: {},
+      render: async (path: string, options: PlatformRenderOptions) => {
+        return (await this.viteService.render(path, options)) || "";
+      },
+    });
+  }
+
+  $afterInit() {
+    this.app.use(this.viteServer.middlewares);
+  }
+
+  $afterRoutesInit() {
+    return this.app.get("*", ViteRendererMiddleware);
+  }
+}

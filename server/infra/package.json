@@ -15,6 +15,7 @@
   "peerDependencies": {
     "@mikro-orm/core": "^5.9.5",
     "@module/oidc": "workspace:*",
+    "@module/vite-remix": "workspace:*",
     "@repo/utils": "workspace:*",
     "@tsed/adapters": "^7.52.0",
     "@tsed/adapters-redis": "^7.52.0",
@@ -27,13 +28,13 @@
     "@tsed/platform-cache": "^7.52.0",
     "@tsed/platform-views": "^7.52.0",
     "@tsed/swagger": "^7.52.0",
-    "@tsed/vite-ssr-plugin": "^7.52.0",
     "ioredis": "^5.3.2",
     "oidc-provider": "^8.4.2"
   },
   "devDependencies": {
     "@mikro-orm/core": "^5.9.5",
     "@module/oidc": "workspace:*",
+    "@module/vite-remix": "workspace:*",
     "@repo/utils": "workspace:*",
     "@tsed/adapters": "^7.52.0",
     "@tsed/adapters-redis": "^7.52.0",
@@ -46,7 +47,6 @@
     "@tsed/platform-cache": "^7.52.0",
     "@tsed/platform-views": "^7.52.0",
     "@tsed/swagger": "^7.52.0",
-    "@tsed/vite-ssr-plugin": "^7.52.0",
     "@types/node": "^20.10.3",
     "@types/oidc-provider": "^8.4.3",
     "ioredis": "^5.3.2",

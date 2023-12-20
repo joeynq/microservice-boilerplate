@@ -1,3 +1,4 @@
+import { ViteRemix } from "@module/vite-remix";
 import { Inject, Post } from "@tsed/common";
 import {
   Interaction,
@@ -7,7 +8,6 @@ import {
   Prompt,
 } from "@tsed/oidc-provider";
 import { Name } from "@tsed/schema";
-import { Vite } from "@tsed/vite-ssr-plugin";
 
 @Interaction({
   name: "consent",
@@ -18,7 +18,7 @@ export class ConsentInteraction implements InteractionMethods {
   @Inject()
   oidc: OidcProvider;
 
-  @Vite()
+  @ViteRemix()
   async $prompt(@OidcCtx() oidcCtx: OidcCtx): Promise<any> {
     const account = await oidcCtx.findAccount();
     return oidcCtx.interactionPrompt({

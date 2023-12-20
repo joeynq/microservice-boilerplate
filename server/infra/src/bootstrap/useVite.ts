@@ -1,4 +1,4 @@
-import "@tsed/vite-ssr-plugin";
+import "@module/vite-remix";
 import { dirname } from "node:path";
 
 export interface ViteConfig {

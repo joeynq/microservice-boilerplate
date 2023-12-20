@@ -1,3 +1,4 @@
+import { ViteRemix } from "@module/vite-remix";
 import { BodyParams, Inject, Post } from "@tsed/common";
 import { Env } from "@tsed/core";
 import { Constant } from "@tsed/di";
@@ -11,7 +12,6 @@ import {
   Uid,
 } from "@tsed/oidc-provider";
 import { Name } from "@tsed/schema";
-import { Vite } from "@tsed/vite-ssr-plugin";
 import { AccountService } from "../services";
 
 @Interaction({
@@ -28,7 +28,7 @@ export class LoginInteraction implements InteractionMethods {
 
   $onCreate() {}
 
-  @Vite()
+  @ViteRemix()
   async $prompt(
     @OidcCtx() oidcCtx: OidcCtx,
     @Prompt() prompt: Prompt,
@@ -45,7 +45,7 @@ export class LoginInteraction implements InteractionMethods {
   }
 
   @Post("/login")
-  @Vite()
+  @ViteRemix()
   async submit(@BodyParams() payload: any, @OidcCtx() oidcCtx: OidcCtx) {
     oidcCtx.checkInteractionName("login");
 

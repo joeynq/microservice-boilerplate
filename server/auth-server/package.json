@@ -18,6 +18,7 @@
     "@mikro-orm/postgresql": "^5.9.5",
     "@module/infra": "workspace:*",
     "@module/oidc": "workspace:*",
+    "@module/vite-remix": "workspace:*",
     "@repo/utils": "workspace:*",
     "@tsed/adapters": "^7.52.0",
     "@tsed/adapters-redis": "^7.52.0",
@@ -45,7 +46,6 @@
     "@tsed/platform-views": "^7.52.0",
     "@tsed/schema": "^7.52.0",
     "@tsed/swagger": "^7.52.0",
-    "@tsed/vite-ssr-plugin": "^7.52.0",
     "ajv": "^8.12.0",
     "argon2": "^0.31.2",
     "barrelsby": "^2.8.1",
@@ -61,8 +61,7 @@
     "method-override": "^3.0.0",
     "oidc-provider": "^8.4.2",
     "uuid": "^9.0.1",
-    "vite": "^4.5.1",
-    "vite-plugin-ssr": "^0.4.142"
+    "vite": "^4.5.1"
   },
   "devDependencies": {
     "@mikro-orm/cli": "^5.9.5",
