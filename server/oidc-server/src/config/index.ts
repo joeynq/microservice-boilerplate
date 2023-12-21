@@ -4,14 +4,14 @@ import { configure, requireDomain } from "@module/infra";
 import {
   useExpressMiddlewares,
   useMikroOrm,
-  useOidc,
   useRedis,
   useSwagger,
-  useVite,
 } from "@module/infra/bootstrap";
 import { readFileSync } from "fs";
 import { envs, isProduction } from "./envs";
 import { oidcDb } from "./mikro-orm";
+import { useVite } from "../../../remix/src";
+import { useOidc } from "@module/oidc";
 
 const pkg = JSON.parse(readFileSync("./package.json", { encoding: "utf8" }));
 

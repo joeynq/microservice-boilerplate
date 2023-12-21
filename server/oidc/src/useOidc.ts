@@ -1,9 +1,9 @@
-import { OidcClientsMethods } from "@module/oidc";
 import { AnyClass, arrayToRecord } from "@repo/utils/object";
 import { OIDCRedisAdapter, RedisAdapter } from "@tsed/adapters-redis";
 import { Type } from "@tsed/core";
 import { OidcAccountsMethods, OidcSettings } from "@tsed/oidc-provider";
 import { PlatformViewsSettings } from "@tsed/platform-views";
+import { OidcClientsMethods } from "./interfaces";
 
 export interface UseOidcConfig extends Omit<OidcSettings, "Accounts"> {
   connectionName?: string;

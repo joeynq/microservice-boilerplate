@@ -110,9 +110,6 @@ importers:
 
   client/admin-web:
     dependencies:
-      '@axa-fr/react-oidc':
-        specifier: ^7.13.11
-        version: 7.13.11(react@18.2.0)
       '@mantine/core':
         specifier: ^7.3.2
         version: 7.3.2(@mantine/hooks@7.3.2)(@types/react@18.2.45)(react-dom@18.2.0)(react@18.2.0)
@@ -131,9 +128,6 @@ importers:
       '@remix-run/serve':
         specifier: ^2.4.0
         version: 2.4.0(typescript@5.3.3)
-      '@types/compression':
-        specifier: ^1.7.2
-        version: 1.7.5
       '@types/express':
         specifier: ^4.17.17
         version: 4.17.21
@@ -216,9 +210,6 @@ importers:
       tailwindcss:
         specifier: ^3.4.0
         version: 3.4.0(ts-node@10.9.2)
-      vite-tsconfig-paths:
-        specifier: ^4.2.2
-        version: 4.2.2(typescript@5.3.3)(vite@5.0.10)
 
   client/oidc-web:
     dependencies:
@@ -325,9 +316,6 @@ importers:
       tailwindcss:
         specifier: ^3.4.0
         version: 3.4.0(ts-node@10.9.2)
-      vite-tsconfig-paths:
-        specifier: ^4.2.2
-        version: 4.2.2(typescript@5.3.3)(vite@5.0.10)
 
   domain/oidc:
     devDependencies:
@@ -367,25 +355,17 @@ importers:
         version: 5.3.3
 
   server/infra:
+    dependencies:
+      '@tsed/adapters':
+        specifier: ^7.52.0
+        version: 7.52.0(@tsed/ajv@7.52.0)(@tsed/common@7.52.0)(@tsed/core@7.52.0)(@tsed/di@7.52.0)(@tsed/json-mapper@7.52.0)(@tsed/schema@7.52.0)
     devDependencies:
       '@mikro-orm/core':
         specifier: ^5.9.5
         version: 5.9.5(@mikro-orm/migrations@5.9.5)(@mikro-orm/postgresql@5.9.5)(@mikro-orm/seeder@5.9.5)
-      '@module/oidc':
-        specifier: workspace:*
-        version: link:../oidc
-      '@module/vite-remix':
-        specifier: workspace:*
-        version: link:../remix
       '@repo/utils':
         specifier: workspace:*
         version: link:../../shared/utils
-      '@tsed/adapters':
-        specifier: ^7.52.0
-        version: 7.52.0(@tsed/ajv@7.52.0)(@tsed/common@7.52.0)(@tsed/core@7.52.0)(@tsed/di@7.52.0)(@tsed/json-mapper@7.52.0)(@tsed/schema@7.52.0)
-      '@tsed/adapters-redis':
-        specifier: ^7.52.0
-        version: 7.52.0(@tsed/adapters@7.52.0)(@tsed/common@7.52.0)(@tsed/core@7.52.0)(@tsed/di@7.52.0)(ioredis-mock@8.9.0)(ioredis@5.3.2)(uuid@8.3.2)
       '@tsed/core':
         specifier: ^7.52.0
         version: 7.52.0
@@ -401,30 +381,18 @@ importers:
       '@tsed/mikro-orm':
         specifier: ^7.52.0
         version: 7.52.0(@mikro-orm/core@5.9.5)(@tsed/common@7.52.0)(@tsed/core@7.52.0)(@tsed/di@7.52.0)(@tsed/logger@6.6.3)
-      '@tsed/oidc-provider':
-        specifier: ^7.52.0
-        version: 7.52.0(@tsed/ajv@7.52.0)(@tsed/common@7.52.0)(@tsed/core@7.52.0)(@tsed/di@7.52.0)(@tsed/json-mapper@7.52.0)(@tsed/schema@7.52.0)(oidc-provider@8.4.3)
       '@tsed/platform-cache':
         specifier: ^7.52.0
         version: 7.52.0(@tsed/core@7.52.0)(@tsed/di@7.52.0)(@tsed/json-mapper@7.52.0)(@tsed/schema@7.52.0)
-      '@tsed/platform-views':
-        specifier: ^7.52.0
-        version: 7.52.0(@tsed/core@7.52.0)(@tsed/di@7.52.0)(@tsed/engines@7.52.0)(@tsed/exceptions@7.52.0)(@tsed/schema@7.52.0)
       '@tsed/swagger':
         specifier: ^7.52.0
         version: 7.52.0(@tsed/common@7.52.0)
       '@types/node':
         specifier: ^20.10.3
         version: 20.10.5
-      '@types/oidc-provider':
-        specifier: ^8.4.3
-        version: 8.4.3
       ioredis:
         specifier: ^5.3.2
         version: 5.3.2
-      oidc-provider:
-        specifier: ^8.4.2
-        version: 8.4.3
 
   server/oidc:
     devDependencies:
@@ -437,6 +405,9 @@ importers:
       '@tsed/adapters':
         specifier: ^7.52.0
         version: 7.52.0(@tsed/ajv@7.52.0)(@tsed/common@7.52.0)(@tsed/core@7.52.0)(@tsed/di@7.52.0)(@tsed/json-mapper@7.52.0)(@tsed/schema@7.52.0)
+      '@tsed/adapters-redis':
+        specifier: ^7.52.0
+        version: 7.52.0(@tsed/adapters@7.52.0)(@tsed/common@7.52.0)(@tsed/core@7.52.0)(@tsed/di@7.52.0)(ioredis-mock@8.9.0)(ioredis@5.3.2)(uuid@8.3.2)
       '@tsed/core':
         specifier: ^7.52.0
         version: 7.52.0
@@ -449,6 +420,9 @@ importers:
       '@tsed/oidc-provider':
         specifier: ^7.52.0
         version: 7.52.0(@tsed/ajv@7.52.0)(@tsed/common@7.52.0)(@tsed/core@7.52.0)(@tsed/di@7.52.0)(@tsed/json-mapper@7.52.0)(@tsed/schema@7.52.0)(oidc-provider@8.4.3)
+      '@tsed/platform-views':
+        specifier: ^7.52.0
+        version: 7.52.0(@tsed/core@7.52.0)(@tsed/di@7.52.0)(@tsed/engines@7.52.0)(@tsed/exceptions@7.52.0)(@tsed/schema@7.52.0)
       '@tsed/schema':
         specifier: ^7.52.0
         version: 7.52.0(@tsed/core@7.52.0)(@tsed/openspec@7.52.0)
@@ -897,29 +871,6 @@ packages:
       '@jridgewell/gen-mapping': 0.3.3
       '@jridgewell/trace-mapping': 0.3.20
     dev: true
-
-  /@axa-fr/oidc-client-service-worker@7.13.11:
-    resolution: {integrity: sha512-ZqiUVftQaGTTJh1R04L5IphF1nI6Jidux5GidaKvZTTcrp2WS3vcjH+Qr6IUkS6NXXgCShqIZILwVmWMlHSF1w==}
-    dev: false
-
-  /@axa-fr/oidc-client@7.13.11:
-    resolution: {integrity: sha512-7N1mAAti4drZ4gJtcFpER73Yw9UI3ZIMYNg//b9jAuNW504I4Ao4lqxwbg06ogLwcYrW0BMCuutrKchB3SU2zA==}
-    requiresBuild: true
-    dependencies:
-      '@axa-fr/oidc-client-service-worker': 7.13.11
-    dev: false
-
-  /@axa-fr/react-oidc@7.13.11(react@18.2.0):
-    resolution: {integrity: sha512-nCu4aA1dwphzArAyYJBb4DMYb884jwstBN+ZphWisu/UOGSn0Jg/Zj1Ux6q+zBkswrdP5zLeaqxIM5cHUX9jxw==}
-    requiresBuild: true
-    peerDependencies:
-      react: ^17.0.0 || ^18.0.0
-    dependencies:
-      '@axa-fr/oidc-client': 7.13.11
-      '@axa-fr/oidc-client-service-worker': 7.13.11
-      base64-js: 1.5.1
-      react: 18.2.0
-    dev: false
 
   /@babel/code-frame@7.23.5:
     resolution: {integrity: sha512-CgH3s1a96LipHCmSUmYFPwY7MNx8C3avkq7i4Wl3cfa662ldtUe4VM1TPXX70pfmrlWTb6jLqTYrZyT2ZTJBgA==}
@@ -4788,6 +4739,7 @@ packages:
 
   /base64-js@1.5.1:
     resolution: {integrity: sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==}
+    dev: true
 
   /basic-auth@2.0.1:
     resolution: {integrity: sha512-NF+epuEdnUYVlGuhaxbbq+dvJttwLnGY+YixlXlME5KpQ5W3CnXA5cVTneY3SPbPDRkcjMbifrwmFYcClgOZeg==}
@@ -7430,10 +7382,6 @@ packages:
       path-type: 5.0.0
       slash: 5.1.0
       unicorn-magic: 0.1.0
-    dev: true
-
-  /globrex@0.1.2:
-    resolution: {integrity: sha512-uHJgbwAMwNFf5mLst7IWLNg14x1CkeqglJb/K3doi4dw6q2IvAAmM/Y81kevy83wP+Sst+nutFTYOGg3d1lsxg==}
     dev: true
 
   /gopd@1.0.1:
@@ -11992,19 +11940,6 @@ packages:
       v8-compile-cache-lib: 3.0.1
       yn: 3.1.1
 
-  /tsconfck@2.1.2(typescript@5.3.3):
-    resolution: {integrity: sha512-ghqN1b0puy3MhhviwO2kGF8SeMDNhEbnKxjK7h6+fvY9JAxqvXi8y5NAHSQv687OVboS2uZIByzGd45/YxrRHg==}
-    engines: {node: ^14.13.1 || ^16 || >=18}
-    hasBin: true
-    peerDependencies:
-      typescript: ^4.3.5 || ^5.0.0
-    peerDependenciesMeta:
-      typescript:
-        optional: true
-    dependencies:
-      typescript: 5.3.3
-    dev: true
-
   /tsconfig-paths@3.15.0:
     resolution: {integrity: sha512-2Ac2RgzDe/cn48GvOe3M+o82pEFewD3UPbyoUHHdKasHwJKjds4fLXWf/Ux5kATBKN20oaFGu+jbElp1pos0mg==}
     dependencies:
@@ -12580,23 +12515,6 @@ packages:
       - sugarss
       - supports-color
       - terser
-    dev: true
-
-  /vite-tsconfig-paths@4.2.2(typescript@5.3.3)(vite@5.0.10):
-    resolution: {integrity: sha512-dq0FjyxHHDnp0uS3P12WEOX2W7NeuLzX9AWP38D7Zw2CTbFErapwQVlCiT5DMJcVWKQ1MMdTe92PZl/rBQ7qcw==}
-    peerDependencies:
-      vite: '*'
-    peerDependenciesMeta:
-      vite:
-        optional: true
-    dependencies:
-      debug: 4.3.4
-      globrex: 0.1.2
-      tsconfck: 2.1.2(typescript@5.3.3)
-      vite: 5.0.10(@types/node@20.10.5)
-    transitivePeerDependencies:
-      - supports-color
-      - typescript
     dev: true
 
   /vite@4.5.1(@types/node@20.10.5):
