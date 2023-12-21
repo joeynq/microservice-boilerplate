@@ -30,6 +30,7 @@
     "@typescript-eslint/no-namespace": "off",
     "@typescript-eslint/no-var-requires": "off",
     "prettier/prettier": "error",
+    "react-refresh/only-export-components": "off",
     "sonarjs/no-duplicate-string": ["off", { "threshold": 5 }],
     "sonarjs/cognitive-complexity": "warn",
     "unused-imports/no-unused-imports": "error",

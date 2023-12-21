@@ -7,8 +7,8 @@
     "barrels": "barrelsby --config .barrelsby.json",
     "start": "tsnd --inspect --exit-child --cls --ignore-watch node_modules --respawn --transpile-only -r tsconfig-paths/register src/index.ts",
     "start:prod": "cross-env NODE_ENV=production node dist/index.js",
-    "migrate": "pnpm @cli db:migrate auth",
-    "seed": "pnpm @cli db:seed auth"
+    "migrate": "pnpm @cli db:migrate oidc",
+    "seed": "pnpm @cli db:seed oidc"
   },
   "dependencies": {
     "@oidc/rest": "workspace:*",

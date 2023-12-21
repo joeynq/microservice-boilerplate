@@ -4,8 +4,8 @@ import { Env } from "@tsed/core";
 import { Constant } from "@tsed/di";
 import { Interaction, InteractionMethods, OidcCtx } from "@tsed/oidc-provider";
 import { Name } from "@tsed/schema";
-import { AccountService } from "../services";
 import { LoginPayload } from "../dto/LoginPayload";
+import { AccountService } from "../services";
 
 @Interaction({
   name: "login",
@@ -30,7 +30,6 @@ export class LoginInteraction implements InteractionMethods {
   }
 
   @Post("/login")
-  @ViteRemix()
   async submit(
     @BodyParams() payload: LoginPayload,
     @OidcCtx() oidcCtx: OidcCtx,
@@ -41,6 +40,8 @@ export class LoginInteraction implements InteractionMethods {
       payload.email,
       payload.password,
     );
+
+    console.log("account", account);
 
     if (!account) {
       return oidcCtx.interactionPrompt({

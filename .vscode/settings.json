@@ -12,11 +12,13 @@
     "presentationml",
     "quicktime",
     "requestable",
+    "signin",
     "sirv",
     "sonarjs",
     "spreadsheetml",
     "tailwindcss",
     "tsed",
+    "valibot",
     "wordprocessingml"
   ]
 }

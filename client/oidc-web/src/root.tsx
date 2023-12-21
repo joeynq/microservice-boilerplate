@@ -11,30 +11,15 @@ import "~/assets/index.css";
 
 export default function App() {
   return (
-    <Document>
-      <Outlet />
-    </Document>
-  );
-}
-
-function Document({
-  title,
-  children,
-}: {
-  title?: string;
-  children: React.ReactNode;
-}) {
-  return (
     <html lang="en">
       <head>
-        {title ? <title>{title}</title> : null}
         <Meta />
         <Links />
         <ColorSchemeScript />
       </head>
       <body>
         <MantineProvider>
-          {children}
+          <Outlet />
           <ScrollRestoration />
           <Scripts />
           <LiveReload />

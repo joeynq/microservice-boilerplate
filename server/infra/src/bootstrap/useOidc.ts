@@ -51,8 +51,7 @@ export const useOidc = (
       pkce: {
         methods: ["S256"],
         required: (ctx) => {
-          // return !ctx.oidc.params?.id_token_hint;
-          return false;
+          return !ctx.oidc.params?.id_token_hint;
         },
       },
       features: {
@@ -62,7 +61,14 @@ export const useOidc = (
       issueRefreshToken() {
         return true;
       },
-      scopes: ["address", "email", "phone", "profile", "offline_access", "openid"],
+      scopes: [
+        "address",
+        "email",
+        "phone",
+        "profile",
+        "offline_access",
+        "openid",
+      ],
       allowHttpLocalhost: true,
       ...other,
     },
