@@ -1,7 +1,7 @@
-import { Entity, ManyToOne, OneToOne, Property } from "@mikro-orm/core";
 import { Thing } from "@domain/shared";
-import { Profile } from "./Profile";
+import { Entity, ManyToOne, OneToOne, Property } from "@mikro-orm/core";
 import { Customer } from ".";
+import { Profile } from "./Profile";
 
 @Entity()
 export class Account extends Thing {

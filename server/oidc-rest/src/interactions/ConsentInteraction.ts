@@ -19,7 +19,7 @@ export class ConsentInteraction implements InteractionMethods {
   oidc: OidcProvider;
 
   @ViteRemix()
-  async $prompt(@OidcCtx() oidcCtx: OidcCtx): Promise<any> {
+  async $prompt(@OidcCtx() oidcCtx: OidcCtx) {
     const account = await oidcCtx.findAccount();
     return oidcCtx.interactionPrompt({
       title: "Authorize",
@@ -61,7 +61,7 @@ export class ConsentInteraction implements InteractionMethods {
 
     const grantId = await grant.save();
 
-    const consent: any = {};
+    const consent: Record<string, unknown> = {};
 
     if (!oidcCtx.grantId) {
       // we don't have to pass grantId to consent, we're just modifying existing one

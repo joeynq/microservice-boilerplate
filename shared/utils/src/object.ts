@@ -1,69 +1,34 @@
 import { ensure } from "./ensure";
+import { PathValue, Path } from "./internal/object";
+
+export type { PathValue, Path } from "./internal/object";
 
 export const hasOwn = (object: object, key: string) => {
   return object != null && Object.hasOwnProperty.call(object, key);
 };
 
-type NestedKeyOf<ObjectType> = {
-  [Key in keyof ObjectType & (string | number)]: ObjectType[Key] extends object
-    ? `${Key}` | `${Key}.${NestedKeyOf<ObjectType[Key]>}`
-    : `${Key}`;
-}[keyof ObjectType & (string | number)];
-
-type GetIndexedField<T, K> = K extends keyof T
-  ? T[K]
-  : K extends `${number}`
-    ? "0" extends keyof T
-      ? undefined
-      : number extends keyof T
-        ? T[number]
-        : undefined
-    : undefined;
-type FieldWithPossiblyUndefined<T, Key> =
-  | GetFieldType<Exclude<T, undefined>, Key>
-  | Extract<T, undefined>;
-type IndexedFieldWithPossiblyUndefined<T, Key> =
-  | GetIndexedField<Exclude<T, undefined>, Key>
-  | Extract<T, undefined>;
-export type GetFieldType<T, P> = P extends `${infer Left}.${infer Right}`
-  ? Left extends keyof T
-    ? FieldWithPossiblyUndefined<T[Left], Right>
-    : Left extends `${infer FieldKey}[${infer IndexKey}]`
-      ? FieldKey extends keyof T
-        ? FieldWithPossiblyUndefined<
-            IndexedFieldWithPossiblyUndefined<T[FieldKey], IndexKey>,
-            Right
-          >
-        : undefined
-      : undefined
-  : P extends keyof T
-    ? T[P]
-    : P extends `${infer FieldKey}[${infer IndexKey}]`
-      ? FieldKey extends keyof T
-        ? IndexedFieldWithPossiblyUndefined<T[FieldKey], IndexKey>
-        : undefined
-      : undefined;
-
-export function getVal<T extends object, P extends NestedKeyOf<T>>(
+export function getVal<T extends object, P extends Path<T>>(
   obj: T,
   key: P,
-): GetFieldType<T, P> | undefined;
+): PathValue<T, P> | undefined;
+
 export function getVal<
   T extends object,
-  P extends NestedKeyOf<T>,
-  D = GetFieldType<T, P>,
->(obj: T, key: P, defaultValue: D): GetFieldType<T, P> | D;
+  P extends Path<T>,
+  D = PathValue<T, P>,
+>(obj: T, key: P, defaultValue: D): PathValue<T, P> | D;
+
 export function getVal<
   T extends object,
-  P extends NestedKeyOf<T>,
-  D = GetFieldType<T, P> | undefined,
+  P extends Path<T>,
+  D = PathValue<T, P> | undefined,
 >(
   obj: T,
   key: P,
   defaultValue?: D | undefined,
-): GetFieldType<T, P> | D | undefined {
+): PathValue<T, P> | D | undefined {
   const keys = key.split(".");
-  const val = keys.reduce<GetFieldType<T, P>>(
+  const val = keys.reduce<PathValue<T, P>>(
     (acc, key) => (acc as never)?.[key as keyof object],
     obj as never,
   );
@@ -72,8 +37,8 @@ export function getVal<
 
 export const setVal = <
   T extends object,
-  P extends NestedKeyOf<T>,
-  V extends GetFieldType<T, P>,
+  P extends Path<T>,
+  V extends PathValue<T, P>,
 >(
   obj: T,
   key: P,

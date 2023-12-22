@@ -17,7 +17,7 @@ export class AbortInteraction implements InteractionMethods {
   oidc: OidcProvider;
 
   @ViteRemix()
-  $prompt(@OidcCtx() oidcCtx: OidcCtx): Promise<any> {
+  $prompt(@OidcCtx() oidcCtx: OidcCtx) {
     return oidcCtx.interactionFinished(
       {
         error: "access_denied",

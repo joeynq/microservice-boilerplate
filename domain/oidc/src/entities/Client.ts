@@ -5,6 +5,7 @@ import {
   ManyToOne,
   Property,
   types,
+  type Ref,
 } from "@mikro-orm/core";
 import { Customer, Jwk } from ".";
 import {
@@ -22,8 +23,8 @@ import { Model } from "./Model";
 export class Client extends Model {
   data?: object;
 
-  @ManyToOne(() => Customer)
-  customer!: Customer;
+  @ManyToOne(() => Customer, { ref: true })
+  customer!: Ref<Customer>;
 
   @Enum({ items: () => ApplicationType, default: ApplicationType.Web })
   applicationType?: ApplicationType = ApplicationType.Web;

@@ -17,6 +17,7 @@
   "devDependencies": {
     "@domain/oidc": "workspace:^",
     "@mikro-orm/core": "^5.9.5",
+    "@module/infra": "workspace:^",
     "@module/oidc": "workspace:^",
     "@module/vite-remix": "workspace:*",
     "@repo/utils": "workspace:^",
@@ -49,5 +50,8 @@
     "@tsed/schema": "^7.52.0",
     "@types/oidc-provider": "^8.4.3",
     "oidc-provider": "^8.4.2"
+  },
+  "dependencies": {
+    "argon2": "^0.31.2"
   }
 }
