@@ -1,6 +1,7 @@
 import { Account as AccountEntity } from "@domain/oidc/entities";
 import { wrap } from "@mikro-orm/core";
 import { AutoMap } from "@module/infra";
+import { getFullName } from "@repo/utils";
 import { AdapterModel } from "@tsed/adapters";
 import {
   AdditionalProperties,
@@ -11,28 +12,33 @@ import {
 } from "@tsed/schema";
 
 export const {
-  MapFromProp,
-  MapFrom,
+  MapValue,
+  MapTarget,
   createMapper: createAccountMapper,
 } = AutoMap(AccountEntity, {
   beforeMap: (source) => wrap(source).toJSON(),
 });
 
 @AdditionalProperties(true)
-@MapFrom()
+@MapTarget()
 export class Account implements AdapterModel {
   @Name("id")
-  @MapFromProp()
+  @MapValue()
   _id: string;
 
   @Email()
-  @MapFromProp()
+  @MapValue()
   email: string;
 
   @Property()
   @Name("email_verified")
-  @MapFromProp("emailVerified", (value) => !!value)
+  @MapValue("emailVerified", (value) => !!value)
   emailVerified: boolean;
+
+  @MapValue((dto) =>
+    getFullName(dto.profile?.givenName, dto.profile?.familyName),
+  )
+  fullName: string;
 
   @Hidden()
   password: string;

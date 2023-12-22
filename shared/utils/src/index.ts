@@ -1,6 +1,7 @@
 export * from "./casing";
 export * from "./ensure";
 export * from "./file";
+export * from "./name";
 export * from "./nil";
 export * from "./number";
 export * from "./object";
