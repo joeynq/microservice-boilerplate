@@ -1,2 +1,3 @@
 export * from "./AutoMap";
-export * from "./const";
+export * from "./interfaces";
+export * from "./getMapper";

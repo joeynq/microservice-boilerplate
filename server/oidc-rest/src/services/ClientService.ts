@@ -1,11 +1,11 @@
-import { EntityManager, Loaded, MikroORM, wrap } from "@mikro-orm/core";
+import { Client } from "@domain/oidc/entities";
+import { EntityManager, Loaded, MikroORM } from "@mikro-orm/core";
 import "@module/oidc";
 import { ensure } from "@repo/utils/ensure";
 import { Configuration, Injectable } from "@tsed/di";
 import "@tsed/mikro-orm";
-import { Client } from "@domain/oidc/entities";
-import { Client as Model } from "../dto";
-import { convertToSnakeCase } from "@repo/utils";
+import { clientToDto } from "src/mapper/client";
+import { ClientDTO } from "../dto";
 
 @Injectable()
 export class ClientService {
@@ -35,23 +35,15 @@ export class ClientService {
     return this.returnEntity(clients);
   }
 
-  protected returnEntity(entity: Loaded<Client, never>[]): Model[];
-  protected returnEntity(entity: Loaded<Client, never>): Model;
+  protected returnEntity(entity: Loaded<Client, never>[]): ClientDTO[];
+  protected returnEntity(entity: Loaded<Client, never>): ClientDTO;
   protected returnEntity(
     entity: Loaded<Client, never> | Loaded<Client, never>[],
-  ): Model | Model[] {
+  ): ClientDTO | ClientDTO[] {
     if (Array.isArray(entity)) {
-      return entity.map((e) => this.returnEntity(e));
+      return clientToDto.mapArray(entity);
     }
 
-    const clientData = wrap(entity, true).toPOJO();
-    console.log(clientData.scopes);
-
-    return {
-      ...convertToSnakeCase(clientData),
-      _id: clientData._id,
-      client_id: clientData._id,
-      scope: clientData.scopes?.join(" ") ?? "",
-    } as unknown as Model;
+    return clientToDto.map(entity);
   }
 }

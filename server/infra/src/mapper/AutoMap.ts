@@ -1,17 +1,14 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { AnyClass, Path, PathValue, getVal, setVal } from "@repo/utils";
+import { AnyClass, Path, PathValue } from "@repo/utils";
 import {
   MAP_FROM_CONFIG,
+  MapOptions,
   PropMapConfig,
-  isCustomMap,
   mapConfig,
-} from "./const";
+} from "./interfaces";
 
 export function AutoMap<From extends object, Source extends object = From>(
   from: AnyClass<From>,
-  options?: {
-    beforeMap?: (source: From) => Source;
-  },
+  options?: MapOptions<From, Source>,
 ) {
   function MapValue<K extends Path<Source>>(
     property?: K,
@@ -26,6 +23,13 @@ export function AutoMap<From extends object, Source extends object = From>(
       if (!target.constructor.prototype[MAP_FROM_CONFIG]) {
         target.constructor.prototype[MAP_FROM_CONFIG] = new Set();
       }
+
+      const targetType = Reflect.getMetadata(
+        "design:type",
+        target,
+        propertyKey,
+      );
+
       (
         target.constructor.prototype[MAP_FROM_CONFIG] as Set<
           PropMapConfig<any, any>
@@ -35,74 +39,37 @@ export function AutoMap<From extends object, Source extends object = From>(
           ? {
               targetValuePath: propertyKey.toString(),
               getSourceValue: (value) => property(value),
+              targetType,
             }
           : {
               targetValuePath: propertyKey.toString(),
               sourceValuePath: property?.toString() ?? propertyKey.toString(),
               getPropValue: (value) => parse?.(value) ?? value,
+              targetType,
             },
       );
     };
   }
 
-  return {
-    MapValue,
-    MapTarget(): ClassDecorator {
-      return (target) => {
-        if (!mapConfig.has(from.name)) {
-          mapConfig.set(from.name, new Map());
-        }
-        if (!mapConfig.get(from.name)!.has(target.name)) {
-          mapConfig.get(from.name)!.set(target.name, new Set());
-        }
+  function MapTarget(): ClassDecorator {
+    return (target) => {
+      const keyName = `${from.name}->${target.name}`;
+      if (!mapConfig.has(keyName)) {
+        mapConfig.set(keyName, {
+          options: options as any,
+          propMap: new Set(),
+        });
+      }
 
-        for (const item of target.prototype[MAP_FROM_CONFIG] as Set<
-          PropMapConfig<never, never>
-        >) {
-          mapConfig
-            .get(from.name)
-            ?.get(target.name)
-            ?.add(item as never);
-        }
+      for (const item of target.prototype[MAP_FROM_CONFIG] as Set<
+        PropMapConfig<never, never>
+      >) {
+        mapConfig.get(keyName)?.propMap.add(item as never);
+      }
 
-        return target;
-      };
-    },
-    createMapper<To extends object>(destClass: AnyClass<To>) {
-      return {
-        map(source: InstanceType<AnyClass<From>>) {
-          const propSet = mapConfig.get(from.name)?.get(destClass.name);
-          if (!propSet) {
-            throw new Error(
-              `Auto-map from ${from.name} to ${destClass.name} is not initialized.`,
-            );
-          }
+      return target;
+    };
+  }
 
-          const dest = new destClass();
-
-          const usingSource = options?.beforeMap
-            ? options.beforeMap(source)
-            : source;
-
-          propSet.forEach((item) => {
-            if (isCustomMap(item)) {
-              const value = item.getSourceValue(usingSource);
-              setVal(dest, item.targetValuePath as Path<To>, value as never);
-              return;
-            }
-            const value = getVal(
-              usingSource,
-              item.sourceValuePath as Path<Source>,
-            );
-            setVal(
-              dest,
-              item.targetValuePath as Path<To>,
-              item.getPropValue(value) as never,
-            );
-          });
-          return dest;
-        },
-      };
-    },
-  };
+  return { MapValue, MapTarget };
 }

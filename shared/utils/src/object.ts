@@ -1,7 +1,7 @@
 import { ensure } from "./ensure";
 import { PathValue, Path } from "./internal/object";
 
-export type { PathValue, Path } from "./internal/object";
+export type { PathValue, Path, Primitive } from "./internal/object";
 
 export const hasOwn = (object: object, key: string) => {
   return object != null && Object.hasOwnProperty.call(object, key);

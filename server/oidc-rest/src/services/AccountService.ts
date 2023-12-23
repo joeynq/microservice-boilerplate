@@ -1,10 +1,10 @@
-import { Account as AccountEntity } from "@domain/oidc/entities";
+import { Account } from "@domain/oidc/entities";
 import { EntityManager } from "@mikro-orm/core";
 import { Inject, Injectable } from "@tsed/di";
 import { Em } from "@tsed/mikro-orm";
 import { OidcAccountsMethods } from "@tsed/oidc-provider";
 import { Argon2 } from "./argon2";
-import { Account } from "src/dto";
+import { AccountDTO } from "src/dto";
 import { accountToDto } from "src/mapper";
 
 @Injectable()
@@ -15,8 +15,8 @@ export class AccountService implements OidcAccountsMethods {
   @Inject()
   passwordService: Argon2;
 
-  async findAccount(id: string): Promise<Account | undefined> {
-    const entity = await this.em.findOne(AccountEntity, { _id: id });
+  async findAccount(id: string): Promise<AccountDTO | undefined> {
+    const entity = await this.em.findOne(Account, { _id: id });
     if (!entity) {
       return;
     }
@@ -24,8 +24,11 @@ export class AccountService implements OidcAccountsMethods {
     return accountToDto.map(entity);
   }
 
-  async create(email: string, password: string): Promise<Account | undefined> {
-    const entity = new AccountEntity();
+  async create(
+    email: string,
+    password: string,
+  ): Promise<AccountDTO | undefined> {
+    const entity = new Account();
     entity.primaryEmail = email;
     entity.password = await this.passwordService.hash(password);
     await this.em.persistAndFlush(entity);
@@ -35,8 +38,8 @@ export class AccountService implements OidcAccountsMethods {
   async authenticate(
     email: string,
     password: string,
-  ): Promise<Account | undefined> {
-    const entity = await this.em.findOne(AccountEntity, {
+  ): Promise<AccountDTO | undefined> {
+    const entity = await this.em.findOne(Account, {
       primaryEmail: email,
       emailVerified: true,
       isDeleted: false,

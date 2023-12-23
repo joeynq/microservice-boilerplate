@@ -1,2 +1,2 @@
-export * from "./Account";
-export * from "./Client";
+export * from "./AccountDTO";
+export * from "./ClientDTO";

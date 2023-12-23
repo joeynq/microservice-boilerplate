@@ -1,3 +1,5 @@
-import { Account, createAccountMapper } from "../dto";
+import { Account } from "@domain/oidc/entities";
+import { getMapper } from "@module/infra";
+import { AccountDTO } from "../dto";
 
-export const accountToDto = createAccountMapper(Account);
+export const accountToDto = getMapper(Account, AccountDTO);
