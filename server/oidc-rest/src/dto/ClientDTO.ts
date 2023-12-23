@@ -86,7 +86,7 @@ export class ClientDTO implements AdapterModel {
   default_max_age?: number;
 
   @CollectionOf(String)
-  @MapValue("grantTypes")
+  @MapValue("grantTypes", { isArray: true })
   grant_types?: string[];
 
   @Property()
@@ -137,7 +137,7 @@ export class ClientDTO implements AdapterModel {
 
   @Property()
   @Required()
-  @MapValue("scopes", (value) => value?.join(" ") ?? "openid")
+  @MapValue("scopes", { parse: (value) => value?.join(" ") || "" })
   scope: string;
 
   @Property()

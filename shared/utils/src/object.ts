@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ensure } from "./ensure";
 import { PathValue, Path } from "./internal/object";
 
@@ -83,6 +84,23 @@ export const flatten = (obj: unknown) => {
 };
 
 export type AnyClass<T = unknown> = new (...args: unknown[]) => T;
+
+// check if value is a class
+export const isClass = (value: any): value is AnyClass => {
+  return typeof value === "function" && /^\s*class\s+/.test(value.toString());
+};
+
+export const isPlainObject = (value: unknown): value is object => {
+  return (
+    value !== null &&
+    typeof value === "object" &&
+    Object.getPrototypeOf(value) === Object.prototype
+  );
+};
+
+export const isInstance = (value: any): value is InstanceType<any> => {
+  return typeof value === "object" && !isPlainObject(value) && !isClass(value);
+};
 
 export const arrayToRecord = <T extends AnyClass>(arr: T[]) => {
   return arr.reduce(

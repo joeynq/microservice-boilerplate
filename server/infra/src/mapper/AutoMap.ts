@@ -1,53 +1,89 @@
 import { AnyClass, Path, PathValue } from "@repo/utils";
+import { getMapper } from "./getMapper";
 import {
-  MAP_FROM_CONFIG,
   MapOptions,
+  Mapper,
   PropMapConfig,
+  TargetPropConfig,
   mapConfig,
 } from "./interfaces";
 
-export function AutoMap<From extends object, Source extends object = From>(
+const key = Symbol.for("mapper:props");
+
+export function AutoMap<From extends object, To, Source extends object = From>(
   from: AnyClass<From>,
   options?: MapOptions<From, Source>,
 ) {
+  type MapValueOptions<K extends Path<Source>> = {
+    parse?: (value: PathValue<Source, K>) => unknown;
+    isArray?: boolean;
+    type?: AnyClass<any>;
+    useMapper?: Mapper<From, To, Source>;
+    nullable?: boolean;
+  };
   function MapValue<K extends Path<Source>>(
     property?: K,
-    parse?: (value: PathValue<Source, K>) => unknown,
+    valueOptions?: MapValueOptions<K>,
   ): PropertyDecorator;
   function MapValue(getValue: (source: Source) => any): PropertyDecorator;
   function MapValue<K extends Path<Source>>(
     property?: K | (<T>(source: Source) => T),
-    parse?: (value: PathValue<Source, K>) => unknown,
+    valueOptions?: MapValueOptions<K>,
   ): PropertyDecorator {
     return (target, propertyKey) => {
-      if (!target.constructor.prototype[MAP_FROM_CONFIG]) {
-        target.constructor.prototype[MAP_FROM_CONFIG] = new Set();
+      if (!Reflect.hasMetadata(key, target)) {
+        Reflect.defineMetadata(key, new Set(), target);
       }
 
-      const targetType = Reflect.getMetadata(
-        "design:type",
-        target,
-        propertyKey,
-      );
+      const targetType =
+        valueOptions?.type ||
+        Reflect.getMetadata("design:type", target, propertyKey);
 
-      (
-        target.constructor.prototype[MAP_FROM_CONFIG] as Set<
-          PropMapConfig<any, any>
-        >
-      ).add(
-        typeof property === "function"
-          ? {
-              targetValuePath: propertyKey.toString(),
-              getSourceValue: (value) => property(value),
-              targetType,
-            }
-          : {
-              targetValuePath: propertyKey.toString(),
-              sourceValuePath: property?.toString() ?? propertyKey.toString(),
-              getPropValue: (value) => parse?.(value) ?? value,
-              targetType,
-            },
-      );
+      const metadata: TargetPropConfig<To> = {
+        targetValuePath: propertyKey as Path<To>,
+        targetType,
+        isArray: valueOptions?.isArray,
+        nullable: valueOptions?.nullable,
+      };
+      const sourceValuePath = (property?.toString() ??
+        propertyKey.toString()) as Path<Source>;
+
+      if (typeof property === "function") {
+        (
+          Reflect.getMetadata(key, target) as Set<
+            PropMapConfig<From, To, Source>
+          >
+        ).add({
+          ...metadata,
+          getSourceValue: (value) => property(value),
+        });
+      } else if (
+        (valueOptions?.useMapper && targetType) ||
+        !valueOptions?.parse
+      ) {
+        const mapper = valueOptions?.useMapper || getMapper(from, targetType);
+        (
+          Reflect.getMetadata(key, target) as Set<
+            PropMapConfig<From, To, Source>
+          >
+        ).add({
+          ...metadata,
+          mapper,
+          sourceValuePath,
+        });
+      } else {
+        (
+          Reflect.getMetadata(key, target) as Set<
+            PropMapConfig<From, To, Source>
+          >
+        ).add({
+          ...metadata,
+          sourceValuePath,
+          getPropValue: (value: any) => {
+            return valueOptions?.parse?.(value) ?? value;
+          },
+        });
+      }
     };
   }
 
@@ -61,7 +97,7 @@ export function AutoMap<From extends object, Source extends object = From>(
         });
       }
 
-      for (const item of target.prototype[MAP_FROM_CONFIG] as Set<
+      for (const item of Reflect.getMetadata(key, target) as Set<
         PropMapConfig<never, never>
       >) {
         mapConfig.get(keyName)?.propMap.add(item as never);

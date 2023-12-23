@@ -1,73 +1,93 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { AnyClass, Path, ensure, getVal, setVal } from "@repo/utils";
-import { MapConfig, isCustomMap, mapConfig } from "./interfaces";
-// import { isClass } from "@tsed/core";
+import { AnyClass, ensure, getVal, isClass, isNil, setVal } from "@repo/utils";
+import {
+  MapConfig,
+  Mapper,
+  PropMapConfig,
+  isCustomMap,
+  isMapperMap,
+  mapConfig,
+} from "./interfaces";
 
-export const getMapper = <
+export function getMapper<
   From extends object,
   To extends object,
   Source extends object = From,
 >(
-  from: AnyClass<From>,
-  to: AnyClass<To>,
-) => {
-  const keyName = `${from.name}->${to.name}`;
+  from: AnyClass<From> | InstanceType<AnyClass<From>>,
+  to: AnyClass<To> | InstanceType<AnyClass<To>>,
+): Mapper<From, To, Source>;
+
+export function getMapper<
+  From extends object,
+  To extends object,
+  Source extends object = From,
+>(
+  from: AnyClass<From> | InstanceType<AnyClass<From>>,
+  to: AnyClass<To> | InstanceType<AnyClass<To>>,
+  ensureMapper: false,
+): Mapper<From, To, Source> | undefined;
+
+export function getMapper<
+  From extends object,
+  To extends object,
+  Source extends object = From,
+>(
+  from: AnyClass<From> | InstanceType<AnyClass<From>>,
+  to: AnyClass<To> | InstanceType<AnyClass<To>>,
+  ensureMapper: boolean = true,
+) {
+  const fromName = isClass(from) ? from.name : from.constructor.name;
+  const toName = isClass(to) ? to.name : to.constructor.name;
+  const keyName = `${fromName}->${toName}`;
   const mapper = mapConfig.get(keyName) as MapConfig<From, To, Source>;
-  ensure(
-    mapper,
-    `Auto-map from ${from.name} to ${to.name} is not initialized.`,
-  );
+
+  if (ensureMapper) {
+    ensure(
+      mapper,
+      `Auto-map from ${fromName} to ${toName} is not initialized.`,
+    );
+  } else if (!mapper) {
+    return;
+  }
   const { propMap, options } = mapper;
+
   return {
     map(source: InstanceType<AnyClass<From>>) {
-      const dest = new to();
+      const dest = isClass(to) ? new to() : to;
 
       const usingSource = options?.beforeMap
         ? options?.beforeMap(source)
         : source;
 
-      propMap.forEach((item) => {
+      const getValue = (item: PropMapConfig<From, To, Source>): any => {
         if (isCustomMap(item)) {
-          const value = item.getSourceValue(usingSource as never);
+          return item.getSourceValue(usingSource as any) as any;
+        }
 
-          // if (isClass(value)) {
-          //   const expectedType = item.targetValuePath as AnyClass<any>;
-          //   const valueMapper = getMapper(
-          //     value as AnyClass<any>,
-          //     expectedType,
-          //   );
-          //   setVal(dest, item.targetValuePath as Path<To>, valueMapper.map(value));
-          //   return;
-          // }
+        const original = getVal(usingSource, item.sourceValuePath) as any;
+        if (isNil(original) && item.nullable) {
+          return;
+        } else {
+          ensure(original, `Value of ${item.sourceValuePath} is undefined.`);
+        }
 
-          setVal(dest, item.targetValuePath as Path<To>, value as never);
+        if (item.isArray && !Array.isArray(original)) {
           return;
         }
-        const originalValue = getVal(
-          usingSource,
-          item.sourceValuePath as never,
-        );
 
-        if (!originalValue) return;
+        if (isMapperMap(item)) {
+          return Array.isArray(original)
+            ? item.mapper.mapArray(original)
+            : item.mapper.map(original);
+        }
 
-        const value = item.getPropValue(originalValue) as never;
+        return Array.isArray(original)
+          ? original.map((single) => item.getPropValue(single))
+          : item.getPropValue(original);
+      };
 
-        // if (isClass(value)) {
-        //   // Add target type to the map
-        //   const expectedType = item.targetValuePath as AnyClass<any>;
-        //   const valueMapper = getMapper(
-        //     value as AnyClass<any>,
-        //     expectedType,
-        //   );
-        //   setVal(dest, item.targetValuePath as Path<To>, valueMapper.map(value));
-        //   return;
-        // }
-
-        setVal(
-          dest,
-          item.targetValuePath as Path<To>,
-          item.getPropValue(value) as never,
-        );
+      propMap.forEach((item: PropMapConfig<From, To, Source>) => {
+        setVal(dest, item.targetValuePath, getValue(item));
       });
       return dest;
     },
@@ -75,4 +95,4 @@ export const getMapper = <
       return source.map((item) => this.map(item));
     },
   };
-};
+}
