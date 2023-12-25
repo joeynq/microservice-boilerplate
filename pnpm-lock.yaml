@@ -355,17 +355,22 @@ importers:
         version: 5.3.3
 
   server/infra:
-    dependencies:
-      '@tsed/adapters':
-        specifier: ^7.52.0
-        version: 7.52.0(@tsed/ajv@7.52.0)(@tsed/common@7.52.0)(@tsed/core@7.52.0)(@tsed/di@7.52.0)(@tsed/json-mapper@7.52.0)(@tsed/schema@7.52.0)
     devDependencies:
+      '@domain/shared':
+        specifier: workspace:*
+        version: link:../../domain/shared
       '@mikro-orm/core':
         specifier: ^5.9.5
         version: 5.9.5(@mikro-orm/migrations@5.9.5)(@mikro-orm/postgresql@5.9.5)(@mikro-orm/seeder@5.9.5)
       '@repo/utils':
         specifier: workspace:*
         version: link:../../shared/utils
+      '@tsed/adapters':
+        specifier: ^7.52.0
+        version: 7.52.0(@tsed/ajv@7.52.0)(@tsed/common@7.52.0)(@tsed/core@7.52.0)(@tsed/di@7.52.0)(@tsed/json-mapper@7.52.0)(@tsed/schema@7.52.0)
+      '@tsed/common':
+        specifier: ^7.52.0
+        version: 7.52.0(@tsed/engines@7.52.0)(@tsed/logger-file@6.6.3)(@tsed/logger@6.6.3)(@tsed/openspec@7.52.0)
       '@tsed/core':
         specifier: ^7.52.0
         version: 7.52.0
@@ -384,6 +389,9 @@ importers:
       '@tsed/platform-cache':
         specifier: ^7.52.0
         version: 7.52.0(@tsed/core@7.52.0)(@tsed/di@7.52.0)(@tsed/json-mapper@7.52.0)(@tsed/schema@7.52.0)
+      '@tsed/platform-exceptions':
+        specifier: ^7.52.0
+        version: 7.52.0(@tsed/core@7.52.0)(@tsed/di@7.52.0)(@tsed/exceptions@7.52.0)(@tsed/schema@7.52.0)
       '@tsed/swagger':
         specifier: ^7.52.0
         version: 7.52.0(@tsed/common@7.52.0)
@@ -475,6 +483,9 @@ importers:
       '@tsed/di':
         specifier: ^7.52.0
         version: 7.52.0(@tsed/core@7.52.0)(@tsed/logger@6.6.3)(@tsed/schema@7.52.0)
+      '@tsed/exceptions':
+        specifier: ^7.52.0
+        version: 7.52.0(@tsed/core@7.52.0)
       '@tsed/ioredis':
         specifier: ^7.52.0
         version: 7.52.0(@tsed/core@7.52.0)(@tsed/di@7.52.0)(ioredis-mock@8.9.0)(ioredis@5.3.2)
@@ -695,6 +706,9 @@ importers:
       ioredis-mock:
         specifier: ^8.9.0
         version: 8.9.0(@types/ioredis-mock@8.2.5)(ioredis@5.3.2)
+      reflect-metadata:
+        specifier: ^0.1.13
+        version: 0.1.14
       ts-node:
         specifier: ^10.9.2
         version: 10.9.2(@types/node@20.10.5)(typescript@5.3.3)

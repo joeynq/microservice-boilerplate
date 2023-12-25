@@ -5,7 +5,7 @@ import { Constant } from "@tsed/di";
 import { Interaction, InteractionMethods, OidcCtx } from "@tsed/oidc-provider";
 import { Name } from "@tsed/schema";
 import { LoginPayload } from "../dto/LoginPayload";
-import { AccountService } from "../services";
+import { OidcAccountService } from "../services";
 
 @Interaction({
   name: "login",
@@ -17,7 +17,7 @@ export class LoginInteraction implements InteractionMethods {
   env: Env;
 
   @Inject()
-  accounts: AccountService;
+  accounts: OidcAccountService;
 
   @ViteRemix()
   async $prompt(@OidcCtx() oidcCtx: OidcCtx) {
@@ -40,8 +40,6 @@ export class LoginInteraction implements InteractionMethods {
       payload.email,
       payload.password,
     );
-
-    console.log("account", account);
 
     if (!account) {
       return oidcCtx.interactionPrompt({

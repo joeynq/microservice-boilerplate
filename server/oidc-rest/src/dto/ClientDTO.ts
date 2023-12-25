@@ -70,47 +70,47 @@ export class ClientDTO implements AdapterModel {
   client_secret: string;
 
   @Property()
-  @MapValue("clientUri")
+  @MapValue("clientUri", { nullable: true })
   client_uri?: string;
 
-  @CollectionOf(String)
+  @CollectionOf(String, { nullable: true })
   @MapValue("contacts")
   contacts?: string[];
 
   @CollectionOf(String)
-  @MapValue("defaultAcrValues")
+  @MapValue("defaultAcrValues", { nullable: true })
   default_acr_values?: string[];
 
   @Property()
-  @MapValue("defaultMaxAge")
+  @MapValue("defaultMaxAge", { nullable: true })
   default_max_age?: number;
 
   @CollectionOf(String)
-  @MapValue("grantTypes", { isArray: true })
+  @MapValue("grantTypes", { isArray: true, nullable: true })
   grant_types?: string[];
 
   @Property()
-  @MapValue("idTokenSignedResponseAlg")
+  @MapValue("idTokenSignedResponseAlg", { nullable: true })
   id_token_signed_response_alg?: SigningAlgorithmWithNone;
 
   @Property()
-  @MapValue("initiateLoginUri")
+  @MapValue("initiateLoginUri", { nullable: true })
   initiate_login_uri?: string;
 
   @Property()
-  @MapValue("jwksUri")
+  @MapValue("jwksUri", { nullable: true })
   jwks_uri?: string;
 
   @Property()
-  @MapValue("logoUri")
+  @MapValue("logoUri", { nullable: true })
   logo_uri?: string;
 
   @Property()
-  @MapValue("policyUri")
+  @MapValue("policyUri", { nullable: true })
   policy_uri?: string;
 
   @CollectionOf(String)
-  @MapValue("postLogoutRedirectUris")
+  @MapValue("postLogoutRedirectUris", { nullable: true })
   post_logout_redirect_uris?: string[];
 
   @CollectionOf(String)
@@ -119,7 +119,7 @@ export class ClientDTO implements AdapterModel {
   redirect_uris: string[];
 
   @Property()
-  @MapValue("requireAuthTime")
+  @MapValue("requireAuthTime", { nullable: true })
   require_auth_time?: boolean;
 
   @Enum(
@@ -132,7 +132,7 @@ export class ClientDTO implements AdapterModel {
     "none",
   )
   @CollectionOf(String)
-  @MapValue("responseTypes")
+  @MapValue("responseTypes", { nullable: true })
   response_types?: ResponseType[];
 
   @Property()
@@ -141,11 +141,11 @@ export class ClientDTO implements AdapterModel {
   scope: string;
 
   @Property()
-  @MapValue("sectorIdentifierUri")
+  @MapValue("sectorIdentifierUri", { nullable: true })
   sector_identifier_uri?: string;
 
   @Enum("public", "pairwise")
-  @MapValue("subjectType")
+  @MapValue("subjectType", { nullable: true })
   subject_type?: "public" | "pairwise";
 
   @Enum(
@@ -157,7 +157,7 @@ export class ClientDTO implements AdapterModel {
     "self_signed_tls_client_auth",
     "none",
   )
-  @MapValue("tokenEndpointAuthMethod")
+  @MapValue("tokenEndpointAuthMethod", { nullable: true })
   token_endpoint_auth_method?:
     | "client_secret_basic"
     | "client_secret_post"
@@ -168,12 +168,16 @@ export class ClientDTO implements AdapterModel {
     | "none";
 
   @Property()
-  @MapValue("tosUri")
+  @MapValue("tosUri", { nullable: true })
   tos_uri?: string;
 
   @Property()
-  @MapValue("userInfoSignedResponseAlg")
+  @MapValue("userInfoSignedResponseAlg", { nullable: true })
   user_info_signed_response_alg?: SigningAlgorithmWithNone;
 
   [key: string]: unknown;
+
+  toPlainObject() {
+    return Object.assign({}, this);
+  }
 }

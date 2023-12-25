@@ -1,2 +1,2 @@
-export * from "./AccountService";
-export * from "./ClientService";
+export * from "./OidcAccountService";
+export * from "./OidcClientService";

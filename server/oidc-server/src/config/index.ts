@@ -1,7 +1,8 @@
 import { InteractionsController } from "@oidc/rest/controllers";
-import { AccountService, ClientService } from "@oidc/rest/services";
+import { OidcClientService, OidcAccountService } from "@oidc/rest/services";
 import { configure, requireDomain } from "@module/infra";
 import {
+  useDomain,
   useExpressMiddlewares,
   useMikroOrm,
   useRedis,
@@ -43,12 +44,13 @@ export const config: Partial<TsED.Configuration> = configure(
   useOidc({
     interactionControllers: InteractionsController,
     services: {
-      accounts: AccountService,
-      clients: ClientService,
+      accounts: OidcAccountService,
+      clients: OidcClientService,
     },
     entities: domainAuth.entities,
   }),
   useMikroOrm({
     default: oidcDb,
   }),
+  useDomain({ domains: [domainAuth] }),
 );

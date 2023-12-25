@@ -1,8 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { ensure } from "./ensure";
-import { PathValue, Path } from "./internal/object";
+import { Path, PathValue, Primitive } from "./internal/object";
 
-export type { PathValue, Path, Primitive } from "./internal/object";
+export type { Path, PathValue, Primitive } from "./internal/object";
 
 export const hasOwn = (object: object, key: string) => {
   return object != null && Object.hasOwnProperty.call(object, key);
@@ -46,14 +45,12 @@ export const setVal = <
   value: V,
 ): T => {
   const keys = key.split(".");
+  const lastKey = keys.pop() as string;
   const target = keys.reduce<object>(
-    (acc, key) => acc?.[key as keyof object],
-    obj as object,
+    (acc, key) => (acc as never)?.[key as keyof object],
+    obj as never,
   );
-  ensure(target, `Invalid key: ${key}`);
-  const lastKey = keys.pop();
-  ensure(lastKey, `Invalid key: ${lastKey}`);
-  target[lastKey] = value;
+  target[lastKey as keyof object] = value;
   return obj;
 };
 
@@ -100,6 +97,13 @@ export const isPlainObject = (value: unknown): value is object => {
 
 export const isInstance = (value: any): value is InstanceType<any> => {
   return typeof value === "object" && !isPlainObject(value) && !isClass(value);
+};
+
+export const isPrimitiveType = (value: unknown): value is Primitive => {
+  return (
+    typeof value === "function" &&
+    ["String", "Number", "Boolean", "Symbol", "Array"].includes(value.name)
+  );
 };
 
 export const arrayToRecord = <T extends AnyClass>(arr: T[]) => {

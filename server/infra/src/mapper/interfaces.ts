@@ -1,4 +1,24 @@
+import { Casing } from "@repo/utils/casing";
 import { AnyClass, Path, PathValue, Primitive } from "@repo/utils/object";
+
+export interface IMapper<From extends object, To extends object> {
+  from: AnyClass<From>;
+  to: AnyClass<To>;
+
+  map(source: InstanceType<AnyClass<From>>): InstanceType<AnyClass<To>>;
+  mapArray(
+    source: InstanceType<AnyClass<From>>[],
+  ): InstanceType<AnyClass<To>>[];
+}
+
+export interface IAutoMapper<
+  From extends object,
+  To extends object,
+  Source extends object = From,
+> extends IMapper<From, To> {
+  beforeMap: (source: InstanceType<AnyClass<From>>) => Source;
+  ensure(): this;
+}
 
 export interface TargetPropConfig<To> {
   targetValuePath: Path<To>;
@@ -18,46 +38,31 @@ export interface MapCustom<From, To, Source = From>
   getSourceValue: <T = unknown>(value: Source) => T;
 }
 
-export interface Mapper<From, To, Source = From> {
-  map(source: Source): To;
-  mapArray(source: Source[]): To[];
-}
-
-export interface MapFromMapper<From, To, Source = From>
-  extends TargetPropConfig<To> {
+export interface MapFromMapper<
+  From extends object,
+  To extends object,
+  Source extends object = From,
+> extends TargetPropConfig<To> {
   sourceValuePath: Path<Source>;
-  mapper: Mapper<From, To, Source>;
+  mapper: IAutoMapper<From, To, Source>;
 }
-
-type Casing = "camel" | "snake" | "pascal" | "kebab";
 
 export type MapOptions<From, Source> = {
   beforeMap?: (source: From) => Source;
   casing?: { from: Casing; to: Casing };
 };
 
-export type PropMapConfig<F, T, S = F> =
-  | MapFromProp<F, T, S>
-  | MapCustom<F, T, S>
-  | MapFromMapper<F, T, S>;
+export type PropMapConfig<
+  F extends object,
+  T extends object,
+  S extends object = F,
+> = MapFromProp<F, T, S> | MapCustom<F, T, S> | MapFromMapper<F, T, S>;
 
-export type MapConfig<From, To, Source = From> = {
+export type MapConfig<
+  From extends object,
+  To extends object,
+  Source extends object = From,
+> = {
   options?: MapOptions<From, Source>;
   propMap: Set<PropMapConfig<From, To, Source>>;
-};
-
-export const MAP_FROM_CONFIG = Symbol.for("__MAP_FROM_CONFIG__");
-
-export const mapConfig: Map<string, MapConfig<unknown, unknown>> = new Map();
-
-export const isMapperMap = <F, T, S = F>(
-  config: PropMapConfig<F, T, S>,
-): config is MapFromMapper<F, T, S> => {
-  return "mapper" in config && config.targetType !== undefined;
-};
-
-export const isCustomMap = <F, T, S = F>(
-  config: PropMapConfig<F, T, S>,
-): config is MapCustom<F, T, S> => {
-  return "getSourceValue" in config;
 };

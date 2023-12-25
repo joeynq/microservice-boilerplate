@@ -1,24 +1,25 @@
-import { AnyClass, Path, PathValue } from "@repo/utils";
-import { getMapper } from "./getMapper";
+import { AnyClass, Path, PathValue, isPrimitiveType } from "@repo/utils";
+import { AutoMapper } from "./AutoMapper";
+import { mapConfig } from "./const";
 import {
+  IAutoMapper,
   MapOptions,
-  Mapper,
   PropMapConfig,
   TargetPropConfig,
-  mapConfig,
 } from "./interfaces";
 
 const key = Symbol.for("mapper:props");
 
-export function AutoMap<From extends object, To, Source extends object = From>(
-  from: AnyClass<From>,
-  options?: MapOptions<From, Source>,
-) {
+export function AutoMap<
+  From extends object,
+  To extends object,
+  Source extends object = From,
+>(from: AnyClass<From>, options?: MapOptions<From, Source>) {
   type MapValueOptions<K extends Path<Source>> = {
     parse?: (value: PathValue<Source, K>) => unknown;
     isArray?: boolean;
     type?: AnyClass<any>;
-    useMapper?: Mapper<From, To, Source>;
+    useMapper?: IAutoMapper<From, To, Source>;
     nullable?: boolean;
   };
   function MapValue<K extends Path<Source>>(
@@ -31,13 +32,15 @@ export function AutoMap<From extends object, To, Source extends object = From>(
     valueOptions?: MapValueOptions<K>,
   ): PropertyDecorator {
     return (target, propertyKey) => {
-      if (!Reflect.hasMetadata(key, target)) {
-        Reflect.defineMetadata(key, new Set(), target);
+      if (!Reflect.hasMetadata(key, target.constructor)) {
+        Reflect.defineMetadata(key, new Set(), target.constructor);
       }
 
-      const targetType =
+      const guessType =
         valueOptions?.type ||
         Reflect.getMetadata("design:type", target, propertyKey);
+
+      const targetType = !isPrimitiveType(guessType) ? guessType : undefined;
 
       const metadata: TargetPropConfig<To> = {
         targetValuePath: propertyKey as Path<To>,
@@ -50,20 +53,21 @@ export function AutoMap<From extends object, To, Source extends object = From>(
 
       if (typeof property === "function") {
         (
-          Reflect.getMetadata(key, target) as Set<
+          Reflect.getMetadata(key, target.constructor) as Set<
             PropMapConfig<From, To, Source>
           >
         ).add({
           ...metadata,
           getSourceValue: (value) => property(value),
         });
-      } else if (
-        (valueOptions?.useMapper && targetType) ||
-        !valueOptions?.parse
-      ) {
-        const mapper = valueOptions?.useMapper || getMapper(from, targetType);
+        return;
+      }
+
+      if (valueOptions?.useMapper || (!valueOptions?.parse && targetType)) {
+        const mapper =
+          valueOptions?.useMapper || new AutoMapper(from, targetType);
         (
-          Reflect.getMetadata(key, target) as Set<
+          Reflect.getMetadata(key, target.constructor) as Set<
             PropMapConfig<From, To, Source>
           >
         ).add({
@@ -73,7 +77,7 @@ export function AutoMap<From extends object, To, Source extends object = From>(
         });
       } else {
         (
-          Reflect.getMetadata(key, target) as Set<
+          Reflect.getMetadata(key, target.constructor) as Set<
             PropMapConfig<From, To, Source>
           >
         ).add({

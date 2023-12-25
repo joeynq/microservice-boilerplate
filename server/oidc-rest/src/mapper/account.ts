@@ -1,5 +1,5 @@
 import { Account } from "@domain/oidc/entities";
-import { getMapper } from "@module/infra";
+import { AutoMapper } from "@module/infra";
 import { AccountDTO } from "../dto";
 
-export const accountToDto = getMapper(Account, AccountDTO);
+export const accountToDto = new AutoMapper(Account, AccountDTO).ensure();

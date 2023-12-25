@@ -1,7 +1,7 @@
 import { ensure, ensureTruthy } from "@repo/utils/ensure";
 import { type AnyClass } from "@repo/utils/object";
 
-interface Domain {
+export interface Domain {
   entities: AnyClass[];
   services?: AnyClass[];
   models?: AnyClass[];

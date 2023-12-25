@@ -17,7 +17,9 @@ export const camelToSnakeCase = (str: string): string => {
   return str.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
 };
 
-export function convertToSnakeCase<T extends object>(obj: T): SnakeCaseKeys<T> | undefined;
+export function convertToSnakeCase<T extends object>(
+  obj: T,
+): SnakeCaseKeys<T> | undefined;
 export function convertToSnakeCase<T extends object>(
   obj: T[],
 ): SnakeCaseKeys<T>[];
@@ -74,6 +76,8 @@ export const convertToCamelCase = <T extends object>(
   }
   return camelCaseObj;
 };
+
+export type Casing = "camel" | "snake" | "pascal" | "kebab";
 
 declare global {
   interface String {

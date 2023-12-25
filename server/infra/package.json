@@ -13,29 +13,38 @@
   "author": "",
   "license": "ISC",
   "peerDependencies": {
+    "@domain/shared": "workspace:*",
     "@mikro-orm/core": "^5.9.5",
     "@repo/utils": "workspace:*",
     "@tsed/adapters": "^7.52.0",
+    "@tsed/common": "^7.52.0",
     "@tsed/core": "^7.52.0",
     "@tsed/di": "^7.52.0",
     "@tsed/ioredis": "^7.52.0",
     "@tsed/jwks": "^7.52.0",
     "@tsed/mikro-orm": "^7.52.0",
     "@tsed/platform-cache": "^7.52.0",
+    "@tsed/platform-exceptions": "^7.52.0",
     "@tsed/swagger": "^7.52.0",
-    "ioredis": "^5.3.2"
+    "ioredis": "^5.3.2",
+    "reflect-metadata": "^0.1.13"
   },
   "devDependencies": {
+    "@domain/shared": "workspace:*",
     "@mikro-orm/core": "^5.9.5",
     "@repo/utils": "workspace:*",
+    "@tsed/adapters": "^7.52.0",
+    "@tsed/common": "^7.52.0",
     "@tsed/core": "^7.52.0",
     "@tsed/di": "^7.52.0",
     "@tsed/ioredis": "^7.52.0",
     "@tsed/jwks": "^7.52.0",
     "@tsed/mikro-orm": "^7.52.0",
     "@tsed/platform-cache": "^7.52.0",
+    "@tsed/platform-exceptions": "^7.52.0",
     "@tsed/swagger": "^7.52.0",
     "@types/node": "^20.10.3",
-    "ioredis": "^5.3.2"
+    "ioredis": "^5.3.2",
+    "reflect-metadata": "^0.1.13"
   }
 }
