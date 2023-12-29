@@ -1,4 +1,3 @@
-import { unstable_viteServerBuildModuleId } from "@remix-run/dev";
 import { ServerBuild, createRequestHandler } from "@remix-run/node";
 import { Constant, PlatformContext } from "@tsed/common";
 import { Inject, Injectable } from "@tsed/di";
@@ -45,7 +44,7 @@ export class ViteService {
       const handleRequest = createRequestHandler(
         () =>
           this.server.ssrLoadModule(
-            unstable_viteServerBuildModuleId,
+            "virtual:remix/server-build",
           ) as Promise<ServerBuild>,
         process.env.NODE_ENV,
       );

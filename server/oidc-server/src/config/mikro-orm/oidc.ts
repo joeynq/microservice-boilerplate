@@ -1,8 +1,8 @@
 import { defineConfig } from "@mikro-orm/core";
 import { PostgreSqlDriver } from "@mikro-orm/postgresql";
 import { requireDomain } from "@module/infra";
-import { ensure } from "@repo/utils";
-import { parse } from "@repo/utils/url";
+import { ensure } from "@shared/utils";
+import { parse } from "@shared/utils/url";
 
 const domainAuth = requireDomain("@domain/oidc");
 

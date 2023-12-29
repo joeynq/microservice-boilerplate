@@ -1,5 +1,5 @@
 import { PostgreSqlDriver } from "@mikro-orm/postgresql";
-import { ensure } from "@repo/utils/ensure";
+import { ensure } from "@shared/utils/ensure";
 import { Command } from "commander";
 import { config as dotenv } from "dotenv";
 import { resolve } from "node:path";

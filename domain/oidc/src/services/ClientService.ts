@@ -10,10 +10,6 @@ export class ClientService
   entityName = Client;
   private repository: EntityRepository<Client>;
 
-  constructor() {
-    super();
-  }
-
   init(em: EntityManager) {
     super.init(em);
     this.repository = this.em.getRepository(this.entityName);
@@ -21,5 +17,9 @@ export class ClientService
 
   public async getAll(): Promise<Client[]> {
     return this.repository.findAll();
+  }
+
+  public async getByClientId(clientId: string) {
+    return this.repository.findOne({ _id: clientId });
   }
 }

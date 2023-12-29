@@ -2,7 +2,7 @@ import { IClientService } from "@domain/oidc/interfaces";
 import { ClientService } from "@domain/oidc/services";
 import { EntityManager, MikroORM } from "@mikro-orm/core";
 import "@module/oidc";
-import { ensure } from "@repo/utils/ensure";
+import { ensure } from "@shared/utils/ensure";
 import { Configuration, Injectable } from "@tsed/di";
 import "@tsed/mikro-orm";
 import { clientToDto } from "../mapper/client";

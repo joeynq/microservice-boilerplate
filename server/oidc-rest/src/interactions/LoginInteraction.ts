@@ -16,10 +16,9 @@ export class LoginInteraction implements InteractionMethods {
   @Constant("env")
   env: Env;
 
-  @Inject()
-  accounts: OidcAccountService;
+  @Inject() accounts: OidcAccountService;
 
-  @ViteRemix()
+  @ViteRemix("login")
   async $prompt(@OidcCtx() oidcCtx: OidcCtx) {
     await oidcCtx.checkClientId();
 

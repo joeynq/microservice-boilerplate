@@ -1,5 +1,5 @@
 {
-  "extends": "@repo/typescript-config/tsed.json",
+  "extends": "@shared/tsconfig/tsed.json",
   "compilerOptions": {
     "baseUrl": ".",
     "module": "commonjs",

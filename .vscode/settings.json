@@ -2,6 +2,7 @@
   "cSpell.words": [
     "Backchannel",
     "deburr",
+    "Embeddable",
     "jwks",
     "mantine",
     "Mikro",
@@ -10,6 +11,7 @@
     "officedocument",
     "Oidc",
     "openxmlformats",
+    "pkce",
     "presentationml",
     "quicktime",
     "requestable",
@@ -17,6 +19,7 @@
     "sirv",
     "sonarjs",
     "spreadsheetml",
+    "tabler",
     "tailwindcss",
     "tsed",
     "valibot",

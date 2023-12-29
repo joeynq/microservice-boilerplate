@@ -1,4 +1,4 @@
-import { AnyClass, Path, PathValue, isPrimitiveType } from "@repo/utils";
+import { AnyClass, Path, PathValue, isPrimitiveType } from "@shared/utils";
 import { AutoMapper } from "./AutoMapper";
 import { mapConfig } from "./const";
 import {

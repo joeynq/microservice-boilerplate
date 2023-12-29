@@ -16,6 +16,10 @@ export abstract class BaseService<Entity extends BaseEntity>
   protected em: EntityManager;
   constructor() {}
 
+  get initialized() {
+    return !!this.em;
+  }
+
   init(em: EntityManager) {
     this.em = em;
   }

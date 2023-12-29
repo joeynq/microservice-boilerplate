@@ -1,7 +1,15 @@
 import { Thing } from "@domain/shared";
-import { Entity, ManyToOne, OneToOne, Property } from "@mikro-orm/core";
+import {
+  Collection,
+  Embedded,
+  Entity,
+  ManyToOne,
+  OneToMany,
+  Property
+} from "@mikro-orm/core";
 import { Customer } from ".";
-import { Profile } from "./Profile";
+import { PhoneNumber } from "./PhoneNumber";
+import { ProfileProperty } from "./ProfileProperty";
 
 @Entity()
 export class Account extends Thing {
@@ -17,15 +25,9 @@ export class Account extends Thing {
   @Property({ default: false })
   emailVerified?: boolean = false;
 
-  @Property({ nullable: true, length: 16 })
-  phoneNumber?: string;
+  @Embedded(() => PhoneNumber, { nullable: true })
+  phoneNumber?: PhoneNumber;
 
-  @Property({ default: false })
-  phoneNumberVerified?: boolean = false;
-
-  @Property({ nullable: true, length: 2 })
-  countryCode?: string;
-
-  @OneToOne(() => Profile)
-  profile!: Profile;
+  @OneToMany(() => ProfileProperty, "account")
+  profile = new Collection<ProfileProperty>(this);
 }

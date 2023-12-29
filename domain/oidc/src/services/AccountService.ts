@@ -1,11 +1,11 @@
 import { BaseService } from "@domain/shared";
 import {
+  Dictionary,
   EntityManager,
   EntityRepository,
-  RequiredEntityData,
   UniqueConstraintViolationException,
 } from "@mikro-orm/core";
-import { Account, Profile } from "../entities";
+import { Account } from "../entities";
 import { EmailExistsException } from "../exceptions/EmailExistsException";
 import { IAccountService } from "../interfaces/IAccountService";
 
@@ -16,10 +16,6 @@ export class AccountService
   entityName = Account;
   private repository: EntityRepository<Account>;
 
-  constructor() {
-    super();
-  }
-
   init(em: EntityManager) {
     super.init(em);
     this.repository = this.em.getRepository(this.entityName);
@@ -29,14 +25,28 @@ export class AccountService
     email: string,
     hashedPassword: string,
     customerId: string,
-    profile: RequiredEntityData<Profile> = {},
+    profile?: Dictionary<any>,
   ) {
     const entity = this.createEntity({
       primaryEmail: email,
       password: hashedPassword,
       customer: customerId,
-      profile,
     });
+
+    // await wrap(entity).populate(["customer", "customer.profileTemplate"]);
+
+    // entity.customer.profileTemplate.getItems().forEach((template) => {
+    //   if (hasOwn(profile, template.name)) {
+    //     const profileProperty = this.em.create(ProfileProperty, {
+    //       account: entity,
+    //       template,
+    //       value: profile[template.name],
+    //     });
+    //     entity.profile.add(profileProperty);
+    //   } else {
+    //     throw new InvalidProfileProperty(email, template.name);
+    //   }
+    // });
 
     try {
       await this.saveEntities(entity);

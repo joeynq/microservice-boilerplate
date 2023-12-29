@@ -1,7 +1,7 @@
 import { OidcException } from "./OidcException";
 
 export class EmailExistsException extends OidcException {
-  errCode = "EMAIL_EXISTS";
+  errCode = "email_exists";
 
   constructor(protected email: string) {
     super(`Email: ${email} already exists!`);

@@ -1,6 +1,6 @@
-import { ensureTruthy } from "@repo/utils/ensure";
-import { isNumberString } from "@repo/utils/number";
-import { parse } from "@repo/utils/url";
+import { ensureTruthy } from "@shared/utils/ensure";
+import { isNumberString } from "@shared/utils/number";
+import { parse } from "@shared/utils/url";
 import {
   ClusterConfiguration,
   registerConnectionProvider,

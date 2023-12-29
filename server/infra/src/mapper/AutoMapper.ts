@@ -1,7 +1,8 @@
-import { AnyClass, ensure, getVal, isClass, isNil, setVal } from "@repo/utils";
+import { AnyClass, ensure, getVal, isClass, isNil, setVal } from "@shared/utils";
 import { BaseMapper } from "./BaseMapper";
 import { isCustomMap, isMapperMap, mapConfig } from "./const";
 import { IAutoMapper, MapConfig, PropMapConfig } from "./interfaces";
+import { $log } from "@tsed/common";
 
 export class AutoMapper<
     From extends object,
@@ -32,6 +33,8 @@ export class AutoMapper<
     if (mapper.options?.beforeMap) {
       this.beforeMap = mapper.options.beforeMap.bind(this);
     }
+
+    $log.info(`Auto-map from ${fromName} to ${toName} is initialized.`);
 
     return this;
   }

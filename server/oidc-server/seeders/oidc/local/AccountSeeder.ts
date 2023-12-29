@@ -31,10 +31,6 @@ export class AccountSeeder extends Seeder {
     em.create(Account, {
       primaryEmail: "admin@localhost",
       password: await hash("admin"),
-      profile: {
-        givenName: "Administrator",
-        familyName: "Administrator",
-      },
       customer,
     });
   }

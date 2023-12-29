@@ -73,12 +73,12 @@ export class ClientDTO implements AdapterModel {
   @MapValue("clientUri", { nullable: true })
   client_uri?: string;
 
-  @CollectionOf(String, { nullable: true })
+  @CollectionOf(String, { nullable: true, isArray: true })
   @MapValue("contacts")
   contacts?: string[];
 
   @CollectionOf(String)
-  @MapValue("defaultAcrValues", { nullable: true })
+  @MapValue("defaultAcrValues", { nullable: true, isArray: true })
   default_acr_values?: string[];
 
   @Property()
@@ -110,12 +110,12 @@ export class ClientDTO implements AdapterModel {
   policy_uri?: string;
 
   @CollectionOf(String)
-  @MapValue("postLogoutRedirectUris", { nullable: true })
+  @MapValue("postLogoutRedirectUris", { nullable: true, isArray: true })
   post_logout_redirect_uris?: string[];
 
   @CollectionOf(String)
   @Required()
-  @MapValue("redirectUris")
+  @MapValue("redirectUris", { isArray: true })
   redirect_uris: string[];
 
   @Property()
@@ -132,7 +132,7 @@ export class ClientDTO implements AdapterModel {
     "none",
   )
   @CollectionOf(String)
-  @MapValue("responseTypes", { nullable: true })
+  @MapValue("responseTypes", { nullable: true, isArray: true })
   response_types?: ResponseType[];
 
   @Property()

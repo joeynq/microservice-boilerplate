@@ -10,7 +10,7 @@ import {
 
 @Name("Oidc")
 @Interactions({
-  path: "/interaction/:uid",
+  path: "/interaction/:uid/:name",
   children: [
     CreateInteraction,
     LoginInteraction,
@@ -19,11 +19,11 @@ import {
   ],
 })
 export class InteractionsController {
-  @Get("/:name?")
+  @Get("")
   async promptInteraction(
     @PathParams("name") name: string | undefined,
     @OidcCtx() oidcCtx: OidcCtx,
   ) {
-    return oidcCtx.runInteraction();
+    return oidcCtx.runInteraction(name);
   }
 }

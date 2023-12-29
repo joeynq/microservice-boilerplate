@@ -1,5 +1,5 @@
+import { Thing } from "@domain/shared";
 import {
-  Embedded,
   Entity,
   Enum,
   ManyToOne,
@@ -7,20 +7,20 @@ import {
   types,
   type Ref,
 } from "@mikro-orm/core";
-import { Customer, Jwk } from ".";
 import {
   ApplicationType,
   ClientAuthMethod,
   GrantType,
+  Jwk,
   ResponseType,
   Scope,
   SigningAlgorithmWithNone,
   SubjectTypes,
 } from "../value-objects";
-import { Model } from "./Model";
+import { Customer } from "./Customer";
 
 @Entity()
-export class Client extends Model {
+export class Client extends Thing {
   data?: object;
 
   @ManyToOne(() => Customer, { ref: true })
@@ -47,7 +47,7 @@ export class Client extends Model {
   @Property({ nullable: true })
   defaultMaxAge?: number;
 
-  @Embedded(() => Jwk, { array: true, nullable: true })
+  @Property({ type: types.json, nullable: true })
   jwks?: Jwk[];
 
   @Enum({

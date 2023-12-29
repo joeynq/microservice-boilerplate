@@ -1,0 +1,8 @@
+{
+  "extends": "@shared/tsconfig/base.json",
+  "compilerOptions": {
+    "noImplicitAny": false,
+    "moduleResolution": "Node16"
+  },
+  "include": ["src"],
+}

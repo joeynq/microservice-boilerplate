@@ -1,5 +1,5 @@
-import { Casing } from "@repo/utils/casing";
-import { AnyClass, Path, PathValue, Primitive } from "@repo/utils/object";
+import { Casing } from "@shared/utils/casing";
+import { AnyClass, Path, PathValue, Primitive } from "@shared/utils/object";
 
 export interface IMapper<From extends object, To extends object> {
   from: AnyClass<From>;

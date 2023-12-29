@@ -1,6 +1,6 @@
 {
   "name": "@module/vite-remix",
-  "version": "7.52.0",
+  "version": "7.53.0",
   "description": "Vite SSR plugin package for Ts.ED framework",
   "private": false,
   "contributors": [
@@ -12,22 +12,22 @@
   "devDependencies": {
     "@remix-run/dev": "^2.4.0",
     "@remix-run/express": "^2.4.0",
-    "@repo/typescript-config": "workspace:*",
-    "@tsed/common": "7.52.0",
-    "@tsed/core": "7.52.0",
-    "@tsed/di": "7.52.0",
-    "@tsed/exceptions": "7.52.0",
-    "@tsed/platform-views": "7.52.0",
-    "@tsed/schema": "7.52.0",
+    "@shared/tsconfig": "workspace:*",
+    "@tsed/common": "7.53.0",
+    "@tsed/core": "7.53.0",
+    "@tsed/di": "7.53.0",
+    "@tsed/exceptions": "7.53.0",
+    "@tsed/platform-views": "7.53.0",
+    "@tsed/schema": "7.53.0",
     "sirv": "^2.0.3",
     "vite": "5.0.10"
   },
   "peerDependencies": {
     "@remix-run/dev": "^2.4.0",
     "@remix-run/express": "^2.4.0",
-    "@tsed/common": "^7.52.0",
-    "@tsed/platform-views": "7.52.0",
-    "@tsed/schema": "7.52.0",
+    "@tsed/common": "^7.53.0",
+    "@tsed/platform-views": "7.53.0",
+    "@tsed/schema": "7.53.0",
     "vite": ">=5"
   },
   "peerDependenciesMeta": {

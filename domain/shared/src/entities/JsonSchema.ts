@@ -1,0 +1,157 @@
+import { Embeddable, Embedded, Enum, Property } from "@mikro-orm/core";
+import {
+  IArraySchemaProperty,
+  IBooleanSchemaProperty,
+  INumberSchemaProperty,
+  IObjectSchemaProperty,
+  ISchemaProperty,
+  IStringSchemaProperty,
+  JsonSchemaType,
+  StringFormat,
+} from "@shared/json-schema";
+
+@Embeddable({
+  abstract: true,
+  discriminatorColumn: "type",
+  discriminatorMap: {
+    [JsonSchemaType.String]: "StringSchemaProperty",
+    [JsonSchemaType.Number]: "NumberSchemaProperty",
+    [JsonSchemaType.Integer]: "NumberSchemaProperty",
+    [JsonSchemaType.Boolean]: "BooleanSchemaProperty",
+    [JsonSchemaType.Object]: "ObjectSchemaProperty",
+    [JsonSchemaType.Array]: "ArraySchemaProperty",
+  },
+})
+export abstract class SchemaProperty implements ISchemaProperty {
+  @Enum({ items: () => JsonSchemaType })
+  type: JsonSchemaType;
+
+  @Property({ nullable: true })
+  title?: string;
+
+  @Property({ nullable: true })
+  description?: string;
+
+  @Property({ nullable: true })
+  default?: any;
+
+  @Property({ nullable: true })
+  examples?: any[];
+}
+
+@Embeddable()
+export class StringSchemaProperty
+  extends SchemaProperty
+  implements IStringSchemaProperty
+{
+  @Property({ nullable: true })
+  minLength?: number;
+
+  @Property({ nullable: true })
+  maxLength?: number;
+
+  @Property({ nullable: true })
+  pattern?: string;
+
+  @Enum({ items: () => StringFormat, nullable: true })
+  format?: StringFormat;
+
+  @Property({ nullable: true })
+  enum?: string[];
+
+  @Property({ nullable: true })
+  const?: string;
+}
+
+@Embeddable()
+export class NumberSchemaProperty
+  extends SchemaProperty
+  implements INumberSchemaProperty
+{
+  @Property({ nullable: true })
+  minimum?: number;
+
+  @Property({ nullable: true })
+  maximum?: number;
+
+  @Property({ nullable: true })
+  exclusiveMinimum?: number;
+
+  @Property({ nullable: true })
+  exclusiveMaximum?: number;
+
+  @Property({ nullable: true })
+  multipleOf?: number;
+
+  @Property({ nullable: true })
+  enum?: number[];
+
+  @Property({ nullable: true })
+  const?: number;
+}
+
+@Embeddable()
+export class BooleanSchemaProperty
+  extends SchemaProperty
+  implements IBooleanSchemaProperty
+{
+  @Property({ nullable: true })
+  const?: boolean;
+}
+
+@Embeddable()
+export class ObjectSchemaProperty
+  extends SchemaProperty
+  implements IObjectSchemaProperty
+{
+  @Embedded(() => SchemaProperty, { object: true })
+  properties: { [key: string]: SchemaProperty };
+
+  @Property({ nullable: true })
+  required?: string[];
+
+  @Property({ nullable: true })
+  additionalProperties?: boolean;
+
+  @Property({ nullable: true })
+  maxProperties?: number;
+
+  @Property({ nullable: true })
+  minProperties?: number;
+
+  @Property({ nullable: true })
+  dependencies?: { [key: string]: SchemaProperty | string[] };
+
+  @Property({ nullable: true })
+  enum?: object[];
+
+  @Property({ nullable: true })
+  const?: object;
+}
+
+@Embeddable()
+export class ArraySchemaProperty
+  extends SchemaProperty
+  implements IArraySchemaProperty
+{
+  @Embedded(() => SchemaProperty)
+  items: SchemaProperty;
+
+  @Property({ nullable: true })
+  minItems?: number;
+
+  @Property({ nullable: true })
+  maxItems?: number;
+
+  @Property({ nullable: true })
+  uniqueItems?: boolean;
+
+  @Property({ nullable: true })
+  contains?: SchemaProperty;
+
+  @Property({ nullable: true })
+  enum?: object[];
+
+  @Property({ nullable: true })
+  const?: object;
+}

@@ -5,9 +5,9 @@ import {
   defineConfig,
 } from "@mikro-orm/core";
 import { requireDomain } from "@module/infra";
-import { ensure, ensureTruthy } from "@repo/utils/ensure";
-import { isNumberString } from "@repo/utils/number";
-import { parse } from "@repo/utils/url";
+import { ensure, ensureTruthy } from "@shared/utils/ensure";
+import { isNumberString } from "@shared/utils/number";
+import { parse } from "@shared/utils/url";
 
 export const configDb = async (
   domain: string,

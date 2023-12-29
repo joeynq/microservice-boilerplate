@@ -1,4 +1,4 @@
-import { AnyClass } from "@repo/utils/object";
+import { AnyClass } from "@shared/utils/object";
 import { IMapper } from "./interfaces";
 
 export abstract class BaseMapper<From extends object, To extends object>

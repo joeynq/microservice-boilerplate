@@ -1,5 +1,5 @@
 {
-  "extends": "@repo/typescript-config/base.json",
+  "extends": "@shared/tsconfig/base.json",
   "compilerOptions": {
     "noImplicitAny": false,
     "moduleResolution": "Node16"

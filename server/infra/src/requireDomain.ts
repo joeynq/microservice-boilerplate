@@ -1,5 +1,5 @@
-import { ensure, ensureTruthy } from "@repo/utils/ensure";
-import { type AnyClass } from "@repo/utils/object";
+import { ensure, ensureTruthy } from "@shared/utils/ensure";
+import { type AnyClass } from "@shared/utils/object";
 
 export interface Domain {
   entities: AnyClass[];

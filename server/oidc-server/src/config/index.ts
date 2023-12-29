@@ -1,5 +1,9 @@
 import { InteractionsController } from "@oidc/rest/controllers";
-import { OidcClientService, OidcAccountService } from "@oidc/rest/services";
+import {
+  OidcClientService,
+  OidcAccountService,
+  OidcAdapter,
+} from "@oidc/rest/services";
 import { configure, requireDomain } from "@module/infra";
 import {
   useDomain,
@@ -15,8 +19,6 @@ import { useVite } from "../../../remix/src";
 import { useOidc } from "@module/oidc";
 
 const pkg = JSON.parse(readFileSync("./package.json", { encoding: "utf8" }));
-
-const domainAuth = requireDomain("@domain/oidc");
 
 export const config: Partial<TsED.Configuration> = configure(
   {
@@ -42,15 +44,11 @@ export const config: Partial<TsED.Configuration> = configure(
   useExpressMiddlewares(),
   useVite({ package: require.resolve("@oidc/web") }),
   useOidc({
-    interactionControllers: InteractionsController,
-    services: {
-      accounts: OidcAccountService,
-      clients: OidcClientService,
-    },
-    entities: domainAuth.entities,
+    Adapter: OidcAdapter,
+    controller: InteractionsController,
   }),
   useMikroOrm({
     default: oidcDb,
   }),
-  useDomain({ domains: [domainAuth] }),
+  useDomain({ domains: [requireDomain("@domain/oidc")] }),
 );

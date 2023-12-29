@@ -1,6 +1,6 @@
 import { IAccountService, IClientService } from "@domain/oidc/interfaces";
 import { EntityManager } from "@mikro-orm/core";
-import { ensurePromise } from "@repo/utils";
+import { ensurePromise } from "@shared/utils";
 import { AfterRoutesInit } from "@tsed/common";
 import { Inject, Injectable, InjectorService } from "@tsed/di";
 import { BadRequest } from "@tsed/exceptions";
@@ -9,27 +9,15 @@ import { OidcAccountsMethods } from "@tsed/oidc-provider";
 import { AccountDTO } from "../dto";
 import { accountToDto } from "../mapper";
 import { Argon2 } from "./argon2";
+import { InjectService } from "@module/infra";
 
 @Injectable()
-export class OidcAccountService
-  implements OidcAccountsMethods, AfterRoutesInit
-{
+export class OidcAccountService {
   @Em() em: EntityManager;
   @Inject(Argon2) passwordService: Argon2;
-  @Inject() injector: InjectorService;
 
-  accountService: IAccountService;
-  clientService: IClientService;
-
-  $afterRoutesInit() {
-    this.accountService = this.injector.get("IAccountService")!;
-    this.clientService = this.injector.get("IClientService")!;
-  }
-
-  async findAccount(id: string): Promise<AccountDTO> {
-    const entity = await ensurePromise(this.accountService.getById(id));
-    return accountToDto.map(entity);
-  }
+  @InjectService("IAccountService") accountService: IAccountService;
+  @InjectService("IClientService") clientService: IClientService;
 
   async create(
     email: string,

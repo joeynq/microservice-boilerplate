@@ -116,3 +116,7 @@ export const arrayToRecord = <T extends AnyClass>(arr: T[]) => {
     {} as Record<string, AnyClass>,
   );
 };
+
+export const toPlainObject = <T extends object>(obj: T): object => {
+  return Object.assign({}, obj);
+};

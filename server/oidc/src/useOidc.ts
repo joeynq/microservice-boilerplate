@@ -1,18 +1,11 @@
-import { AnyClass, arrayToRecord } from "@repo/utils/object";
 import { OIDCRedisAdapter, RedisAdapter } from "@tsed/adapters-redis";
-import { Type } from "@tsed/core";
-import { OidcAccountsMethods, OidcSettings } from "@tsed/oidc-provider";
+import { OidcSettings } from "@tsed/oidc-provider";
 import { PlatformViewsSettings } from "@tsed/platform-views";
-import { OidcClientsMethods } from "./interfaces";
+import "./OidcExtendsPlugin";
 
 export interface UseOidcConfig extends Omit<OidcSettings, "Accounts"> {
   connectionName?: string;
-  interactionControllers: { new (): unknown };
-  services: {
-    accounts: Type<OidcAccountsMethods>;
-    clients: Type<OidcClientsMethods>;
-  };
-  entities: AnyClass[];
+  controller: { new (): unknown };
   views?: PlatformViewsSettings;
 }
 
@@ -20,33 +13,34 @@ export const useOidc = (
   options: UseOidcConfig,
 ): Partial<TsED.Configuration> => {
   const {
-    interactionControllers,
+    controller,
     views,
-    services,
     connectionName = "default",
+    Adapter = OIDCRedisAdapter,
     ...other
   } = options;
-  const entities = arrayToRecord(options.entities);
-  entities.clients = entities.Client!;
   return {
     mount: {
-      "/": [interactionControllers],
+      "/": [controller],
     },
     adapters: {
       Adapter: RedisAdapter,
       connectionName,
     },
     oidc: {
+      clients: [],
       path: "/oidc",
-      Adapter: OIDCRedisAdapter,
+      Adapter,
       connectionName,
       plugins: {
-        mikroOrm: {
-          Clients: services.clients,
-          entities,
+        extends: {
+          url: (provider, _, interaction) => {
+            return provider.path
+              .replace(/:uid/, interaction.uid)
+              .replace(/:name/, interaction.prompt.name);
+          },
         },
       },
-      Accounts: services.accounts,
       conformIdTokenClaims: false,
       pkce: {
         methods: ["S256"],

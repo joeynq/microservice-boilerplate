@@ -29,7 +29,7 @@
   "devDependencies": {
     "@domain/oidc": "workspace:*",
     "@module/infra": "workspace:*",
-    "@repo/utils": "workspace:*",
+    "@shared/utils": "workspace:*",
     "@types/archiver": "^5.3.3",
     "@types/node": "^20.10.4",
     "@types/promptly": "^3.0.2",

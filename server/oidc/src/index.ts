@@ -1,3 +1,3 @@
-export * from "./OidcMikroOrmPlugin";
+export * from "./OidcExtendsPlugin";
 export * from "./interfaces";
 export * from "./useOidc";

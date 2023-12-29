@@ -22,7 +22,7 @@ export class AccountDTO implements AdapterModel {
   _id: string;
 
   @Email()
-  @MapValue()
+  @MapValue("primaryEmail")
   email: string;
 
   @Property()

@@ -1,4 +1,4 @@
-import { ensurePromise } from "@repo/utils";
+import { ensurePromise } from "@shared/utils";
 import { registerProvider } from "@tsed/di";
 import * as argon2 from "argon2";
 
