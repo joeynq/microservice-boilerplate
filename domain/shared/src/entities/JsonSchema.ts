@@ -14,7 +14,6 @@ import {
   abstract: true,
   discriminatorColumn: "type",
   discriminatorMap: {
-    [JsonSchemaType.String]: "StringSchemaProperty",
     [JsonSchemaType.Number]: "NumberSchemaProperty",
     [JsonSchemaType.Integer]: "NumberSchemaProperty",
     [JsonSchemaType.Boolean]: "BooleanSchemaProperty",
@@ -23,6 +22,9 @@ import {
   },
 })
 export abstract class SchemaProperty implements ISchemaProperty {
+  @Property()
+  $id: string;
+
   @Enum({ items: () => JsonSchemaType })
   type: JsonSchemaType;
 
@@ -39,7 +41,7 @@ export abstract class SchemaProperty implements ISchemaProperty {
   examples?: any[];
 }
 
-@Embeddable()
+@Embeddable({ discriminatorValue: JsonSchemaType.String })
 export class StringSchemaProperty
   extends SchemaProperty
   implements IStringSchemaProperty
@@ -63,7 +65,7 @@ export class StringSchemaProperty
   const?: string;
 }
 
-@Embeddable()
+@Embeddable({ discriminatorValue: JsonSchemaType.Number })
 export class NumberSchemaProperty
   extends SchemaProperty
   implements INumberSchemaProperty
@@ -90,7 +92,7 @@ export class NumberSchemaProperty
   const?: number;
 }
 
-@Embeddable()
+@Embeddable({ discriminatorValue: JsonSchemaType.Boolean })
 export class BooleanSchemaProperty
   extends SchemaProperty
   implements IBooleanSchemaProperty
@@ -99,7 +101,7 @@ export class BooleanSchemaProperty
   const?: boolean;
 }
 
-@Embeddable()
+@Embeddable({ discriminatorValue: JsonSchemaType.Object })
 export class ObjectSchemaProperty
   extends SchemaProperty
   implements IObjectSchemaProperty
@@ -129,7 +131,7 @@ export class ObjectSchemaProperty
   const?: object;
 }
 
-@Embeddable()
+@Embeddable({ discriminatorValue: JsonSchemaType.Array })
 export class ArraySchemaProperty
   extends SchemaProperty
   implements IArraySchemaProperty

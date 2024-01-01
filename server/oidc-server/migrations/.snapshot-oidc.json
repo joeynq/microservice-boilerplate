@@ -63,225 +63,6 @@
           "length": 0,
           "mappedType": "datetime"
         },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "consumed_at": {
-          "name": "consumed_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "grant_id": {
-          "name": "grant_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "data": {
-          "name": "data",
-          "type": "jsonb",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "json"
-        }
-      },
-      "name": "authorization_code",
-      "schema": "public",
-      "indexes": [
-        {
-          "keyName": "authorization_code_pkey",
-          "columnNames": [
-            "_id"
-          ],
-          "composite": false,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {}
-    },
-    {
-      "columns": {
-        "_id": {
-          "name": "_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "created_by": {
-          "name": "created_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "is_deleted": {
-          "name": "is_deleted",
-          "type": "boolean",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "default": "false",
-          "mappedType": "boolean"
-        },
-        "date_create": {
-          "name": "date_create",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "date_update": {
-          "name": "date_update",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "consumed_at": {
-          "name": "consumed_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "data": {
-          "name": "data",
-          "type": "jsonb",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "json"
-        }
-      },
-      "name": "client_credentials",
-      "schema": "public",
-      "indexes": [
-        {
-          "keyName": "client_credentials_pkey",
-          "columnNames": [
-            "_id"
-          ],
-          "composite": false,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {}
-    },
-    {
-      "columns": {
-        "_id": {
-          "name": "_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "created_by": {
-          "name": "created_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "is_deleted": {
-          "name": "is_deleted",
-          "type": "boolean",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "default": "false",
-          "mappedType": "boolean"
-        },
-        "date_create": {
-          "name": "date_create",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "date_update": {
-          "name": "date_update",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
         "name": {
           "name": "name",
           "type": "varchar(255)",
@@ -359,35 +140,6 @@
         },
         "date_update": {
           "name": "date_update",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "data": {
-          "name": "data",
-          "type": "jsonb",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "json"
-        },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "consumed_at": {
-          "name": "consumed_at",
           "type": "timestamptz(0)",
           "unsigned": false,
           "autoincrement": false,
@@ -750,328 +502,6 @@
           "nullable": false,
           "mappedType": "string"
         },
-        "jti": {
-          "name": "jti",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "exp": {
-          "name": "exp",
-          "type": "int",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "integer"
-        },
-        "iat": {
-          "name": "iat",
-          "type": "int",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "integer"
-        },
-        "kind": {
-          "name": "kind",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "uid": {
-          "name": "uid",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "return_to": {
-          "name": "return_to",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "params": {
-          "name": "params",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "session": {
-          "name": "session",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "last_submission": {
-          "name": "last_submission",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "signed": {
-          "name": "signed",
-          "type": "text[]",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "array"
-        },
-        "result": {
-          "name": "result",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        }
-      },
-      "name": "interaction_data",
-      "schema": "public",
-      "indexes": [
-        {
-          "keyName": "interaction_data_pkey",
-          "columnNames": [
-            "_id"
-          ],
-          "composite": false,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {}
-    },
-    {
-      "columns": {
-        "_id": {
-          "name": "_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "created_by": {
-          "name": "created_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "is_deleted": {
-          "name": "is_deleted",
-          "type": "boolean",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "default": "false",
-          "mappedType": "boolean"
-        },
-        "date_create": {
-          "name": "date_create",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "date_update": {
-          "name": "date_update",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "consumed_at": {
-          "name": "consumed_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "data__id": {
-          "name": "data__id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        }
-      },
-      "name": "interaction",
-      "schema": "public",
-      "indexes": [
-        {
-          "columnNames": [
-            "data__id"
-          ],
-          "composite": false,
-          "keyName": "interaction_data__id_unique",
-          "primary": false,
-          "unique": true
-        },
-        {
-          "keyName": "interaction_pkey",
-          "columnNames": [
-            "_id"
-          ],
-          "composite": false,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {
-        "interaction_data__id_foreign": {
-          "constraintName": "interaction_data__id_foreign",
-          "columnNames": [
-            "data__id"
-          ],
-          "localTableName": "public.interaction",
-          "referencedColumnNames": [
-            "_id"
-          ],
-          "referencedTableName": "public.interaction_data",
-          "updateRule": "cascade"
-        }
-      }
-    },
-    {
-      "columns": {
-        "_id": {
-          "name": "_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "given_name": {
-          "name": "given_name",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 255,
-          "mappedType": "string"
-        },
-        "family_name": {
-          "name": "family_name",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 255,
-          "mappedType": "string"
-        },
-        "profile_picture": {
-          "name": "profile_picture",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 255,
-          "mappedType": "string"
-        },
-        "locale": {
-          "name": "locale",
-          "type": "varchar(5)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 5,
-          "mappedType": "string"
-        }
-      },
-      "name": "profile",
-      "schema": "public",
-      "indexes": [
-        {
-          "keyName": "profile_pkey",
-          "columnNames": [
-            "_id"
-          ],
-          "composite": false,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {}
-    },
-    {
-      "columns": {
-        "_id": {
-          "name": "_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
         "created_by": {
           "name": "created_by",
           "type": "varchar(255)",
@@ -1157,8 +587,8 @@
           "default": "false",
           "mappedType": "boolean"
         },
-        "phone_number": {
-          "name": "phone_number",
+        "phone_number_phone_number": {
+          "name": "phone_number_phone_number",
           "type": "varchar(16)",
           "unsigned": false,
           "autoincrement": false,
@@ -1167,18 +597,8 @@
           "length": 16,
           "mappedType": "string"
         },
-        "phone_number_verified": {
-          "name": "phone_number_verified",
-          "type": "boolean",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "default": "false",
-          "mappedType": "boolean"
-        },
-        "country_code": {
-          "name": "country_code",
+        "phone_number_country_code": {
+          "name": "phone_number_country_code",
           "type": "varchar(2)",
           "unsigned": false,
           "autoincrement": false,
@@ -1187,14 +607,15 @@
           "length": 2,
           "mappedType": "string"
         },
-        "profile__id": {
-          "name": "profile__id",
-          "type": "varchar(255)",
+        "phone_number_verified": {
+          "name": "phone_number_verified",
+          "type": "boolean",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
-          "nullable": false,
-          "mappedType": "string"
+          "nullable": true,
+          "default": "false",
+          "mappedType": "boolean"
         }
       },
       "name": "account",
@@ -1206,15 +627,6 @@
           ],
           "composite": false,
           "keyName": "account_primary_email_unique",
-          "primary": false,
-          "unique": true
-        },
-        {
-          "columnNames": [
-            "profile__id"
-          ],
-          "composite": false,
-          "keyName": "account_profile__id_unique",
           "primary": false,
           "unique": true
         },
@@ -1241,84 +653,8 @@
           ],
           "referencedTableName": "public.customer",
           "updateRule": "cascade"
-        },
-        "account_profile__id_foreign": {
-          "constraintName": "account_profile__id_foreign",
-          "columnNames": [
-            "profile__id"
-          ],
-          "localTableName": "public.account",
-          "referencedColumnNames": [
-            "_id"
-          ],
-          "referencedTableName": "public.profile",
-          "updateRule": "cascade"
         }
       }
-    },
-    {
-      "columns": {
-        "_id": {
-          "name": "_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "jti": {
-          "name": "jti",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "exp": {
-          "name": "exp",
-          "type": "int",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "integer"
-        },
-        "iat": {
-          "name": "iat",
-          "type": "int",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "integer"
-        },
-        "kind": {
-          "name": "kind",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        }
-      },
-      "name": "replay_detection_data",
-      "schema": "public",
-      "indexes": [
-        {
-          "keyName": "replay_detection_data_pkey",
-          "columnNames": [
-            "_id"
-          ],
-          "composite": false,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {}
     },
     {
       "columns": {
@@ -1379,8 +715,17 @@
           "length": 0,
           "mappedType": "datetime"
         },
-        "data__id": {
-          "name": "data__id",
+        "customer__id": {
+          "name": "customer__id",
+          "type": "varchar(255)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "mappedType": "string"
+        },
+        "name": {
+          "name": "name",
           "type": "varchar(255)",
           "unsigned": false,
           "autoincrement": false,
@@ -1388,41 +733,30 @@
           "nullable": false,
           "mappedType": "string"
         },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "timestamptz(0)",
+        "description": {
+          "name": "description",
+          "type": "varchar(255)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
+          "mappedType": "string"
         },
-        "consumed_at": {
-          "name": "consumed_at",
-          "type": "timestamptz(0)",
+        "schema": {
+          "name": "schema",
+          "type": "jsonb",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
+          "nullable": false,
+          "mappedType": "json"
         }
       },
-      "name": "replay_detection",
+      "name": "customer_setting",
       "schema": "public",
       "indexes": [
         {
-          "columnNames": [
-            "data__id"
-          ],
-          "composite": false,
-          "keyName": "replay_detection_data__id_unique",
-          "primary": false,
-          "unique": true
-        },
-        {
-          "keyName": "replay_detection_pkey",
+          "keyName": "customer_setting_pkey",
           "columnNames": [
             "_id"
           ],
@@ -1433,16 +767,17 @@
       ],
       "checks": [],
       "foreignKeys": {
-        "replay_detection_data__id_foreign": {
-          "constraintName": "replay_detection_data__id_foreign",
+        "customer_setting_customer__id_foreign": {
+          "constraintName": "customer_setting_customer__id_foreign",
           "columnNames": [
-            "data__id"
+            "customer__id"
           ],
-          "localTableName": "public.replay_detection",
+          "localTableName": "public.customer_setting",
           "referencedColumnNames": [
             "_id"
           ],
-          "referencedTableName": "public.replay_detection_data",
+          "referencedTableName": "public.customer",
+          "deleteRule": "set null",
           "updateRule": "cascade"
         }
       }
@@ -1458,8 +793,56 @@
           "nullable": false,
           "mappedType": "string"
         },
-        "jti": {
-          "name": "jti",
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(255)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "mappedType": "string"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(255)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "mappedType": "string"
+        },
+        "is_deleted": {
+          "name": "is_deleted",
+          "type": "boolean",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "default": "false",
+          "mappedType": "boolean"
+        },
+        "date_create": {
+          "name": "date_create",
+          "type": "timestamptz(0)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "length": 0,
+          "mappedType": "datetime"
+        },
+        "date_update": {
+          "name": "date_update",
+          "type": "timestamptz(0)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "length": 0,
+          "mappedType": "datetime"
+        },
+        "customer_setting__id": {
+          "name": "customer_setting__id",
           "type": "varchar(255)",
           "unsigned": false,
           "autoincrement": false,
@@ -1467,26 +850,8 @@
           "nullable": false,
           "mappedType": "string"
         },
-        "exp": {
-          "name": "exp",
-          "type": "int",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "integer"
-        },
-        "iat": {
-          "name": "iat",
-          "type": "int",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "integer"
-        },
-        "kind": {
-          "name": "kind",
+        "ref": {
+          "name": "ref",
           "type": "varchar(255)",
           "unsigned": false,
           "autoincrement": false,
@@ -1494,8 +859,8 @@
           "nullable": false,
           "mappedType": "string"
         },
-        "uid": {
-          "name": "uid",
+        "value": {
+          "name": "value",
           "type": "varchar(255)",
           "unsigned": false,
           "autoincrement": false,
@@ -1511,67 +876,13 @@
           "primary": false,
           "nullable": false,
           "mappedType": "string"
-        },
-        "authorizations": {
-          "name": "authorizations",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "login_ts": {
-          "name": "login_ts",
-          "type": "int",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "integer"
-        },
-        "acr": {
-          "name": "acr",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "amr": {
-          "name": "amr",
-          "type": "text[]",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "array"
-        },
-        "transient": {
-          "name": "transient",
-          "type": "boolean",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "boolean"
-        },
-        "state": {
-          "name": "state",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
         }
       },
-      "name": "session_data",
+      "name": "profile_property",
       "schema": "public",
       "indexes": [
         {
-          "keyName": "session_data_pkey",
+          "keyName": "profile_property_pkey",
           "columnNames": [
             "_id"
           ],
@@ -1582,1335 +893,28 @@
       ],
       "checks": [],
       "foreignKeys": {
-        "session_data_account__id_foreign": {
-          "constraintName": "session_data_account__id_foreign",
+        "profile_property_customer_setting__id_foreign": {
+          "constraintName": "profile_property_customer_setting__id_foreign",
+          "columnNames": [
+            "customer_setting__id"
+          ],
+          "localTableName": "public.profile_property",
+          "referencedColumnNames": [
+            "_id"
+          ],
+          "referencedTableName": "public.customer_setting",
+          "updateRule": "cascade"
+        },
+        "profile_property_account__id_foreign": {
+          "constraintName": "profile_property_account__id_foreign",
           "columnNames": [
             "account__id"
           ],
-          "localTableName": "public.session_data",
+          "localTableName": "public.profile_property",
           "referencedColumnNames": [
             "_id"
           ],
           "referencedTableName": "public.account",
-          "updateRule": "cascade"
-        }
-      }
-    },
-    {
-      "columns": {
-        "_id": {
-          "name": "_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "created_by": {
-          "name": "created_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "is_deleted": {
-          "name": "is_deleted",
-          "type": "boolean",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "default": "false",
-          "mappedType": "boolean"
-        },
-        "date_create": {
-          "name": "date_create",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "date_update": {
-          "name": "date_update",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "consumed_at": {
-          "name": "consumed_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "data__id": {
-          "name": "data__id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "uid": {
-          "name": "uid",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        }
-      },
-      "name": "session",
-      "schema": "public",
-      "indexes": [
-        {
-          "columnNames": [
-            "data__id"
-          ],
-          "composite": false,
-          "keyName": "session_data__id_unique",
-          "primary": false,
-          "unique": true
-        },
-        {
-          "keyName": "session_pkey",
-          "columnNames": [
-            "_id"
-          ],
-          "composite": false,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {
-        "session_data__id_foreign": {
-          "constraintName": "session_data__id_foreign",
-          "columnNames": [
-            "data__id"
-          ],
-          "localTableName": "public.session",
-          "referencedColumnNames": [
-            "_id"
-          ],
-          "referencedTableName": "public.session_data",
-          "updateRule": "cascade"
-        }
-      }
-    },
-    {
-      "columns": {
-        "_id": {
-          "name": "_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "jti": {
-          "name": "jti",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "exp": {
-          "name": "exp",
-          "type": "int",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "integer"
-        },
-        "iat": {
-          "name": "iat",
-          "type": "int",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "integer"
-        },
-        "kind": {
-          "name": "kind",
-          "type": "text",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "enumItems": [
-            "AccessToken",
-            "DeviceCode",
-            "InitialAccessToken",
-            "PushedAuthorizationRequest",
-            "RefreshToken",
-            "RegistrationAccessToken"
-          ],
-          "mappedType": "enum"
-        },
-        "format": {
-          "name": "format",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "account__id": {
-          "name": "account__id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "client__id": {
-          "name": "client__id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "aud": {
-          "name": "aud",
-          "type": "text[]",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "array"
-        },
-        "auth_time": {
-          "name": "auth_time",
-          "type": "int",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "integer"
-        },
-        "claims": {
-          "name": "claims",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "expires_with_session": {
-          "name": "expires_with_session",
-          "type": "boolean",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "boolean"
-        },
-        "grant_id": {
-          "name": "grant_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "extra": {
-          "name": "extra",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "code_challenge": {
-          "name": "code_challenge",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "code_challenge_method": {
-          "name": "code_challenge_method",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "session_uid": {
-          "name": "session_uid",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "nonce": {
-          "name": "nonce",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "redirect_uri": {
-          "name": "redirect_uri",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "acr": {
-          "name": "acr",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "amr": {
-          "name": "amr",
-          "type": "text[]",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "array"
-        },
-        "scope": {
-          "name": "scope",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "sid": {
-          "name": "sid",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "x5t#s256": {
-          "name": "x5t#s256",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "jkt": {
-          "name": "jkt",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "error_description": {
-          "name": "error_description",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "params": {
-          "name": "params",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "user_code": {
-          "name": "user_code",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "device_info": {
-          "name": "device_info",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "in_flight": {
-          "name": "in_flight",
-          "type": "boolean",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "boolean"
-        },
-        "error": {
-          "name": "error",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "request": {
-          "name": "request",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "rotations": {
-          "name": "rotations",
-          "type": "int",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "integer"
-        },
-        "iiat": {
-          "name": "iiat",
-          "type": "int",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "integer"
-        },
-        "gty": {
-          "name": "gty",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "policies": {
-          "name": "policies",
-          "type": "text[]",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "array"
-        }
-      },
-      "name": "token_data",
-      "schema": "public",
-      "indexes": [
-        {
-          "columnNames": [
-            "kind"
-          ],
-          "composite": false,
-          "keyName": "token_data_kind_index",
-          "primary": false,
-          "unique": false
-        },
-        {
-          "keyName": "token_data_pkey",
-          "columnNames": [
-            "_id"
-          ],
-          "composite": false,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {
-        "token_data_account__id_foreign": {
-          "constraintName": "token_data_account__id_foreign",
-          "columnNames": [
-            "account__id"
-          ],
-          "localTableName": "public.token_data",
-          "referencedColumnNames": [
-            "_id"
-          ],
-          "referencedTableName": "public.account",
-          "updateRule": "cascade"
-        },
-        "token_data_client__id_foreign": {
-          "constraintName": "token_data_client__id_foreign",
-          "columnNames": [
-            "client__id"
-          ],
-          "localTableName": "public.token_data",
-          "referencedColumnNames": [
-            "_id"
-          ],
-          "referencedTableName": "public.client",
-          "updateRule": "cascade"
-        }
-      }
-    },
-    {
-      "columns": {
-        "_id": {
-          "name": "_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "created_by": {
-          "name": "created_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "is_deleted": {
-          "name": "is_deleted",
-          "type": "boolean",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "default": "false",
-          "mappedType": "boolean"
-        },
-        "date_create": {
-          "name": "date_create",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "date_update": {
-          "name": "date_update",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "consumed_at": {
-          "name": "consumed_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "data__id": {
-          "name": "data__id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        }
-      },
-      "name": "registration_access_token",
-      "schema": "public",
-      "indexes": [
-        {
-          "columnNames": [
-            "data__id"
-          ],
-          "composite": false,
-          "keyName": "registration_access_token_data__id_unique",
-          "primary": false,
-          "unique": true
-        },
-        {
-          "keyName": "registration_access_token_pkey",
-          "columnNames": [
-            "_id"
-          ],
-          "composite": false,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {
-        "registration_access_token_data__id_foreign": {
-          "constraintName": "registration_access_token_data__id_foreign",
-          "columnNames": [
-            "data__id"
-          ],
-          "localTableName": "public.registration_access_token",
-          "referencedColumnNames": [
-            "_id"
-          ],
-          "referencedTableName": "public.token_data",
-          "updateRule": "cascade"
-        }
-      }
-    },
-    {
-      "columns": {
-        "_id": {
-          "name": "_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "created_by": {
-          "name": "created_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "is_deleted": {
-          "name": "is_deleted",
-          "type": "boolean",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "default": "false",
-          "mappedType": "boolean"
-        },
-        "date_create": {
-          "name": "date_create",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "date_update": {
-          "name": "date_update",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "consumed_at": {
-          "name": "consumed_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "grant_id": {
-          "name": "grant_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "data__id": {
-          "name": "data__id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        }
-      },
-      "name": "refresh_token",
-      "schema": "public",
-      "indexes": [
-        {
-          "columnNames": [
-            "data__id"
-          ],
-          "composite": false,
-          "keyName": "refresh_token_data__id_unique",
-          "primary": false,
-          "unique": true
-        },
-        {
-          "keyName": "refresh_token_pkey",
-          "columnNames": [
-            "_id"
-          ],
-          "composite": false,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {
-        "refresh_token_data__id_foreign": {
-          "constraintName": "refresh_token_data__id_foreign",
-          "columnNames": [
-            "data__id"
-          ],
-          "localTableName": "public.refresh_token",
-          "referencedColumnNames": [
-            "_id"
-          ],
-          "referencedTableName": "public.token_data",
-          "updateRule": "cascade"
-        }
-      }
-    },
-    {
-      "columns": {
-        "_id": {
-          "name": "_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "created_by": {
-          "name": "created_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "is_deleted": {
-          "name": "is_deleted",
-          "type": "boolean",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "default": "false",
-          "mappedType": "boolean"
-        },
-        "date_create": {
-          "name": "date_create",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "date_update": {
-          "name": "date_update",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "consumed_at": {
-          "name": "consumed_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "data__id": {
-          "name": "data__id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        }
-      },
-      "name": "pushed_authorization_request",
-      "schema": "public",
-      "indexes": [
-        {
-          "columnNames": [
-            "data__id"
-          ],
-          "composite": false,
-          "keyName": "pushed_authorization_request_data__id_unique",
-          "primary": false,
-          "unique": true
-        },
-        {
-          "keyName": "pushed_authorization_request_pkey",
-          "columnNames": [
-            "_id"
-          ],
-          "composite": false,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {
-        "pushed_authorization_request_data__id_foreign": {
-          "constraintName": "pushed_authorization_request_data__id_foreign",
-          "columnNames": [
-            "data__id"
-          ],
-          "localTableName": "public.pushed_authorization_request",
-          "referencedColumnNames": [
-            "_id"
-          ],
-          "referencedTableName": "public.token_data",
-          "updateRule": "cascade"
-        }
-      }
-    },
-    {
-      "columns": {
-        "_id": {
-          "name": "_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "created_by": {
-          "name": "created_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "is_deleted": {
-          "name": "is_deleted",
-          "type": "boolean",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "default": "false",
-          "mappedType": "boolean"
-        },
-        "date_create": {
-          "name": "date_create",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "date_update": {
-          "name": "date_update",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "consumed_at": {
-          "name": "consumed_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "data__id": {
-          "name": "data__id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        }
-      },
-      "name": "initial_access_token",
-      "schema": "public",
-      "indexes": [
-        {
-          "columnNames": [
-            "data__id"
-          ],
-          "composite": false,
-          "keyName": "initial_access_token_data__id_unique",
-          "primary": false,
-          "unique": true
-        },
-        {
-          "keyName": "initial_access_token_pkey",
-          "columnNames": [
-            "_id"
-          ],
-          "composite": false,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {
-        "initial_access_token_data__id_foreign": {
-          "constraintName": "initial_access_token_data__id_foreign",
-          "columnNames": [
-            "data__id"
-          ],
-          "localTableName": "public.initial_access_token",
-          "referencedColumnNames": [
-            "_id"
-          ],
-          "referencedTableName": "public.token_data",
-          "updateRule": "cascade"
-        }
-      }
-    },
-    {
-      "columns": {
-        "_id": {
-          "name": "_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "created_by": {
-          "name": "created_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "is_deleted": {
-          "name": "is_deleted",
-          "type": "boolean",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "default": "false",
-          "mappedType": "boolean"
-        },
-        "date_create": {
-          "name": "date_create",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "date_update": {
-          "name": "date_update",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "consumed_at": {
-          "name": "consumed_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "grant_id": {
-          "name": "grant_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "data__id": {
-          "name": "data__id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "user_code": {
-          "name": "user_code",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        }
-      },
-      "name": "device_code",
-      "schema": "public",
-      "indexes": [
-        {
-          "columnNames": [
-            "data__id"
-          ],
-          "composite": false,
-          "keyName": "device_code_data__id_unique",
-          "primary": false,
-          "unique": true
-        },
-        {
-          "keyName": "device_code_pkey",
-          "columnNames": [
-            "_id"
-          ],
-          "composite": false,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {
-        "device_code_data__id_foreign": {
-          "constraintName": "device_code_data__id_foreign",
-          "columnNames": [
-            "data__id"
-          ],
-          "localTableName": "public.device_code",
-          "referencedColumnNames": [
-            "_id"
-          ],
-          "referencedTableName": "public.token_data",
-          "updateRule": "cascade"
-        }
-      }
-    },
-    {
-      "columns": {
-        "_id": {
-          "name": "_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        },
-        "created_by": {
-          "name": "created_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "is_deleted": {
-          "name": "is_deleted",
-          "type": "boolean",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "default": "false",
-          "mappedType": "boolean"
-        },
-        "date_create": {
-          "name": "date_create",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "date_update": {
-          "name": "date_update",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "consumed_at": {
-          "name": "consumed_at",
-          "type": "timestamptz(0)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 0,
-          "mappedType": "datetime"
-        },
-        "grant_id": {
-          "name": "grant_id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "string"
-        },
-        "data__id": {
-          "name": "data__id",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "string"
-        }
-      },
-      "name": "access_token",
-      "schema": "public",
-      "indexes": [
-        {
-          "columnNames": [
-            "data__id"
-          ],
-          "composite": false,
-          "keyName": "access_token_data__id_unique",
-          "primary": false,
-          "unique": true
-        },
-        {
-          "keyName": "access_token_pkey",
-          "columnNames": [
-            "_id"
-          ],
-          "composite": false,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {
-        "access_token_data__id_foreign": {
-          "constraintName": "access_token_data__id_foreign",
-          "columnNames": [
-            "data__id"
-          ],
-          "localTableName": "public.access_token",
-          "referencedColumnNames": [
-            "_id"
-          ],
-          "referencedTableName": "public.token_data",
           "updateRule": "cascade"
         }
       }

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import { OidcException } from "@domain/oidc";
 import { ICustomerService } from "@domain/oidc/interfaces";
 import { InjectService } from "@module/infra";
@@ -12,7 +13,7 @@ import {
   OidcProvider,
   Prompt,
 } from "@tsed/oidc-provider";
-import { JsonSchemaObject, Name } from "@tsed/schema";
+import { Name } from "@tsed/schema";
 import { RegisterPayload } from "../dto/RegisterPayload";
 import { OidcAccountService } from "../services";
 
@@ -32,7 +33,7 @@ export class CreateInteraction implements InteractionMethods {
 
   checks: () => any[];
 
-  async $onCreate(prompt: any) {
+  async $onCreate() {
     const { interactionPolicy } = await import("oidc-provider");
     this.checks = () => [
       new interactionPolicy.Check(
@@ -58,26 +59,19 @@ export class CreateInteraction implements InteractionMethods {
     await oidcCtx.checkClientId();
 
     const customer = await this.customerService.getByClientId(
-      oidcCtx.params.clientId,
+      oidcCtx.params["client_id"],
     );
 
-    const profileSchemas: JsonSchemaObject = {
-      type: "object",
-      title: "Profile",
-      properties: customer?.profileTemplate.reduce(
-        (acc, curr) => {
-          // @ts-ignore
-          acc[curr.name] = curr.schema;
-          return acc;
-        },
-        {} as { [key: string]: JsonSchemaObject },
-      ),
-    };
+    await customer?.settings.init();
+
+    const profileSchema = customer?.settings.find(
+      (setting) => setting.name === "profile",
+    );
 
     return oidcCtx.interactionPrompt({
       title: "Register",
       flash: false,
-      profileSchemas: profileSchemas,
+      profileSchema: profileSchema?.schema,
     });
   }
 

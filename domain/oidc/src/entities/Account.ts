@@ -5,7 +5,7 @@ import {
   Entity,
   ManyToOne,
   OneToMany,
-  Property
+  Property,
 } from "@mikro-orm/core";
 import { Customer } from ".";
 import { PhoneNumber } from "./PhoneNumber";

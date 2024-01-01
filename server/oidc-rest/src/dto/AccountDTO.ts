@@ -30,7 +30,16 @@ export class AccountDTO implements AdapterModel {
   @MapValue("emailVerified")
   email_verified: boolean;
 
+  @Property()
+  @MapValue("phoneNumber.phoneNumber")
+  phone_number: string;
+
+  @Property()
+  @MapValue("phoneNumber.verified")
+  phone_number_verified: boolean;
+
   @Hidden()
+  @MapValue("password")
   password: string;
 
   [key: string]: unknown;

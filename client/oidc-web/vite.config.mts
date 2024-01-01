@@ -10,6 +10,10 @@ const config: UserConfig = {
       "~": resolve(__dirname, "src"),
     },
   },
+  ssr: {
+    // Add npm packages containing invalid code here
+    noExternal: ["uniforms", "uniforms-bridge-json-schema"],
+  },
   plugins: [
     remix({
       appDirectory: "src",

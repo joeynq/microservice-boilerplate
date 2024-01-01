@@ -4,8 +4,10 @@ import {
   EntityManager,
   EntityRepository,
   UniqueConstraintViolationException,
+  ref,
+  wrap,
 } from "@mikro-orm/core";
-import { Account } from "../entities";
+import { Account, ProfileProperty } from "../entities";
 import { EmailExistsException } from "../exceptions/EmailExistsException";
 import { IAccountService } from "../interfaces/IAccountService";
 
@@ -33,20 +35,31 @@ export class AccountService
       customer: customerId,
     });
 
-    // await wrap(entity).populate(["customer", "customer.profileTemplate"]);
+    await wrap(entity).populate(["customer", "customer.settings"]);
 
-    // entity.customer.profileTemplate.getItems().forEach((template) => {
-    //   if (hasOwn(profile, template.name)) {
-    //     const profileProperty = this.em.create(ProfileProperty, {
-    //       account: entity,
-    //       template,
-    //       value: profile[template.name],
-    //     });
-    //     entity.profile.add(profileProperty);
-    //   } else {
-    //     throw new InvalidProfileProperty(email, template.name);
-    //   }
-    // });
+    const profileSettings = entity.customer.settings
+      .getItems()
+      .find((setting) => setting.name === "profile");
+
+    if (profileSettings) {
+      const $id = profileSettings?.schema.$id;
+
+      const jsonRef = (path: string) => `${$id}/${path.replace(".", "/")}`;
+
+      Object.entries(profile ?? {}).forEach(([key, value]) => {
+        entity.profile.add(
+          wrap(new ProfileProperty()).assign(
+            {
+              account: entity,
+              customerSetting: ref(profileSettings),
+              ref: jsonRef(key),
+              value,
+            },
+            { em: this.em },
+          ),
+        );
+      });
+    }
 
     try {
       await this.saveEntities(entity);

@@ -30,7 +30,7 @@ export class AccountSeeder extends Seeder {
 
     em.create(Account, {
       primaryEmail: "admin@localhost",
-      password: await hash("admin"),
+      password: await hash("2022@TiTan"),
       customer,
     });
   }

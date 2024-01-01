@@ -1,5 +1,5 @@
 import { Thing } from "@domain/shared";
-import { Collection, Entity, OneToMany, Property, Ref } from "@mikro-orm/core";
+import { Collection, Entity, OneToMany, Property } from "@mikro-orm/core";
 import { Client } from "./Client";
 import { CustomerSetting } from "./CustomerSetting";
 
@@ -16,5 +16,5 @@ export class Customer extends Thing {
   @OneToMany(() => CustomerSetting, "customer", {
     orphanRemoval: true,
   })
-  profileTemplate = new Collection<CustomerSetting>(this);
+  settings = new Collection<CustomerSetting>(this);
 }

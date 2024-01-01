@@ -1,18 +1,6 @@
-import {
-  ArraySchemaProperty,
-  BooleanSchemaProperty,
-  NumberSchemaProperty,
-  ObjectSchemaProperty,
-  StringSchemaProperty,
-  Thing,
-} from "@domain/shared";
-import {
-  Embedded,
-  Entity,
-  ManyToOne,
-  Property,
-  type Ref,
-} from "@mikro-orm/core";
+import { Thing } from "@domain/shared";
+import { Entity, ManyToOne, Property, types, type Ref } from "@mikro-orm/core";
+import { type JSONSchema6 } from "json-schema";
 import { Customer } from "./Customer";
 
 @Entity()
@@ -23,20 +11,9 @@ export class CustomerSetting extends Thing {
   @Property()
   name!: string;
 
-  @Property()
+  @Property({ nullable: true })
   description?: string;
 
-  @Embedded(() => [
-    StringSchemaProperty,
-    NumberSchemaProperty,
-    BooleanSchemaProperty,
-    ObjectSchemaProperty,
-    ArraySchemaProperty,
-  ])
-  schema?:
-    | StringSchemaProperty
-    | NumberSchemaProperty
-    | BooleanSchemaProperty
-    | ObjectSchemaProperty
-    | ArraySchemaProperty;
+  @Property({ type: types.json })
+  schema: JSONSchema6;
 }

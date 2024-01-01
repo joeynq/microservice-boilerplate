@@ -14,7 +14,7 @@ export default function InteractionPage() {
       !auth.isLoading &&
       !hasTriedSignin
     ) {
-      auth.signinRedirect();
+      auth.signinRedirect({ prompt: "create" });
       setHasTriedSignin(true);
     }
   }, [auth, hasTriedSignin]);

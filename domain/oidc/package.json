@@ -20,6 +20,7 @@
     "@mikro-orm/core": "^5.9.5",
     "@shared/tsconfig": "workspace:*",
     "@shared/utils": "workspace:*",
+    "@types/json-schema": "^7.0.15",
     "@types/node": "^20.10.3",
     "typescript": "^5.3.2"
   },

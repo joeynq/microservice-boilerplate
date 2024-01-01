@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   Anchor,
   Button,
@@ -5,96 +6,92 @@ import {
   Container,
   Group,
   Paper,
-  PasswordInput,
   Text,
-  TextInput,
   Title,
 } from "@mantine/core";
-import { useForm } from "@mantine/form";
 import { LoaderFunction, json } from "@remix-run/node";
 import { useLoaderData } from "@remix-run/react";
-import { valibotResolver } from "mantine-form-valibot-resolver";
-import { useCallback } from "react";
-import { Input, email, minLength, object, regex, string } from "valibot";
+import { AutoForm, createValidator } from "@ui/uniforms-mantine";
+import { JSONSchemaType } from "ajv";
+import { useEffect, useState } from "react";
+import { JSONSchemaBridge } from "uniforms-bridge-json-schema";
+import { ajv } from "~/lib/ajv";
 
 export const loader: LoaderFunction = async ({ context }) => {
-  return json({ pageContext: context });
+  const { profileSchema } = context.pageProps as any;
+  const { registerSchema } = await import("~/schema/register.ts");
+
+  if (profileSchema) {
+    registerSchema.properties.profile = profileSchema as JSONSchemaType<
+      Record<string, unknown>
+    >;
+  }
+
+  return json({
+    schema: registerSchema,
+  });
 };
 
 export default function InteractionPage() {
-  const pageContext = useLoaderData<typeof loader>();
-  console.log(pageContext);
+  const { schema } = useLoaderData<typeof loader>();
 
-  const schema = object({
-    email: string([email("Please enter a valid email address")]),
-    password: string([
-      minLength(8, "Password must be at least 8 characters long"),
-      regex(
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*])/,
-        "Password must contain at least one uppercase letter, one lowercase letter, one number and one special character",
-      ),
-    ]),
-  });
-
-  const login = useCallback(async (values: Input<typeof schema>) => {
-    const response = await fetch(window.location.href + "/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(values),
-    });
-
-    if (response.ok) {
-      const json = await response.json();
-      console.log(json);
-      return;
+  const [bridge, setBridge] = useState<JSONSchemaBridge | null>(null);
+  useEffect(() => {
+    if (!bridge) {
+      const validator = ajv.compile(schema);
+      setBridge(
+        new JSONSchemaBridge({ schema, validator: createValidator(validator) }),
+      );
     }
+  }, [bridge, schema]);
 
-    throw new Error("Invalid credentials");
-  }, []);
+  // const login = useCallback(async (values) => {
+  //   const response = await fetch(window.location.href + "/login", {
+  //     method: "POST",
+  //     headers: { "Content-Type": "application/json" },
+  //     body: JSON.stringify(values),
+  //   });
 
-  const form = useForm({
-    validate: valibotResolver(schema),
-  });
+  //   if (response.ok) {
+  //     const json = await response.json();
+  //     console.log(json);
+  //     return;
+  //   }
+
+  //   throw new Error("Invalid credentials");
+  // }, []);
+
   return (
-    <form
-      action=""
-      method="post"
-      onSubmit={form.onSubmit((values) => login(values))}
-    >
-      <Container size={420} my={40}>
-        <Title ta="center">Create your account</Title>
-        <Text c="dimmed" size="sm" ta="center" mt={5}>
-          Do not have an account yet?{" "}
-          <Anchor size="sm" component="button" className="text-red-600">
-            Create account
-          </Anchor>
-        </Text>
+    <Container size={420} my={40}>
+      <Title ta="center">Create your account</Title>
+      <Text c="dimmed" size="sm" ta="center" mt={5}>
+        Do not have an account yet?{" "}
+        <Anchor size="sm" component="button" className="text-red-600">
+          Create account
+        </Anchor>
+      </Text>
 
-        <Paper withBorder shadow="md" p={30} mt={30} radius="md">
-          <TextInput
-            label="Email"
-            placeholder="you@mantine.dev"
-            required
-            {...form.getInputProps("email")}
+      <Paper withBorder shadow="md" p={30} mt={30} radius="md">
+        {bridge && (
+          <AutoForm
+            id="login-form"
+            schema={bridge}
+            onSubmit={(values) => {
+              console.log(values);
+            }}
           />
-          <PasswordInput
-            label="Password"
-            placeholder="Your password"
-            required
-            mt="md"
-            {...form.getInputProps("password")}
-          />
-          <Group justify="space-between" mt="lg">
-            <Checkbox label="Remember me" />
-            <Anchor component="button" size="sm">
-              Forgot password?
-            </Anchor>
-          </Group>
-          <Button fullWidth mt="xl" type="submit">
-            Sign in
-          </Button>
-        </Paper>
-      </Container>
-    </form>
+        )}
+
+        <Group justify="space-between" mt="lg">
+          <Checkbox label="Remember me" />
+          <Anchor component="button" size="sm">
+            Forgot password?
+          </Anchor>
+        </Group>
+        <Button fullWidth mt="xl" type="submit" form="login-form">
+          Sign in
+        </Button>
+      </Paper>
+    </Container>
   );
 }
