@@ -1,6 +1,6 @@
 import { TimeInput, TimeInputProps } from "@mantine/dates";
 import { forwardRef } from "react";
-import { Controller, useFormContext, get } from "react-hook-form";
+import { Controller, get, useFormContext } from "react-hook-form";
 import { ControlProps } from "../autoform/types";
 import { controlProps } from "../autoform/utils";
 

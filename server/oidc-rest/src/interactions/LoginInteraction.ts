@@ -6,6 +6,8 @@ import { Interaction, InteractionMethods, OidcCtx } from "@tsed/oidc-provider";
 import { Name } from "@tsed/schema";
 import { LoginPayload } from "../dto/LoginPayload";
 import { OidcAccountService } from "../services";
+import { InjectService } from "@module/infra";
+import { ICustomerService } from "@domain/oidc/interfaces";
 
 @Interaction({
   name: "login",
@@ -17,14 +19,26 @@ export class LoginInteraction implements InteractionMethods {
   env: Env;
 
   @Inject() accounts: OidcAccountService;
+  @InjectService("ICustomerService") customerService: ICustomerService;
 
   @ViteRemix("login")
   async $prompt(@OidcCtx() oidcCtx: OidcCtx) {
     await oidcCtx.checkClientId();
 
+    const customer = await this.customerService.getByClientId(
+      oidcCtx.params["client_id"],
+    );
+
+    await customer?.settings.init();
+
+    const profileSchema = customer?.settings.find(
+      (setting) => setting.name === "profile",
+    );
+
     return oidcCtx.interactionPrompt({
       title: "Sign-in",
       flash: false,
+      profileSchema: profileSchema?.schema,
     });
   }
 

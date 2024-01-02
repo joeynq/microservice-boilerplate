@@ -1,90 +1,43 @@
-import {
-  Anchor,
-  Button,
-  Checkbox,
-  Container,
-  Group,
-  Paper,
-  PasswordInput,
-  Text,
-  TextInput,
-  Title,
-} from "@mantine/core";
-import { LoaderFunction, json } from "@remix-run/node";
-import { useCallback } from "react";
-import { get, useForm } from "react-hook-form";
-import { ajvResolver } from "~/lib/ajv";
-import { LoginPayload, loginSchema } from "~/schema/login";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { Center, Container, Image, Title } from "@mantine/core";
+import { LoaderFunctionArgs, json } from "@remix-run/node";
+import { useLoaderData } from "@remix-run/react";
+import { useState } from "react";
+import { LoginForm } from "~/components/LoginForm";
+import { RegisterForm } from "~/components/RegisterForm";
+import { registerSchema } from "~/schema/register";
 
-export const loader: LoaderFunction = async ({ context }) => {
-  return json({ pageProps: context.pageProps });
+export const loader = async ({ context }: LoaderFunctionArgs) => {
+  const { profileSchema } = context.pageProps as any;
+
+  return json({
+    schema: profileSchema,
+  });
 };
 
 export default function InteractionPage() {
-  const login = useCallback(async (values: LoginPayload) => {
-    const response = await fetch(window.location.href, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(values),
-    });
+  const { schema } = useLoaderData<typeof loader>();
+  registerSchema.properties.profile = schema;
+  const [mode, setMode] = useState<"login" | "register">("login");
 
-    if (response.ok) {
-      await response.json();
-      return;
-    }
-
-    throw new Error("Invalid credentials");
-  }, []);
-
-  const {
-    handleSubmit,
-    register,
-    formState: { errors },
-  } = useForm<LoginPayload>({
-    resolver: ajvResolver(loginSchema),
-  });
   return (
-    <form
-      action=""
-      method="post"
-      onSubmit={handleSubmit((values) => login(values))}
-    >
-      <Container size={420} my={40}>
-        <Title ta="center">Welcome back!</Title>
-        <Text c="dimmed" size="sm" ta="center" mt={5}>
-          Do not have an account yet?{" "}
-          <Anchor size="sm" component="button" className="text-red-600">
-            Create account
-          </Anchor>
-        </Text>
-
-        <Paper shadow="md" p={30} mt={30} radius="md">
-          <TextInput
-            label="Email"
-            placeholder="you@mantine.dev"
-            required
-            {...register("email")}
-            error={get(errors, "email.message")}
+    <Center className="w-full h-screen bg-slate-50">
+      <Container className="w-[480px]">
+        <Title ta="center">
+          <Image
+            className="w-40 inline-block"
+            src="https://upload.wikimedia.org/wikipedia/commons/c/c8/OpenID_logo.svg"
           />
-          <PasswordInput
-            label="Password"
-            placeholder="Your password"
-            required
-            mt="md"
-            {...register("password")}
-            error={get(errors, "password.message")}
+        </Title>
+        {mode === "login" ? (
+          <LoginForm onSwitchMode={() => setMode("register")} />
+        ) : (
+          <RegisterForm
+            schema={registerSchema}
+            onSwitchMode={() => setMode("login")}
           />
-          <Group justify="space-between" mt="lg">
-            <Checkbox label="Remember me" />
-            <Anchor component="button" size="sm">
-              Forgot password?
-            </Anchor>
-          </Group>
-          <Button fullWidth mt="xl" type="submit">
-            Sign in
-          </Button>
-        </Paper>
+        )}
       </Container>
-    </form>
+    </Center>
   );
 }

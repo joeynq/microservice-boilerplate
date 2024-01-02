@@ -1,4 +1,12 @@
-import { Constant, Inject, InjectorService, Module } from "@tsed/di";
+import { ViteService } from "@module/vite-remix";
+import { PlatformContext } from "@tsed/common";
+import {
+  Constant,
+  Inject,
+  InjectContext,
+  InjectorService,
+  Module,
+} from "@tsed/di";
 import { INTERACTIONS, OidcSettings } from "@tsed/oidc-provider";
 
 declare global {
@@ -20,6 +28,12 @@ export class OidcExtendsPlugin {
   @Constant("oidc.plugins.extends.url")
   protected url?: (provider: any, ctx: any, interaction: any) => string;
 
+  @Inject()
+  protected viteService: ViteService;
+
+  @InjectContext()
+  $ctx: PlatformContext;
+
   async $alterOidcConfiguration(config: OidcSettings): Promise<OidcSettings> {
     const provider = this.injector
       .getProviders()
@@ -28,6 +42,14 @@ export class OidcExtendsPlugin {
     if (!provider) {
       return config;
     }
+
+    config.renderError = async (ctx, out, error) => {
+      const html = await this.viteService.render("oidc-error.vite", {
+        $ctx: this.$ctx,
+        error,
+      });
+      ctx.body = html;
+    };
 
     if (this.url) {
       config.interactions = {

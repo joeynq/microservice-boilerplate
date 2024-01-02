@@ -17,8 +17,8 @@ export default function App() {
         <Links />
         <ColorSchemeScript />
       </head>
-      <body>
-        <MantineProvider>
+      <body className="!text-slate-300">
+        <MantineProvider theme={{ fontFamily: "Inter var" }}>
           <Outlet />
           <ScrollRestoration />
           <Scripts />
