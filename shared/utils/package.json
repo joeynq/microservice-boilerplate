@@ -17,5 +17,8 @@
 	"devDependencies": {
 		"@shared/tsconfig": "workspace:*",
 		"typescript": "^5.2.2"
+	},
+	"dependencies": {
+		"assert": "^2.1.0"
 	}
 }

@@ -1,7 +1,5 @@
 import {
   Button,
-  Card,
-  Center,
   Container,
   Group,
   List,
@@ -10,7 +8,7 @@ import {
   Title,
 } from "@mantine/core";
 import { LoaderFunction, json } from "@remix-run/node";
-import { Link, useLoaderData } from "@remix-run/react";
+import { useLoaderData } from "@remix-run/react";
 import { IconCheck } from "@tabler/icons-react";
 
 type ConsentPrompt = {
@@ -52,13 +50,9 @@ export default function ConsentPage() {
   const ctx = useLoaderData<typeof loader>();
   const pageProps = ctx.pageProps as ConsentPrompt;
 
-  console.log(pageProps);
-
   return (
     <Container size={420} my={40}>
-      <Title ta="center">
-        {pageProps.title || "Consent"}
-      </Title>
+      <Title ta="center">{pageProps.title || "Consent"}</Title>
 
       <Text c="dimmed" size="sm" ta="center" mt={5}>
         <strong>{pageProps.client.clientName}</strong> is requesting access to
@@ -105,7 +99,9 @@ export default function ConsentPage() {
         )}
 
         <Group grow mt="xl">
-          <a href={`/interaction/${pageProps.uid}/abort`}><Button variant="light">Deny</Button></a>
+          <a href={`/interaction/${pageProps.uid}/abort`}>
+            <Button variant="light">Deny</Button>
+          </a>
           <Button type="submit" variant="gradient">
             Allow
           </Button>

@@ -1,15 +1,15 @@
 import { JSONSchemaType } from "ajv";
 import { ControlProps, NumberFormat, StringFormat } from "./types";
 
-export const object = () => (schema: JSONSchemaType<string>) => {
+export const object = () => (schema: JSONSchemaType<object>) => {
   return schema.type === "object";
 };
 
-export const array = () => (schema: JSONSchemaType<string>) => {
+export const array = () => (schema: JSONSchemaType<Array<any>>) => {
   return schema.type === "array";
 };
 
-export const boolean = () => (schema: JSONSchemaType<string>) => {
+export const boolean = () => (schema: JSONSchemaType<boolean>) => {
   return schema.type === "boolean";
 };
 
@@ -39,23 +39,39 @@ export const integer = (format?: "byte" | "int32" | "int64") => {
   };
 };
 
-export const controlProps = <S, P>(
+export function controlProps<S, P>(
   props: ControlProps<S, P>,
-  type?: "input" | "checkbox",
-) => {
+  input: true,
+): {
+  label: string | undefined;
+  description: string | undefined;
+  withAsterisk: boolean;
+} & Omit<ControlProps<S, P>, "schema" | "required">;
+export function controlProps<S, P>(
+  props: ControlProps<S, P>,
+): {
+  label: string | undefined;
+  description: string | undefined;
+} & Omit<ControlProps<S, P>, "schema" | "required">;
+export function controlProps<S, P>(props: ControlProps<S, P>, input?: boolean) {
   const {
-    formContext,
     schema: { title, description },
     required = false,
     ...other
   } = props;
+
+  if (!input) {
+    return {
+      label: title,
+      description,
+      ...other,
+    };
+  }
+
   return {
     label: title,
     description,
     withAsterisk: required,
     ...other,
-    ...formContext.getInputProps(props.name, {
-      type,
-    }),
   };
-};
+}

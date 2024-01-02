@@ -1,4 +1,4 @@
-import { type JSONSchemaType } from "ajv";
+import { JSONSchemaType } from "ajv";
 
 export interface RegisterPayload {
   email: string;
@@ -8,7 +8,6 @@ export interface RegisterPayload {
 
 export const registerSchema: JSONSchemaType<RegisterPayload> = {
   type: "object",
-  required: ["email", "password"],
   properties: {
     email: {
       type: "string",
@@ -19,15 +18,15 @@ export const registerSchema: JSONSchemaType<RegisterPayload> = {
     password: {
       type: "string",
       title: "Password",
-      description:
-        "Password must contain at least 8 characters, 1 letter, 1 number and 1 special character",
-      minLength: 8,
-      pattern: "^(?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]+$",
+      description: "User password",
     },
     profile: {
-      nullable: true,
       type: "object",
+      title: "Profile",
+      description: "User profile",
       additionalProperties: true,
+      nullable: true,
     },
   },
+  required: ["email", "password"],
 };

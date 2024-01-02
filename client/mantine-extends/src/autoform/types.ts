@@ -1,4 +1,3 @@
-import { UseFormReturnType } from "@mantine/form";
 import { JSONSchemaType } from "ajv";
 import { ReactNode } from "react";
 
@@ -10,8 +9,7 @@ export type CommonKeywords = {
 export type ControlProps<SchemaType, Props> = Props & {
   schema: JSONSchemaType<SchemaType>;
   required?: boolean;
-  name: string;
-  formContext: UseFormReturnType<any>;
+  name?: string;
 };
 
 export interface ControlsMapper {

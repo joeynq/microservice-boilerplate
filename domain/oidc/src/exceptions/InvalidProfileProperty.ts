@@ -6,9 +6,7 @@ export class InvalidProfileProperty extends OidcException {
     protected email: string,
     protected propertyName: string,
   ) {
-    super(
-      `Account: ${email} has invalid profile property: ${propertyName}!`,
-    );
+    super(`Account: ${email} has invalid profile property: ${propertyName}!`);
   }
 
   toJSON() {

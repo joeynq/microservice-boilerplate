@@ -4,6 +4,7 @@
     "Backchannel",
     "deburr",
     "Embeddable",
+    "hookform",
     "jwks",
     "mantine",
     "Mikro",
@@ -24,7 +25,9 @@
     "tabler",
     "tailwindcss",
     "tsed",
+    "typebox",
     "valibot",
     "wordprocessingml"
-  ]
+  ],
+  "typescript.disableAutomaticTypeAcquisition": true
 }

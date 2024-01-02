@@ -1,3 +1,4 @@
+/* eslint-disable no-case-declarations */
 import { Account, Client } from "@domain/oidc/entities";
 import { EntityManager } from "@mikro-orm/core";
 import { AdapterModel } from "@tsed/adapters";

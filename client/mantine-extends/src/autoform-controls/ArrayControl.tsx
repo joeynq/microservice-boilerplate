@@ -1,9 +1,9 @@
 import { Flex, FlexProps, Text } from "@mantine/core";
+import { JSONSchemaType } from "ajv";
 import { forwardRef } from "react";
+import { ControlMapper } from "../autoform/controls-mapper";
 import { ControlProps } from "../autoform/types";
 import { controlProps } from "../autoform/utils";
-import { JSONSchemaType } from "ajv";
-import { ControlMapper } from "../autoform/controls-mapper";
 
 export interface ArrayControlProps
   extends ControlProps<Array<any>, FlexProps> {}

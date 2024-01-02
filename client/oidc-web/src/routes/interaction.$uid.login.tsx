@@ -10,29 +10,18 @@ import {
   TextInput,
   Title,
 } from "@mantine/core";
-import { useForm } from "@mantine/form";
 import { LoaderFunction, json } from "@remix-run/node";
-import { valibotResolver } from "mantine-form-valibot-resolver";
 import { useCallback } from "react";
-import { Input, email, minLength, object, regex, string } from "valibot";
+import { get, useForm } from "react-hook-form";
+import { ajvResolver } from "~/lib/ajv";
+import { LoginPayload, loginSchema } from "~/schema/login";
 
 export const loader: LoaderFunction = async ({ context }) => {
-  return json({ pageContext: context });
+  return json({ pageProps: context.pageProps });
 };
 
-const schema = object({
-  email: string([email("Please enter a valid email address")]),
-  password: string([
-    minLength(8, "Password must be at least 8 characters long"),
-    regex(
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*])/,
-      "Password must contain at least one uppercase letter, one lowercase letter, one number and one special character",
-    ),
-  ]),
-});
-
 export default function InteractionPage() {
-  const login = useCallback(async (values: Input<typeof schema>) => {
+  const login = useCallback(async (values: LoginPayload) => {
     const response = await fetch(window.location.href, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -47,14 +36,18 @@ export default function InteractionPage() {
     throw new Error("Invalid credentials");
   }, []);
 
-  const form = useForm({
-    validate: valibotResolver(schema),
+  const {
+    handleSubmit,
+    register,
+    formState: { errors },
+  } = useForm<LoginPayload>({
+    resolver: ajvResolver(loginSchema),
   });
   return (
     <form
       action=""
       method="post"
-      onSubmit={form.onSubmit((values) => login(values))}
+      onSubmit={handleSubmit((values) => login(values))}
     >
       <Container size={420} my={40}>
         <Title ta="center">Welcome back!</Title>
@@ -70,14 +63,16 @@ export default function InteractionPage() {
             label="Email"
             placeholder="you@mantine.dev"
             required
-            {...form.getInputProps("email")}
+            {...register("email")}
+            error={get(errors, "email.message")}
           />
           <PasswordInput
             label="Password"
             placeholder="Your password"
             required
             mt="md"
-            {...form.getInputProps("password")}
+            {...register("password")}
+            error={get(errors, "password.message")}
           />
           <Group justify="space-between" mt="lg">
             <Checkbox label="Remember me" />

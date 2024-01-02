@@ -1,5 +1,6 @@
 import { NumberInput, NumberInputProps } from "@mantine/core";
 import { forwardRef } from "react";
+import { Controller, get, useFormContext } from "react-hook-form";
 import { ControlProps } from "../autoform/types";
 import { controlProps } from "../autoform/utils";
 
@@ -8,6 +9,23 @@ export interface NumberControlProps
 
 export const NumberControl = forwardRef<HTMLInputElement, NumberControlProps>(
   (props: NumberControlProps, ref) => {
-    return <NumberInput ref={ref} {...controlProps(props)} />;
+    const {
+      control,
+      formState: { errors },
+    } = useFormContext();
+    return (
+      <Controller
+        control={control}
+        name={props.name!}
+        render={({ field }) => (
+          <NumberInput
+            {...controlProps(props, true)}
+            {...field}
+            ref={ref}
+            error={get(errors, `${name}.message`)}
+          />
+        )}
+      />
+    );
   },
 );

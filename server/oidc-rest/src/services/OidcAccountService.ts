@@ -1,11 +1,9 @@
 import { IAccountService, IClientService } from "@domain/oidc/interfaces";
 import { EntityManager } from "@mikro-orm/core";
 import { ensurePromise } from "@shared/utils";
-import { AfterRoutesInit } from "@tsed/common";
-import { Inject, Injectable, InjectorService } from "@tsed/di";
+import { Inject, Injectable } from "@tsed/di";
 import { BadRequest } from "@tsed/exceptions";
 import { Em } from "@tsed/mikro-orm";
-import { OidcAccountsMethods } from "@tsed/oidc-provider";
 import { AccountDTO } from "../dto";
 import { accountToDto } from "../mapper";
 import { Argon2 } from "./argon2";

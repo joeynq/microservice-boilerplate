@@ -1,5 +1,6 @@
 import { TimeInput, TimeInputProps } from "@mantine/dates";
 import { forwardRef } from "react";
+import { Controller, useFormContext, get } from "react-hook-form";
 import { ControlProps } from "../autoform/types";
 import { controlProps } from "../autoform/utils";
 
@@ -8,6 +9,23 @@ export interface TimeControlProps
 
 export const TimeControl = forwardRef<HTMLInputElement, TimeControlProps>(
   (props: TimeControlProps, ref) => {
-    return <TimeInput ref={ref} {...controlProps(props)} />;
+    const {
+      control,
+      formState: { errors },
+    } = useFormContext();
+    return (
+      <Controller
+        control={control}
+        name={props.name!}
+        render={({ field }) => (
+          <TimeInput
+            {...controlProps(props, true)}
+            {...field}
+            ref={ref}
+            error={get(errors, `${name}.message`)}
+          />
+        )}
+      />
+    );
   },
 );

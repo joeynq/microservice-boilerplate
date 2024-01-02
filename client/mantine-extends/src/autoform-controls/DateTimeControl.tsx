@@ -1,5 +1,6 @@
 import { DateTimePicker, DateTimePickerProps } from "@mantine/dates";
 import { forwardRef } from "react";
+import { Controller, get, useFormContext } from "react-hook-form";
 import { ControlProps } from "../autoform/types";
 import { controlProps } from "../autoform/utils";
 
@@ -10,5 +11,22 @@ export const DateTimeControl = forwardRef<
   HTMLButtonElement,
   DateTimeControlProps
 >((props: DateTimeControlProps, ref) => {
-  return <DateTimePicker ref={ref} {...controlProps(props)} />;
+  const {
+    control,
+    formState: { errors },
+  } = useFormContext();
+  return (
+    <Controller
+      control={control}
+      name={props.name!}
+      render={({ field }) => (
+        <DateTimePicker
+          {...controlProps(props, true)}
+          {...field}
+          ref={ref}
+          error={get(errors, `${name}.message`)}
+        />
+      )}
+    />
+  );
 });

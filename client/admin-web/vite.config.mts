@@ -10,6 +10,9 @@ const config: UserConfig = {
       "~": resolve(__dirname, "src"),
     },
   },
+  define: {
+    "process.env": {},
+  },
   plugins: [
     remix({
       appDirectory: "src",

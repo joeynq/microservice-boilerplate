@@ -1,4 +1,11 @@
-import { AnyClass, ensure, getVal, isClass, isNil, setVal } from "@shared/utils";
+import {
+  AnyClass,
+  ensure,
+  getVal,
+  isClass,
+  isNil,
+  setVal,
+} from "@shared/utils";
 import { BaseMapper } from "./BaseMapper";
 import { isCustomMap, isMapperMap, mapConfig } from "./const";
 import { IAutoMapper, MapConfig, PropMapConfig } from "./interfaces";

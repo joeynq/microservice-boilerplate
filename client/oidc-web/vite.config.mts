@@ -10,6 +10,9 @@ const config: UserConfig = {
       "~": resolve(__dirname, "src"),
     },
   },
+  define: {
+    "process.env": {},
+  },
   ssr: {
     // Add npm packages containing invalid code here
     noExternal: ["uniforms", "uniforms-bridge-json-schema"],

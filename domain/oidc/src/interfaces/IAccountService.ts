@@ -1,6 +1,6 @@
 import { IService } from "@domain/shared";
-import { Account, } from "../entities";
-import { Loaded, RequiredEntityData } from "@mikro-orm/core";
+import { Account } from "../entities";
+import { Loaded } from "@mikro-orm/core";
 
 export interface IAccountService extends IService<Account> {
   getByEmail(email: string): Promise<Loaded<Account> | null>;

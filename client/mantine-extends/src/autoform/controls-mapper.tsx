@@ -15,23 +15,23 @@ import { array, boolean, file, integer, number, object, string } from "./utils";
 export const controls: ControlsMapper[] = [
   {
     match: object(),
-    component: ObjectControl,
+    component: (props) => <ObjectControl {...props} />,
   },
   {
     match: array(),
-    component: ArrayControl,
+    component: (props) => <ArrayControl {...props} />,
   },
   {
     match: boolean(),
-    component: BooleanControl,
+    component: (props) => <BooleanControl {...props} />,
   },
   {
     match: integer(),
-    component: NumberControl,
+    component: (props) => <NumberControl {...props} />,
   },
   {
     match: number(),
-    component: NumberControl,
+    component: (props) => <NumberControl {...props} hideControls />,
   },
   {
     match: file(),
@@ -39,15 +39,15 @@ export const controls: ControlsMapper[] = [
   },
   {
     match: string("date"),
-    component: DateControl,
+    component: (props) => <DateControl {...props} />,
   },
   {
     match: string("date-time"),
-    component: DateTimeControl,
+    component: (props) => <DateTimeControl {...props} />,
   },
   {
     match: string("time"),
-    component: TimeControl,
+    component: (props) => <TimeControl {...props} />,
   },
   {
     match: string("password"),
@@ -59,7 +59,7 @@ export const controls: ControlsMapper[] = [
   },
   {
     match: string(),
-    component: TextControl,
+    component: (props) => <TextControl {...props} />,
   },
 ];
 

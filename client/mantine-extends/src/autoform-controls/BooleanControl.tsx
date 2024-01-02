@@ -1,5 +1,5 @@
 import { Input, Switch, SwitchProps } from "@mantine/core";
-import { forwardRef } from "react";
+import { useFormContext, get } from "react-hook-form";
 import { ControlProps } from "../autoform/types";
 import { controlProps } from "../autoform/utils";
 
@@ -8,16 +8,27 @@ export interface BooleanControlProps
   value?: boolean;
 }
 
-export const BooleanControl = forwardRef<HTMLInputElement, BooleanControlProps>(
-  (props: BooleanControlProps, ref) => {
-    const { label, withAsterisk, description, value, ...other } = controlProps(
-      props,
-      "checkbox",
-    );
-    return (
-      <Input.Wrapper label={label} withAsterisk={withAsterisk}>
-        <Switch checked={value} ref={ref} label={description} {...other} />
-      </Input.Wrapper>
-    );
-  },
-);
+export const BooleanControl = (props: BooleanControlProps) => {
+  const { label, withAsterisk, description, value, name, ...other } =
+    controlProps(props, true);
+
+  const {
+    register,
+    formState: { errors },
+  } = useFormContext();
+
+  return (
+    <Input.Wrapper
+      label={label}
+      withAsterisk={withAsterisk}
+      error={get(errors, `${name}.message`)}
+    >
+      <Switch
+        checked={value}
+        label={description}
+        {...other}
+        {...register(name!)}
+      />
+    </Input.Wrapper>
+  );
+};

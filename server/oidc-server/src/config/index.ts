@@ -1,9 +1,5 @@
 import { InteractionsController } from "@oidc/rest/controllers";
-import {
-  OidcClientService,
-  OidcAccountService,
-  OidcAdapter,
-} from "@oidc/rest/services";
+import { OidcAdapter } from "@oidc/rest/services";
 import { configure, requireDomain } from "@module/infra";
 import {
   useDomain,
