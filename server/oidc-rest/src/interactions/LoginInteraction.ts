@@ -1,13 +1,18 @@
+import { ICustomerService } from "@domain/oidc/interfaces";
+import { InjectService } from "@module/infra";
 import { ViteRemix } from "@module/vite-remix";
 import { BodyParams, Inject, Post } from "@tsed/common";
 import { Env } from "@tsed/core";
 import { Constant } from "@tsed/di";
-import { Interaction, InteractionMethods, OidcCtx } from "@tsed/oidc-provider";
+import {
+  Interaction,
+  InteractionMethods,
+  OidcCtx,
+  OidcProvider,
+} from "@tsed/oidc-provider";
 import { Name } from "@tsed/schema";
-import { LoginPayload } from "../dto/LoginPayload";
+import { LoginPayload } from "../dto/payloads/LoginPayload";
 import { OidcAccountService } from "../services";
-import { InjectService } from "@module/infra";
-import { ICustomerService } from "@domain/oidc/interfaces";
 
 @Interaction({
   name: "login",
@@ -19,6 +24,7 @@ export class LoginInteraction implements InteractionMethods {
   env: Env;
 
   @Inject() accounts: OidcAccountService;
+  @Inject() oidc: OidcProvider;
   @InjectService("ICustomerService") customerService: ICustomerService;
 
   @ViteRemix("login")
@@ -42,7 +48,7 @@ export class LoginInteraction implements InteractionMethods {
     });
   }
 
-  @Post("/login")
+  @Post()
   async submit(
     @BodyParams() payload: LoginPayload,
     @OidcCtx() oidcCtx: OidcCtx,
@@ -64,10 +70,15 @@ export class LoginInteraction implements InteractionMethods {
       });
     }
 
-    return oidcCtx.interactionFinished({
-      login: {
-        accountId: account.accountId,
+    return oidcCtx.interactionFinished(
+      {
+        login: {
+          accountId: account.accountId,
+        },
       },
-    });
+      {
+        mergeWithLastSubmission: true,
+      },
+    );
   }
 }

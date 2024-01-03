@@ -25,6 +25,7 @@
     "@tsed/mikro-orm": "^7.53.0",
     "@tsed/platform-cache": "^7.53.0",
     "@tsed/platform-exceptions": "^7.53.0",
+    "@tsed/schema": "^7.53.0",
     "@tsed/swagger": "^7.53.0",
     "ioredis": "^5.3.2",
     "reflect-metadata": "^0.1.13"
@@ -42,6 +43,7 @@
     "@tsed/mikro-orm": "^7.53.0",
     "@tsed/platform-cache": "^7.53.0",
     "@tsed/platform-exceptions": "^7.53.0",
+    "@tsed/schema": "^7.53.0",
     "@tsed/swagger": "^7.53.0",
     "@types/node": "^20.10.3",
     "ioredis": "^5.3.2",

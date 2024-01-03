@@ -12,6 +12,7 @@ const config: UserConfig = {
   },
   define: {
     "process.env": {},
+    global: "window",
   },
   plugins: [
     remix({

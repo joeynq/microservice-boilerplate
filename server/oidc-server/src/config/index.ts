@@ -1,4 +1,7 @@
-import { InteractionsController } from "@oidc/rest/controllers";
+import {
+  CustomerController,
+  InteractionsController,
+} from "@oidc/rest/controllers";
 import { OidcAdapter } from "@oidc/rest/services";
 import { configure, requireDomain } from "@module/infra";
 import {
@@ -22,6 +25,9 @@ export const config: Partial<TsED.Configuration> = configure(
     version: pkg.version,
     disableComponentsScan: true,
     exclude: ["**/*.spec.ts"],
+    mount: {
+      "/api": [CustomerController],
+    },
   },
   useRedis(
     {

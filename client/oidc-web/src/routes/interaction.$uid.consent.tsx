@@ -1,9 +1,11 @@
 import {
   Button,
+  Card,
+  Center,
   Container,
   Group,
+  Image,
   List,
-  Paper,
   Text,
   Title,
 } from "@mantine/core";
@@ -26,6 +28,7 @@ type ConsentPrompt = {
     missingOIDClaims?: string[];
   };
   title?: string;
+  exitUrl?: string;
   dbg: {
     params: string;
     prompt: string;
@@ -51,62 +54,76 @@ export default function ConsentPage() {
   const pageProps = ctx.pageProps as ConsentPrompt;
 
   return (
-    <Container size={420} my={40}>
-      <Title ta="center">{pageProps.title || "Consent"}</Title>
+    <Center className="w-full h-screen bg-slate-50">
+      <Container className="w-[480px]">
+        <Title ta="center">
+          <Image
+            className="w-40 inline-block"
+            src="https://upload.wikimedia.org/wikipedia/commons/c/c8/OpenID_logo.svg"
+          />
+        </Title>
+        <Card withBorder className="my-8">
+          <Title className="text-center mt-4" order={2}>
+            Permission Request
+          </Title>
+          <Card.Section className="p-8 space-y-4">
+            <Text c="dimmed" size="sm" ta="center">
+              <strong>{pageProps.client.clientName}</strong> is requesting
+              access to your account.
+            </Text>
+            {pageProps.details.missingOIDCScope && (
+              <>
+                <Text size="sm">This will allow the application to:</Text>
+                <List size="sm" mt={5}>
+                  {pageProps.details.missingOIDCScope?.map((scope) => (
+                    <List.Item
+                      key={scope}
+                      icon={<IconCheck className="w-4 h-4 text-green-600" />}
+                    >
+                      {scopeDescriptions[scope] || scope}
+                    </List.Item>
+                  ))}
+                </List>
+              </>
+            )}
 
-      <Text c="dimmed" size="sm" ta="center" mt={5}>
-        <strong>{pageProps.client.clientName}</strong> is requesting access to
-        your account.
-      </Text>
+            {pageProps.details.missingResourceScopes && (
+              <>
+                <Title order={4} size="sm">
+                  Resources
+                </Title>
+                <List size="sm">
+                  {Object.entries(
+                    pageProps.details.missingResourceScopes || {},
+                  ).map(([resource, scopes]) => (
+                    <List.Item key={resource}>
+                      <strong>{resource}</strong>
+                      <ul>
+                        {scopes.map((scope) => (
+                          <li key={scope}>{scope}</li>
+                        ))}
+                      </ul>
+                    </List.Item>
+                  ))}
+                </List>
+              </>
+            )}
 
-      <Paper shadow="md" p={30} mt={30} radius="md">
-        {pageProps.details.missingOIDCScope && (
-          <>
-            <Text size="sm">This will allow the application to:</Text>
-            <List size="sm" mt={5}>
-              {pageProps.details.missingOIDCScope?.map((scope) => (
-                <List.Item
-                  key={scope}
-                  icon={<IconCheck className="w-4 h-4 text-green-600" />}
-                >
-                  {scopeDescriptions[scope] || scope}
-                </List.Item>
-              ))}
-            </List>
-          </>
-        )}
-
-        {pageProps.details.missingResourceScopes && (
-          <>
-            <Title order={4} size="sm">
-              Resources
-            </Title>
-            <List size="sm">
-              {Object.entries(
-                pageProps.details.missingResourceScopes || {},
-              ).map(([resource, scopes]) => (
-                <List.Item key={resource}>
-                  <strong>{resource}</strong>
-                  <ul>
-                    {scopes.map((scope) => (
-                      <li key={scope}>{scope}</li>
-                    ))}
-                  </ul>
-                </List.Item>
-              ))}
-            </List>
-          </>
-        )}
-
-        <Group grow mt="xl">
-          <a href={`/interaction/${pageProps.uid}/abort`}>
-            <Button variant="light">Deny</Button>
-          </a>
-          <Button type="submit" variant="gradient">
-            Allow
-          </Button>
-        </Group>
-      </Paper>
-    </Container>
+            <form action="consent" method="POST">
+              <Group grow>
+                <a href={pageProps.exitUrl}>
+                  <Button variant="light" fullWidth>
+                    Deny
+                  </Button>
+                </a>
+                <Button type="submit" variant="gradient">
+                  Allow
+                </Button>
+              </Group>
+            </form>
+          </Card.Section>
+        </Card>
+      </Container>
+    </Center>
   );
 }

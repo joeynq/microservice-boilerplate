@@ -31,12 +31,12 @@ export class AccountDTO implements AdapterModel {
   email_verified: boolean;
 
   @Property()
-  @MapValue("phoneNumber.phoneNumber")
-  phone_number: string;
+  @MapValue("phoneNumber.phoneNumber", { nullable: true })
+  phone_number?: string;
 
   @Property()
-  @MapValue("phoneNumber.verified")
-  phone_number_verified: boolean;
+  @MapValue("phoneNumber.verified", { nullable: true })
+  phone_number_verified?: boolean;
 
   @Hidden()
   @MapValue("password")

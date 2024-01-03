@@ -1,2 +1,2 @@
-export * from "./AccountDTO";
-export * from "./ClientDTO";
+export * from "./models";
+export * from "./payloads";

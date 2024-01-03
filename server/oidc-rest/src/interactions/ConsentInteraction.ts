@@ -5,6 +5,7 @@ import {
   InteractionMethods,
   OidcCtx,
   OidcProvider,
+  Params,
   Prompt,
 } from "@tsed/oidc-provider";
 import { Name } from "@tsed/schema";
@@ -19,16 +20,22 @@ export class ConsentInteraction implements InteractionMethods {
   oidc: OidcProvider;
 
   @ViteRemix()
-  async $prompt(@OidcCtx() oidcCtx: OidcCtx) {
+  async $prompt(
+    @OidcCtx() oidcCtx: OidcCtx,
+    @Params("client_id") clientId: string,
+  ) {
     const account = await oidcCtx.findAccount();
+    const client = await oidcCtx.findClient(clientId);
+
     return oidcCtx.interactionPrompt({
       title: "Authorize",
       account,
       flash: false,
+      exitUrl: client?.postLogoutRedirectUris?.[0],
     });
   }
 
-  @Post("/confirm")
+  @Post("")
   async confirm(@OidcCtx() oidcCtx: OidcCtx, @Prompt() prompt: Prompt) {
     oidcCtx.checkInteractionName("consent");
 

@@ -9,7 +9,7 @@ import {
   TextInput,
   Title,
 } from "@mantine/core";
-import { useCallback } from "react";
+import { FormEventHandler, useCallback, useRef } from "react";
 import { get, useForm } from "react-hook-form";
 import { ajvResolver } from "~/lib/ajv";
 import { LoginPayload, loginSchema } from "~/schema/login";
@@ -19,28 +19,27 @@ export interface LoginFormProps {
 }
 
 export const LoginForm = ({ onSwitchMode }: LoginFormProps) => {
-  const login = useCallback(async (values: LoginPayload) => {
-    const response = await fetch(window.location.href, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(values),
-    });
-
-    if (response.ok) {
-      await response.json();
-      return;
-    }
-
-    throw new Error("Invalid credentials");
-  }, []);
-
   const {
-    handleSubmit,
+    trigger,
     register,
     formState: { errors },
   } = useForm<LoginPayload>({
     resolver: ajvResolver(loginSchema),
   });
+
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const login: FormEventHandler<HTMLFormElement> = useCallback(
+    async (e) => {
+      e.preventDefault();
+      const isValid = await trigger();
+      if (isValid) {
+        formRef.current?.submit();
+      }
+    },
+    [trigger],
+  );
+
   return (
     <>
       <Card
@@ -49,7 +48,8 @@ export const LoginForm = ({ onSwitchMode }: LoginFormProps) => {
         action=""
         method="post"
         className="my-8"
-        onSubmit={handleSubmit((values) => login(values))}
+        onSubmit={login}
+        ref={formRef}
       >
         <Title className="text-center mt-4" order={2}>
           Login to your account

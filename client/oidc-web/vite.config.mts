@@ -13,10 +13,6 @@ const config: UserConfig = {
   define: {
     "process.env": {},
   },
-  ssr: {
-    // Add npm packages containing invalid code here
-    noExternal: ["uniforms", "uniforms-bridge-json-schema"],
-  },
   plugins: [
     remix({
       appDirectory: "src",

@@ -7,8 +7,9 @@ import {
   Scripts,
   ScrollRestoration,
 } from "@remix-run/react";
+import { AppProvider } from "@ui/mantine";
 import "~/assets/index.css";
-import { AppProvider } from "./components/provider";
+import oidc from "~/config/oidc.config";
 
 export default function App() {
   return (
@@ -19,7 +20,7 @@ export default function App() {
         <ColorSchemeScript />
       </head>
       <body>
-        <AppProvider>
+        <AppProvider auth={oidc}>
           <Outlet />
           <ScrollRestoration />
           <Scripts />
