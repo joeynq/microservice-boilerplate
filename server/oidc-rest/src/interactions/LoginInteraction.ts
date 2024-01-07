@@ -11,7 +11,7 @@ import {
   OidcProvider,
 } from "@tsed/oidc-provider";
 import { Name } from "@tsed/schema";
-import { LoginPayload } from "../dto/payloads/LoginPayload";
+import { LoginPayload } from "../dto/payloads";
 import { OidcAccountService } from "../services";
 
 @Interaction({

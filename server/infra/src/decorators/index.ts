@@ -4,4 +4,6 @@ export * from "./InjectService";
 export * from "./Read";
 export * from "./Resource";
 export * from "./RestController";
+export * from "./SearchParams";
 export * from "./Update";
+export * from "./UpdateAttribute";

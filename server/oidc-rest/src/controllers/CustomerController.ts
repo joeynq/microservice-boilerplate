@@ -2,44 +2,66 @@ import { ICustomerService } from "@domain/oidc/interfaces";
 import {
   Create,
   Delete,
-  IPaginationResult,
-  ISingleResult,
   InjectService,
-  PaginationResult,
   Read,
-  ResourceCRUD,
   RestController,
-  Update,
+  Result,
+  UpdateAttribute,
+  ensureFound,
+  type IPaginationResult,
+  type ISingleResult,
+  type ResourceAttrUpdate,
+  type ResourceCRUD,
 } from "@module/infra";
+import { BodyParams, PathParams } from "@tsed/platform-params";
 import { CustomerDTO } from "../dto/models";
+import { CreateCustomerPayload } from "../dto/payloads";
 import { customerToDto } from "../mapper";
 
 @RestController(CustomerDTO)
 export class CustomerController
-  implements ResourceCRUD<CustomerDTO, "Read" | "Create" | "Update" | "Delete">
+  implements
+    ResourceCRUD<CustomerDTO, "Read" | "Create" | "Delete">,
+    ResourceAttrUpdate<CustomerDTO, "status">
 {
   @InjectService("ICustomerService")
   service: ICustomerService;
 
   @Read(CustomerDTO)
-  getOne(): Promise<ISingleResult<CustomerDTO>> {
-    throw new Error("Method not implemented.");
+  async getOne(
+    @PathParams("customer_id") id: string,
+  ): Promise<ISingleResult<CustomerDTO>> {
+    const entity = await ensureFound(
+      this.service.getById(id),
+      `Customer ${id} not found`,
+    );
+
+    await entity.clients.init();
+
+    return Result.single(customerToDto.map(entity));
   }
 
   @Read([CustomerDTO])
   async getPaginated(): Promise<IPaginationResult<CustomerDTO>> {
     const [entities, total] = await this.service.search();
 
-    return new PaginationResult(customerToDto.mapArray(entities), total, 1, 10);
+    return Result.multiple(customerToDto.mapArray(entities), total, {
+      page: 1,
+      limit: 10,
+    });
   }
 
   @Create(CustomerDTO)
-  create(): Promise<ISingleResult<CustomerDTO>> {
-    throw new Error("Method not implemented.");
+  async create(
+    @BodyParams() payload: CreateCustomerPayload,
+  ): Promise<ISingleResult<CustomerDTO>> {
+    const entity = await this.service.create(payload.name);
+
+    return Result.single(customerToDto.map(entity));
   }
 
-  @Update(CustomerDTO)
-  update(): Promise<ISingleResult<CustomerDTO>> {
+  @UpdateAttribute(CustomerDTO, "status")
+  updateStatus(): Promise<ISingleResult<CustomerDTO>> {
     throw new Error("Method not implemented.");
   }
 

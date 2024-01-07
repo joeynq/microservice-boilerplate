@@ -1,0 +1,35 @@
+import {
+  IManyResult,
+  IPaginationResult,
+  ManyResult,
+  PaginationResult,
+  SingleResult,
+} from "src";
+
+export class Result {
+  static single<T>(data: T) {
+    return new SingleResult(data);
+  }
+
+  static empty() {
+    return undefined;
+  }
+
+  static multiple<T>(
+    data: T[],
+    total: number,
+    paging: { page: number; limit: number },
+  ): IPaginationResult<T>;
+  static multiple<T>(data: T[]): IManyResult<T>;
+  static multiple<T>(
+    data: T[],
+    total?: number,
+    paging?: { page: number; limit: number },
+  ) {
+    if (total && paging) {
+      return new PaginationResult(data, total, paging.page, paging.limit);
+    } else {
+      return new ManyResult(data, data.length);
+    }
+  }
+}

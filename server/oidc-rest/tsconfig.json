@@ -16,7 +16,7 @@
     "allowSyntheticDefaultImports": true,
     "importHelpers": true,
     "resolveJsonModule": true,
-    "lib": ["es7", "dom", "ESNext.AsyncIterable"],
+    "lib": ["es7", "dom", "ESNext.AsyncIterable"]
   },
   "include": ["src"]
 }

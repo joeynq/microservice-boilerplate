@@ -3,17 +3,22 @@ import {
   EntityData,
   EntityManager,
   EntityName,
+  QueryOrderMap,
   RequiredEntityData,
   wrap,
 } from "@mikro-orm/core";
 import { BaseEntity } from "../entities/BaseEntity";
 import { IService } from "./IService";
+import { ISearchQuery } from "..";
 
 export abstract class BaseService<Entity extends BaseEntity>
   implements IService<Entity>
 {
   abstract entityName: EntityName<Entity>;
   protected em: EntityManager;
+  protected defaultLimit?: number = 40;
+  protected defaultSort?: QueryOrderMap<Entity>;
+
   constructor() {}
 
   get initialized() {
@@ -28,6 +33,14 @@ export abstract class BaseService<Entity extends BaseEntity>
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
     return this.em.findOne(this.entityName, { _id: id });
+  }
+
+  async search(query?: ISearchQuery<Entity>): Promise<[Entity[], number]> {
+    return this.em.findAndCount(this.entityName, query?.filter || {}, {
+      limit: query?.paging?.limit || this.defaultLimit,
+      offset: query?.paging?.cursor || 0,
+      orderBy: query?.sort || this.defaultSort,
+    });
   }
 
   async exists(id: string): Promise<boolean> {

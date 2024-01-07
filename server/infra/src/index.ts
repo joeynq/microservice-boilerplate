@@ -6,3 +6,4 @@ export * from "./filter";
 export * from "./mapper";
 export * from "./models";
 export * from "./requireDomain";
+export * from "./utils";

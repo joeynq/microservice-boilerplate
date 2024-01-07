@@ -432,6 +432,9 @@ importers:
       '@tsed/di':
         specifier: ^7.53.0
         version: 7.53.0(@tsed/core@7.53.0)(@tsed/logger@6.6.3)(@tsed/schema@7.53.0)
+      '@tsed/exceptions':
+        specifier: ^7.53.0
+        version: 7.53.0(@tsed/core@7.53.0)
       '@tsed/ioredis':
         specifier: ^7.53.0
         version: 7.53.0(@tsed/core@7.53.0)(@tsed/di@7.53.0)(ioredis-mock@8.9.0)(ioredis@5.3.2)
@@ -447,6 +450,9 @@ importers:
       '@tsed/platform-exceptions':
         specifier: ^7.53.0
         version: 7.53.0(@tsed/core@7.53.0)(@tsed/di@7.53.0)(@tsed/exceptions@7.53.0)(@tsed/schema@7.53.0)
+      '@tsed/platform-params':
+        specifier: ^7.53.0
+        version: 7.53.0(@tsed/core@7.53.0)(@tsed/di@7.53.0)(@tsed/exceptions@7.53.0)(@tsed/json-mapper@7.53.0)(@tsed/schema@7.53.0)
       '@tsed/schema':
         specifier: ^7.53.0
         version: 7.53.0(@tsed/core@7.53.0)(@tsed/openspec@7.53.0)

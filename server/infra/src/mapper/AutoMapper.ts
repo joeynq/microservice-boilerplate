@@ -82,6 +82,7 @@ export class AutoMapper<
         : item.mapper.map(original);
     }
 
+    console.log(item);
     return item.isArray
       ? original.map((single: any) => item.getPropValue(single))
       : item.getPropValue(original);

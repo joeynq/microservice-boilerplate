@@ -19,7 +19,7 @@ export function AutoMap<
     parse?: (value: PathValue<Source, K>) => unknown;
     isArray?: boolean;
     type?: AnyClass<any>;
-    useMapper?: IAutoMapper<From, To, Source>;
+    useMapper?: IAutoMapper<any, any>;
     nullable?: boolean;
   };
   function MapValue<K extends Path<Source>>(

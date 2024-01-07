@@ -1,4 +1,10 @@
-import { CollectionOf, Generics, Integer, Min } from "@tsed/schema";
+import {
+  CollectionOf,
+  ForwardGroups,
+  Generics,
+  Integer,
+  Min,
+} from "@tsed/schema";
 
 export interface IManyResult<Resource> {
   data: Resource[];
@@ -8,6 +14,7 @@ export interface IManyResult<Resource> {
 @Generics("T")
 export class ManyResult<T> implements IManyResult<T> {
   @CollectionOf("T")
+  @ForwardGroups()
   data: T[];
 
   @Integer()

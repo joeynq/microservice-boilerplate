@@ -1,4 +1,4 @@
-import { GenericOf, Generics } from "@tsed/schema";
+import { ForwardGroups, Generics, Property } from "@tsed/schema";
 
 export interface ISingleResult<Resource> {
   data: Resource;
@@ -6,7 +6,8 @@ export interface ISingleResult<Resource> {
 
 @Generics("T")
 export class SingleResult<T> implements ISingleResult<T> {
-  @GenericOf("T")
+  @Property("T")
+  @ForwardGroups()
   data: T;
 
   constructor(data: T) {

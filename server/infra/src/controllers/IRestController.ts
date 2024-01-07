@@ -28,3 +28,12 @@ export type ResourceCRUD<
             ? "delete"
             : never
 >;
+
+export type ResourceAttrUpdate<
+  Resource,
+  Attribute extends string | number | symbol,
+> = {
+  [K in `update${Capitalize<string & Attribute>}`]: (
+    ...args: any[]
+  ) => Promise<ISingleResult<Resource>>;
+};

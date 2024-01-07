@@ -1,12 +1,7 @@
 import { BaseService } from "@domain/shared";
+import { EntityManager, EntityRepository } from "@mikro-orm/core";
 import { Customer } from "../entities";
 import { ICustomerService } from "../interfaces";
-import {
-  EntityManager,
-  EntityRepository,
-  FilterQuery,
-  QueryOrderMap,
-} from "@mikro-orm/core";
 
 export class CustomerService
   extends BaseService<Customer>
@@ -25,15 +20,9 @@ export class CustomerService
     return this.repository.findOne({ clients: { $in: [clientId] } });
   }
 
-  search(query?: {
-    where?: FilterQuery<Customer>;
-    paging?: { cursor: number; limit: number };
-    sort?: QueryOrderMap<Customer>;
-  }): Promise<[Customer[], number]> {
-    return this.repository.findAndCount(query?.where || {}, {
-      limit: query?.paging?.limit,
-      offset: query?.paging?.cursor,
-      orderBy: query?.sort,
-    });
+  async create(name: string) {
+    const customer = this.createEntity({ name });
+    await this.saveEntities(customer);
+    return customer;
   }
 }

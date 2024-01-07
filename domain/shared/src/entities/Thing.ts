@@ -9,8 +9,11 @@ export abstract class Thing extends BaseEntity {
   @Property({ nullable: true })
   updatedBy?: string;
 
-  @Property({ default: false })
-  isDeleted?: boolean = false;
+  @Property({ nullable: true })
+  deletedBy?: string;
+
+  @Property({ nullable: true })
+  deletedAt?: Date;
 
   @Property({ onCreate: () => new Date() })
   dateCreate?: Date = new Date();
