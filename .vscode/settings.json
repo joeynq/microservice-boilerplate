@@ -2,6 +2,8 @@
   "cSpell.words": [
     "autoform",
     "Backchannel",
+    "Barrelsby",
+    "codegen",
     "deburr",
     "Embeddable",
     "hookform",
@@ -12,6 +14,7 @@
     "msword",
     "officedocument",
     "Oidc",
+    "openapi",
     "openxmlformats",
     "pkce",
     "presentationml",

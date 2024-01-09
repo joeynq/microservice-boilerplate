@@ -59,7 +59,7 @@ export const isObject = (value: unknown): value is object => {
 };
 
 export const flatten = (obj: unknown) => {
-  const result: object = {};
+  const result: any = {};
   const recurse = (cur: unknown, prop: string) => {
     if (!isObject(cur) || Array.isArray(cur)) {
       result[prop] = cur;
@@ -69,6 +69,8 @@ export const flatten = (obj: unknown) => {
       let isEmpty = true;
       for (const p in cur) {
         isEmpty = false;
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // @ts-ignore
         recurse(cur[p], prop ? prop + "." + p : p);
       }
       if (isEmpty && prop) {

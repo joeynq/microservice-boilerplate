@@ -14,6 +14,8 @@ export abstract class BaseEntity {
     const o = wrap(this, true).toObject(...args); // do not forget to pass rest params here
 
     if (strict) {
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
       strip.forEach((k) => delete o[k]);
     }
 

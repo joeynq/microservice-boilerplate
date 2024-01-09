@@ -1,9 +1,12 @@
 import {
+  AdditionalProperties,
   CollectionOf,
   Default,
   Description,
+  Enum,
   Integer,
   Min,
+  Optional,
   enums,
 } from "@tsed/schema";
 
@@ -26,8 +29,11 @@ export class Paging {
   @Description("Number of objects per page.")
   size: number = 20;
 
-  @CollectionOf(SortDirection)
-  sort: Map<string, SortDirection>;
+  @Optional()
+  @CollectionOf(String)
+  @Enum(SortDirection)
+  @AdditionalProperties({ type: String, enums: SortDirection })
+  sort?: Map<string, SortDirection>;
 
   constructor(options: Partial<Paging>) {
     options.page && (this.page = options.page);

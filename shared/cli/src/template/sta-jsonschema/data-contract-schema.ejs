@@ -1,0 +1,79 @@
+<%
+const { data, utils } = it;
+const { formatDescription, require, _ } = utils;
+
+const stringify = (value) => _.isObject(value) ? JSON.stringify(value) : _.isString(value) ? `"${value}"` : value
+
+const toOmit = ['$parsed', '$origName']
+
+const omit = (object) => Object.keys(object).reduce((acc, key) => {
+  if (key === "$ref") {
+    acc[key] = _.snakeCase(object[key].split('/').pop()) + '.json';
+    return acc;
+  }
+  
+  if (typeof object[key] !== 'object') {
+    acc[key] = object[key];
+    return acc;
+  }
+  
+  acc[key] = _.omit(object[key], toOmit);
+  if (object[key].properties) {
+    acc[key].properties = _.omit(omit(object[key].properties), toOmit)
+  } else if (object[key].items) {
+    acc[key].items = _.omit(omit(object[key].items), toOmit);
+  } else if (object[key].additionalProperties) {
+    acc[key].additionalProperties = _.omit(omit(object[key].additionalProperties), toOmit);
+  } else {
+    
+  }
+  
+  return acc;
+}, {});
+
+const jsDocLines = _.compact([
+    `$id: "http://example.com/schemas/${_.snakeCase(data.name)}.json"`,
+    !_.isUndefined(data.type) && `type: "${data.type}"`,
+    !_.isUndefined(data.properties) && `properties: ${stringify(omit(data.properties))}`,
+    !_.isUndefined(data.items) && `items: ${stringify(omit(data.items))}`,
+    !_.isUndefined(data.additionalProperties) && `additionalProperties: ${data.additionalProperties}`,
+    !_.isUndefined(data.enum) && `enum: ${stringify(data.enum)}`,
+    !_.isUndefined(data.title) && `title: "${data.title}"`,
+    !_.isEmpty(data.description) && `description: "${data.description}"`,
+    !_.isUndefined(data.deprecated) && data.deprecated && 'deprecated: true',
+    !_.isUndefined(data.format) && `format: "${data.format}"`,
+    !_.isUndefined(data.minimum) && `minimum: ${data.minimum}`,
+    !_.isUndefined(data.multipleOf) && `multipleOf: ${data.multipleOf}`,
+    !_.isUndefined(data.exclusiveMinimum) && `exclusiveMinimum: ${data.exclusiveMinimum}`,
+    !_.isUndefined(data.maximum) && `maximum: ${data.maximum}`,
+    !_.isUndefined(data.minLength) && `minLength: ${data.minLength}`,
+    !_.isUndefined(data.maxLength) && `maxLength: ${data.maxLength}`,
+    !_.isUndefined(data.exclusiveMaximum) && `exclusiveMaximum: ${data.exclusiveMaximum}`,
+    !_.isUndefined(data.maxItems) && `maxItems: ${data.maxItems}`,
+    !_.isUndefined(data.minItems) && `minItems: ${data.minItems}`,
+    !_.isUndefined(data.uniqueItems) && `uniqueItems: ${data.uniqueItems}`,
+    !_.isUndefined(data.minProperties) && `minProperties: ${data.minProperties}`,
+    !_.isUndefined(data.maxProperties) && `maxProperties: ${data.maxProperties}`,
+    !_.isUndefined(data.default) && `default: ${stringify(data.default)}`,
+    !_.isUndefined(data.allOf) && `allOf: ${stringify(data.allOf)}`,
+    !_.isUndefined(data.oneOf) && `oneOf: ${stringify(data.oneOf)}`,
+    !_.isUndefined(data.anyOf) && `anyOf: ${stringify(data.anyOf)}`,
+    !_.isUndefined(data.not) && `not: ${stringify(data.not)}`,
+    !_.isUndefined(data.pattern) && `pattern: ${data.pattern}`,
+    !_.isUndefined(data.example) && `example: ${stringify(data.example)}`,
+    !_.isUndefined(data.required) && `required: ${stringify(data.required)}`,
+    !_.isUndefined(data.discriminator) && `discriminator: ${stringify(data.discriminator)}`,
+    !_.isUndefined(data.nullable) && `nullable: ${data.nullable}`,
+    !_.isUndefined(data.writeOnly) && `writeOnly: ${data.writeOnly}`,
+]).join('\n').split('\n');
+%>
+
+export const <%~ `${data.name}Schema` %> = {
+<% if (jsDocLines.length) { %>
+
+<% for (jsDocLine of jsDocLines) { %>
+<%~ jsDocLine %>,
+<% } %>
+
+<% } %>
+} as const; <%~ "\n" %>

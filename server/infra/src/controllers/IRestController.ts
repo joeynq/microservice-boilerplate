@@ -1,6 +1,4 @@
-import { IManyResult } from "src/models/ManyResult";
-import { IPaginationResult } from "src/models/PaginationResult";
-import { ISingleResult } from "src/models/SingleResult";
+import { IManyResult, IPaginationResult, ISingleResult } from "../models";
 
 export interface IRestController<Resource> {
   getOne: (...args: any[]) => Promise<ISingleResult<Resource>>;

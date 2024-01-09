@@ -1,4 +1,6 @@
+import { Customer } from "@domain/oidc/entities";
 import { ICustomerService } from "@domain/oidc/interfaces";
+import { QueryOrderMap } from "@mikro-orm/core";
 import {
   Create,
   Delete,
@@ -13,9 +15,9 @@ import {
   type ResourceAttrUpdate,
   type ResourceCRUD,
 } from "@module/infra";
-import { BodyParams, PathParams } from "@tsed/platform-params";
+import { BodyParams, PathParams, QueryParams } from "@tsed/platform-params";
 import { CustomerDTO } from "../dto/models";
-import { CreateCustomerPayload } from "../dto/payloads";
+import { CreateCustomerPayload, SearchCustomerPayload } from "../dto/payloads";
 import { customerToDto } from "../mapper";
 
 @RestController(CustomerDTO)
@@ -42,8 +44,16 @@ export class CustomerController
   }
 
   @Read([CustomerDTO])
-  async getPaginated(): Promise<IPaginationResult<CustomerDTO>> {
-    const [entities, total] = await this.service.search();
+  async getPaginated(
+    @QueryParams() payload: SearchCustomerPayload,
+  ): Promise<IPaginationResult<CustomerDTO>> {
+    const [entities, total] = await this.service.search({
+      paging: {
+        limit: payload.limit,
+        cursor: payload.offset,
+      },
+      sort: payload.sort as QueryOrderMap<Customer>,
+    });
 
     return Result.multiple(customerToDto.mapArray(entities), total, {
       page: 1,

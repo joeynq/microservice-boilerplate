@@ -4,7 +4,7 @@ import {
   ManyResult,
   PaginationResult,
   SingleResult,
-} from "src";
+} from "../models";
 
 export class Result {
   static single<T>(data: T) {
