@@ -8,8 +8,8 @@
     "check": "tsc --noEmit",
     "build": "echo 'no build'",
     "lint": "prettier --check **/*.{js,jsx,ts,tsx,json,css,scss,md}",
-    "download": "curl -o ./src/generated/swagger.json http://localhost:8080/docs/swagger.json",
-    "generate": "pnpm download && @cli api:codegen -i ./src/generated/swagger.json -o ./src/generated"
+    "download": "curl -o ./src/swagger.json http://localhost:8080/docs/swagger.json",
+    "generate": "pnpm download && @cli api:codegen -i ./src/swagger.json -o ./src/generated"
   },
   "peerDependencies": {
     "@shared/utils": "workspace:*",
@@ -22,6 +22,7 @@
     "@shared/cli": "workspace:^",
     "@shared/tsconfig": "workspace:*",
     "@shared/utils": "workspace:*",
+    "@types/node": "^20.10.8",
     "@ui/api": "workspace:^",
     "ajv": "^8.12.0",
     "ajv-formats": "^2.1.1",

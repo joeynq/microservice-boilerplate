@@ -9,7 +9,13 @@
  * ---------------------------------------------------------------
  */
 
-import { CreateCustomerPayload, CustomerDetails, ListCustomerSummary, SingleCustomerDetails } from "./data-contracts";
+import {
+  CreateCustomerPayload,
+  CustomerDetails,
+  CustomerGetPaginatedParams,
+  ListCustomerSummary,
+  SingleCustomerDetails,
+} from "./data-contracts";
 
 export interface ApiRoutes {
   "/customers/{customerId}": {
@@ -37,7 +43,7 @@ export interface ApiRoutes {
   "/customers": {
     get: {
       request: {
-        query: object;
+        query: CustomerGetPaginatedParams;
       };
       responses: {
         "200": ListCustomerSummary;

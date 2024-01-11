@@ -21,7 +21,7 @@ export const generateService = async (options: GenerateOptions) => {
     modular: true,
     moduleNameIndex: 0,
     extractRequestBody: true,
-    extractRequestParams: false,
+    extractRequestParams: true,
     primitiveTypeConstructs: (constructs: any) => ({
       ...constructs,
       string: {

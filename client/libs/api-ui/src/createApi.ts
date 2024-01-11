@@ -1,9 +1,32 @@
+import { AxiosRequestConfig } from "axios";
 import { API } from "./API";
-import { apiUrl, downloadUrl, saveAs } from "./utils";
+import { TokenMethod } from "./consts";
 import { Body, Params, PathsWithMethod, SuccessResponse } from "./types";
+import { apiUrl, downloadUrl, saveAs } from "./utils";
 
-export function createFetchApi<Paths>(apiClient: API) {
+interface CreateApiConfig {
+  apiEndpoint: string;
+  options?: {
+    axiosConfig?: AxiosRequestConfig;
+    getAccessToken?: () => string;
+    tokenMethod?: TokenMethod;
+  };
+}
+
+export function createApi<Paths>(config: CreateApiConfig) {
+  const apiClient = new API(config.apiEndpoint, config.options?.axiosConfig);
+
+  if (config.options?.getAccessToken) {
+    apiClient.setAccessToken(
+      config.options.getAccessToken,
+      config.options.tokenMethod,
+    );
+  }
+
   return {
+    get client() {
+      return apiClient;
+    },
     downloadUrl<K extends PathsWithMethod<Paths, "get"> & string>(
       path: K,
       params: Params<Paths, K, "get">,
@@ -73,4 +96,4 @@ export function createFetchApi<Paths>(apiClient: API) {
   };
 }
 
-export type FetchApi<Paths> = ReturnType<typeof createFetchApi<Paths>>;
+export type FetchApi<Paths> = ReturnType<typeof createApi<Paths>>;

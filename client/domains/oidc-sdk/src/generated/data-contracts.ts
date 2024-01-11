@@ -147,6 +147,25 @@ export interface LoginPayload {
   password: string;
 }
 
+export interface CustomerGetPaginatedParams {
+  /**
+   * Page number.
+   * @min 0
+   * @multipleOf 1
+   * @default 0
+   */
+  page?: number;
+  /**
+   * Number of objects per page.
+   * @min 1
+   * @multipleOf 1
+   * @default 20
+   */
+  size?: number;
+  sort?: Record<string, SortDirection>;
+  keyword?: string;
+}
+
 export namespace Schemas {
   export const CustomerDetailsSchema = {
     $id: "http://example.com/schemas/customer_details.json",
@@ -272,5 +291,16 @@ export namespace Schemas {
       password: { type: "string", minLength: 1 },
     },
     required: ["email", "password"],
+  } as const;
+
+  export const CustomerGetPaginatedParamsSchema = {
+    $id: "http://example.com/schemas/customer_get_paginated_params.json",
+    type: "object",
+    properties: {
+      page: { description: "Page number.", type: "number", default: 0, minimum: 0, multipleOf: 1 },
+      size: { description: "Number of objects per page.", type: "number", default: 20, minimum: 1, multipleOf: 1 },
+      sort: { type: "object", additionalProperties: { $ref: "sort_direction.json" } },
+      keyword: { type: "string" },
+    },
   } as const;
 }

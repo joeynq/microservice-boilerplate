@@ -9,7 +9,7 @@ const serviceName = pascalCase(moduleName + "Routes");
 const mappedRoutes = routes.reduce((mapped, route) => {
     const {
         namespace,
-        request: { requestParams, path, method, payload, pathParams },
+        request: { query, path, method, payload, pathParams, requestParams },
         responseBodyInfo: { responses }
     } = route;
 
@@ -38,7 +38,7 @@ const mappedRoutes = routes.reduce((mapped, route) => {
     }
     if (requestParams) {
         newRoute[method].request.query = {
-            type: requestParams.type,
+            type: requestParams.typeName,
             required: !requestParams.optional
         }
     }
