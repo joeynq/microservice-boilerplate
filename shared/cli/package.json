@@ -1,5 +1,5 @@
 {
-  "name": "@repo/cli",
+  "name": "@shared/cli",
   "version": "1.0.0",
   "description": "",
   "source": "./src/index.ts",
@@ -28,8 +28,6 @@
     "ts-import": "4.0.0-beta.10"
   },
   "devDependencies": {
-    "@domain/oidc": "workspace:*",
-    "@module/infra": "workspace:*",
     "@shared/utils": "workspace:*",
     "@types/archiver": "^5.3.3",
     "@types/node": "^20.10.4",

@@ -11,7 +11,7 @@
   "devDependencies": {
     "@commitlint/cli": "^18.4.3",
     "@commitlint/config-conventional": "^18.4.3",
-    "@repo/cli": "workspace:^",
+    "@shared/cli": "workspace:^",
     "@shared/eslint-config": "workspace:*",
     "@shared/tsconfig": "workspace:*",
     "@semantic-release/changelog": "^6.0.3",

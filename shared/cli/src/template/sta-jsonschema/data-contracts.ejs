@@ -27,8 +27,21 @@ const dataContractTemplates = {
 }
 %>
 
+<% if (config.internalTemplateOptions.addUtilRequiredKeysType) { %>
+  type <%~ config.Ts.CodeGenKeyword.UtilRequiredKeys %><T, K extends keyof T> = Omit<T, K> & Required<Pick<T, K>>
+        <% } %>
+  
+        <% for (const contract of modelTypes) { %>
+        <%~ includeFile('./data-contract-jsdoc.ejs', { ...it, data: { ...contract, ...contract.typeData } }) %>
+        <%~ contract.internal ? '' : 'export'%> <%~ (dataContractTemplates[contract.typeIdentifier] || dataContractTemplates.type)(contract) %>
+  
+  
+        <% } %>
+
+export namespace Schemas {
 <% for (const contract of modelTypes) { %>
 <%~ includeFile('./data-contract-schema.ejs', { ...it, data: { ...contract, ...contract.typeData } }) %>
 <% }
 
 %>
+}

@@ -27,6 +27,8 @@ export const codegen = async (options: CodeGenOptions) => {
     : path.resolve(process.cwd(), options.input);
   const output = path.resolve(process.cwd(), options.output);
 
+  console.log(`Generating code from ${input}...`);
+
   if (!require("fs").existsSync(output)) {
     require("fs").mkdirSync(output, { recursive: true });
   }

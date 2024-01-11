@@ -4,6 +4,7 @@
     "Backchannel",
     "Barrelsby",
     "codegen",
+    "consts",
     "deburr",
     "Embeddable",
     "hookform",

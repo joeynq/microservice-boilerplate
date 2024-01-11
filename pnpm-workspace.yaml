@@ -1,5 +1,8 @@
 packages:
-  - "client/*"
-  - "server/*"
-  - "domain/*"
+  - "client/apps/*"
+  - "client/libs/*"
+  - "client/domains/*"
+  - "server/apps/*"
+  - "server/libs/*"
+  - "server/domains/*"
   - "shared/*"

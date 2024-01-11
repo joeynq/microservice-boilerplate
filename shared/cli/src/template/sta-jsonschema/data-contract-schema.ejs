@@ -4,26 +4,46 @@ const { formatDescription, require, _ } = utils;
 
 const stringify = (value) => _.isObject(value) ? JSON.stringify(value) : _.isString(value) ? `"${value}"` : value
 
-const toOmit = ['$parsed', '$origName']
+const omitBy = (value, key) => ['$parsed', '$origName', 'schema', 'in', 'name'].includes(key) || key === 'required' && _.isBoolean(value);
+
+const mapType = {
+  enum: 'string',
+  integer: 'number',
+}
 
 const omit = (object) => Object.keys(object).reduce((acc, key) => {
+  if (key === 'type') {
+    acc[key] = mapType[object[key]] || object[key];
+    return acc;
+  }
   if (key === "$ref") {
     acc[key] = _.snakeCase(object[key].split('/').pop()) + '.json';
     return acc;
   }
-  
+
+  if (key === 'enum') {
+    if (typeof object[key] !== 'object') {
+      acc[key] = object[key];
+    } else {
+      acc[key] = Object.values(object[key]);
+    }
+    acc[key].type = mapType[acc[key].type] || acc[key].type;
+    return acc;
+  }
   if (typeof object[key] !== 'object') {
     acc[key] = object[key];
     return acc;
   }
   
-  acc[key] = _.omit(object[key], toOmit);
+  acc[key] = _.omitBy(object[key], omitBy);
+  acc[key].type = mapType[acc[key].type] || acc[key].type;
+  
   if (object[key].properties) {
-    acc[key].properties = _.omit(omit(object[key].properties), toOmit)
+    acc[key].properties = _.omitBy(omit(object[key].properties), omitBy)
   } else if (object[key].items) {
-    acc[key].items = _.omit(omit(object[key].items), toOmit);
+    acc[key].items = _.omitBy(omit(object[key].items), omitBy);
   } else if (object[key].additionalProperties) {
-    acc[key].additionalProperties = _.omit(omit(object[key].additionalProperties), toOmit);
+    acc[key].additionalProperties = _.omitBy(omit(object[key].additionalProperties), omitBy);
   } else {
     
   }
@@ -33,7 +53,7 @@ const omit = (object) => Object.keys(object).reduce((acc, key) => {
 
 const jsDocLines = _.compact([
     `$id: "http://example.com/schemas/${_.snakeCase(data.name)}.json"`,
-    !_.isUndefined(data.type) && `type: "${data.type}"`,
+    !_.isUndefined(data.type) && `type: "${mapType[data.type] || data.type}"`,
     !_.isUndefined(data.properties) && `properties: ${stringify(omit(data.properties))}`,
     !_.isUndefined(data.items) && `items: ${stringify(omit(data.items))}`,
     !_.isUndefined(data.additionalProperties) && `additionalProperties: ${data.additionalProperties}`,

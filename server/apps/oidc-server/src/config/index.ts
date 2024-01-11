@@ -1,8 +1,8 @@
 import {
   CustomerController,
   InteractionsController,
-} from "@oidc/rest/controllers";
-import { OidcAdapter } from "@oidc/rest/services";
+} from "@rest/oidc/controllers";
+import { OidcAdapter } from "@rest/oidc/services";
 import { configure, requireDomain } from "@module/infra";
 import {
   useDomain,
@@ -14,7 +14,7 @@ import {
 import { readFileSync } from "fs";
 import { envs, isProduction } from "./envs";
 import { oidcDb } from "./mikro-orm";
-import { useVite } from "../../../remix/src";
+import { useVite } from "../../../../modules/remix/src";
 import { useOidc } from "@module/oidc";
 
 const pkg = JSON.parse(readFileSync("./package.json", { encoding: "utf8" }));
@@ -44,7 +44,7 @@ export const config: Partial<TsED.Configuration> = configure(
     enabled: !isProduction,
   }),
   useExpressMiddlewares(),
-  useVite({ package: require.resolve("@oidc/web") }),
+  useVite({ package: require.resolve("@web/oidc") }),
   useOidc({
     Adapter: OidcAdapter,
     controller: InteractionsController,

@@ -1,5 +1,5 @@
 {
-  "name": "@oidc/web",
+  "name": "@web/oidc",
   "main": "vite.config.mts",
   "type": "module",
   "scripts": {

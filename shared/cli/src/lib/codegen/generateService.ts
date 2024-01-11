@@ -21,20 +21,12 @@ export const generateService = async (options: GenerateOptions) => {
     modular: true,
     moduleNameIndex: 0,
     extractRequestBody: true,
-    extractRequestParams: true,
+    extractRequestParams: false,
     primitiveTypeConstructs: (constructs: any) => ({
       ...constructs,
       string: {
         "date-time": "Date",
       },
     }),
-    onParseSchema: (originalSchema, parsedSchema) => {
-      console.log(
-        "originalSchema",
-        originalSchema,
-        "parsedSchema",
-        parsedSchema,
-      );
-    },
   });
 };

@@ -4,10 +4,10 @@ import {
   Options,
   defineConfig,
 } from "@mikro-orm/core";
-import { requireDomain } from "@module/infra";
 import { ensure, ensureTruthy } from "@shared/utils/ensure";
 import { isNumberString } from "@shared/utils/number";
 import { parse } from "@shared/utils/url";
+import { requireDomain } from "../lib/requireDomain";
 
 export const configDb = async (
   domain: string,

@@ -1,5 +1,5 @@
 {
-  "name": "@oidc/server",
+  "name": "@server/oidc",
   "version": "1.0.0",
   "description": "",
   "scripts": {
@@ -17,8 +17,8 @@
     "@module/infra": "workspace:*",
     "@module/oidc": "workspace:*",
     "@module/vite-remix": "workspace:*",
-    "@oidc/rest": "workspace:*",
-    "@oidc/web": "workspace:*",
+    "@rest/oidc": "workspace:*",
+    "@web/oidc": "workspace:*",
     "@shared/json-schema": "workspace:*",
     "@shared/utils": "workspace:*",
     "@tsed/adapters": "^7.53.0",
@@ -68,7 +68,7 @@
     "@mikro-orm/cli": "^5.9.5",
     "@mikro-orm/migrations": "^5.9.5",
     "@mikro-orm/seeder": "^5.9.5",
-    "@repo/cli": "workspace:^",
+    "@shared/cli": "workspace:^",
     "@types/compression": "^1.7.5",
     "@types/cookie-parser": "^1.4.6",
     "@types/cors": "^2.8.17",
