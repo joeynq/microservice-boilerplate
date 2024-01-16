@@ -15,7 +15,7 @@ type ReturnType<T> = "200" extends keyof T
         ? T["default"]
         : unknown;
 
-type Query<
+export type Query<
   Paths,
   K extends keyof Paths,
   Method extends AllMethod,

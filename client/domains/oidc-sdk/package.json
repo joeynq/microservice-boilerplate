@@ -7,9 +7,9 @@
   "scripts": {
     "check": "tsc --noEmit",
     "build": "echo 'no build'",
-    "lint": "prettier --check **/*.{js,jsx,ts,tsx,json,css,scss,md}",
+    "lint:fix": "prettier --write **/*.{js,jsx,ts,tsx,json,css,scss,md}",
     "download": "curl -o ./src/swagger.json http://localhost:8080/docs/swagger.json",
-    "generate": "pnpm download && @cli api:codegen -i ./src/swagger.json -o ./src/generated"
+    "generate": "pnpm download && @cli api:codegen -i ./src/swagger.json -o ./src/generated && pnpm lint:fix"
   },
   "peerDependencies": {
     "@shared/utils": "workspace:*",

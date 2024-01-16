@@ -2,6 +2,8 @@
 const { data, utils } = it;
 const { formatDescription, require, _ } = utils;
 
+// console.log(JSON.stringify(data, null, 2));
+
 const stringify = (value) => _.isObject(value) ? JSON.stringify(value) : _.isString(value) ? `"${value}"` : value
 
 const omitBy = (value, key) => ['$parsed', '$origName', 'schema', 'in', 'name'].includes(key) || key === 'required' && _.isBoolean(value);
@@ -11,13 +13,16 @@ const mapType = {
   integer: 'number',
 }
 
-const omit = (object) => Object.keys(object).reduce((acc, key) => {
+const omit = (object, required = []) => Object.keys(object).reduce((acc, key) => {
+  required = Array.isArray(required) ? required : [];
   if (key === 'type') {
     acc[key] = mapType[object[key]] || object[key];
+    acc[key].nullable = required.includes(key) ? false : acc[key].nullable;
     return acc;
   }
   if (key === "$ref") {
     acc[key] = _.snakeCase(object[key].split('/').pop()) + '.json';
+    acc[key].nullable = required.includes(key) ? false : acc[key].nullable;
     return acc;
   }
 
@@ -28,10 +33,12 @@ const omit = (object) => Object.keys(object).reduce((acc, key) => {
       acc[key] = Object.values(object[key]);
     }
     acc[key].type = mapType[acc[key].type] || acc[key].type;
+    acc[key].nullable = required.includes(key) ? false : acc[key].nullable;
     return acc;
   }
   if (typeof object[key] !== 'object') {
     acc[key] = object[key];
+    acc[key].nullable = required.includes(key) ? false : acc[key].nullable;
     return acc;
   }
   
@@ -39,14 +46,13 @@ const omit = (object) => Object.keys(object).reduce((acc, key) => {
   acc[key].type = mapType[acc[key].type] || acc[key].type;
   
   if (object[key].properties) {
-    acc[key].properties = _.omitBy(omit(object[key].properties), omitBy)
+    acc[key].properties = _.omitBy(omit(object[key].properties, object[key].required), omitBy)
   } else if (object[key].items) {
-    acc[key].items = _.omitBy(omit(object[key].items), omitBy);
+    acc[key].items = _.omitBy(omit(object[key].items, object[key].required), omitBy);
   } else if (object[key].additionalProperties) {
-    acc[key].additionalProperties = _.omitBy(omit(object[key].additionalProperties), omitBy);
-  } else {
-    
+    acc[key].additionalProperties = _.omitBy(omit(object[key].additionalProperties, object[key].required), omitBy);
   }
+  acc[key].nullable = required.includes(key) ? false : acc[key].nullable;
   
   return acc;
 }, {});
@@ -54,8 +60,8 @@ const omit = (object) => Object.keys(object).reduce((acc, key) => {
 const jsDocLines = _.compact([
     `$id: "http://example.com/schemas/${_.snakeCase(data.name)}.json"`,
     !_.isUndefined(data.type) && `type: "${mapType[data.type] || data.type}"`,
-    !_.isUndefined(data.properties) && `properties: ${stringify(omit(data.properties))}`,
-    !_.isUndefined(data.items) && `items: ${stringify(omit(data.items))}`,
+    !_.isUndefined(data.properties) && `properties: ${stringify(omit(data.properties, data.required))}`,
+    !_.isUndefined(data.items) && `items: ${stringify(omit(data.items, data.required))}`,
     !_.isUndefined(data.additionalProperties) && `additionalProperties: ${data.additionalProperties}`,
     !_.isUndefined(data.enum) && `enum: ${stringify(data.enum)}`,
     !_.isUndefined(data.title) && `title: "${data.title}"`,
@@ -88,7 +94,7 @@ const jsDocLines = _.compact([
 ]).join('\n').split('\n');
 %>
 
-export const <%~ `${data.name}Schema` %> = {
+export const <%~ `${data.name}Schema: JSONSchemaType<${data.name}>` %> = {
 <% if (jsDocLines.length) { %>
 
 <% for (jsDocLine of jsDocLines) { %>

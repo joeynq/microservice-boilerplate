@@ -9,7 +9,7 @@
  * ---------------------------------------------------------------
  */
 
-import { LoginPayload } from "./data-contracts";
+import { LoginPayload, RegisterPayload } from "./data-contracts";
 
 export interface InteractionRoutes {
   "/{uid}/{name}": {
@@ -31,6 +31,20 @@ export interface InteractionRoutes {
           name: string;
         };
         body?: LoginPayload;
+      };
+      responses: {
+        "200": void;
+      };
+    };
+  };
+  "/{uid}/{name}/register": {
+    post: {
+      request: {
+        path: {
+          uid: string;
+          name: string;
+        };
+        body?: RegisterPayload;
       };
       responses: {
         "200": void;

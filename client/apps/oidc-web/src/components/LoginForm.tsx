@@ -9,10 +9,10 @@ import {
   TextInput,
   Title,
 } from "@mantine/core";
+import { LoginPayload, Schemas } from "@sdk/oidc";
 import { FormEventHandler, useCallback, useRef } from "react";
 import { get, useForm } from "react-hook-form";
 import { ajvResolver } from "~/lib/ajv";
-import { LoginPayload, loginSchema } from "~/schema/login";
 
 export interface LoginFormProps {
   onSwitchMode: () => void;
@@ -24,7 +24,7 @@ export const LoginForm = ({ onSwitchMode }: LoginFormProps) => {
     register,
     formState: { errors },
   } = useForm<LoginPayload>({
-    resolver: ajvResolver(loginSchema),
+    resolver: ajvResolver(Schemas.LoginPayloadSchema as never),
   });
 
   const formRef = useRef<HTMLFormElement>(null);

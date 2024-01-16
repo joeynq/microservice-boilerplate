@@ -77,6 +77,10 @@ export const convertToCamelCase = <T extends object>(
   return camelCaseObj;
 };
 
+export const camelToPascalCase = (str: string): string => {
+  return str.charAt(0).toUpperCase() + str.slice(1);
+};
+
 export type Casing = "camel" | "snake" | "pascal" | "kebab";
 
 declare global {

@@ -1,9 +1,3 @@
-import { dirname, resolve } from "path";
-import { fileURLToPath } from "url";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
 export default {
   plugins: {
     "postcss-preset-mantine": {},
@@ -17,7 +11,10 @@ export default {
       },
     },
     tailwindcss: {
-      content: [resolve(__dirname, "./src/**/*.{js,jsx,ts,tsx}")],
+      content: [
+        "./src/**/*.{js,jsx,ts,tsx}",
+        "node_modules/@ui/*/src/**/*.{js,jsx,ts,tsx}",
+      ],
       theme: {
         extend: {},
       },

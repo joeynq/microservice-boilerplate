@@ -1,9 +1,9 @@
 import { Anchor, Button, Card, Text, Title } from "@mantine/core";
-import { AutoForm } from "@ui/mantine";
+import { AutoForm } from "@ui/auto-form";
 import { JSONSchemaType } from "ajv";
 import { useForm } from "react-hook-form";
 import { ajvResolver } from "~/lib/ajv";
-import { RegisterPayload } from "~/schema/register";
+import { RegisterPayload } from "@sdk/oidc";
 
 export interface RegisterFormProps {
   schema: JSONSchemaType<RegisterPayload>;

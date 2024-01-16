@@ -1,14 +1,16 @@
-import { AppShell, AppShellProps, NavLink } from "@mantine/core";
+import { AppShell, AppShellProps, NavLink, NavLinkProps } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { PropsWithChildren } from "react";
 
-export type NavItem =
-  | {
-      href: string;
-    }
-  | {
-      onClick: () => void;
-    };
+export type NavItem = NavLinkProps &
+  (
+    | {
+        href: string;
+      }
+    | {
+        onClick: () => void;
+      }
+  );
 
 export interface NavSections {
   default: NavItem[];
@@ -36,6 +38,7 @@ export const AppLayout = ({
     <AppShell
       padding="md"
       header={{ height: 60 }}
+      classNames={{ header: "flex justify-between" }}
       navbar={{ width: 300, breakpoint: "sm", collapsed: { mobile: !opened } }}
       {...props}
     >

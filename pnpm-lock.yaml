@@ -130,7 +130,7 @@ importers:
         version: 2.44.0(react@18.2.0)
       '@ui/mantine':
         specifier: workspace:*
-        version: link:../../libs/mantine-ui
+        version: link:../../libs/mantine
       express:
         specifier: ^4.18.2
         version: 4.18.2
@@ -213,12 +213,15 @@ importers:
       '@remix-run/serve':
         specifier: ^2.4.0
         version: 2.4.1(typescript@5.3.3)
+      '@sdk/oidc':
+        specifier: workspace:*
+        version: link:../../domains/oidc-sdk
       '@tabler/icons-react':
         specifier: ^2.44.0
         version: 2.44.0(react@18.2.0)
-      '@ui/mantine':
+      '@ui/auto-form':
         specifier: workspace:*
-        version: link:../../libs/mantine-ui
+        version: link:../../libs/auto-form
       ajv:
         specifier: ^8.12.0
         version: 8.12.0
@@ -237,9 +240,6 @@ importers:
       isbot:
         specifier: ^3.7.1
         version: 3.7.1
-      mantine-form-valibot-resolver:
-        specifier: ^1.0.0
-        version: 1.0.0(@mantine/form@7.3.2)(valibot@0.24.1)
       react:
         specifier: ^18.2.0
         version: 18.2.0
@@ -319,7 +319,7 @@ importers:
         version: 20.10.8
       '@ui/api':
         specifier: workspace:^
-        version: link:../../libs/api-ui
+        version: link:../../libs/api
       ajv:
         specifier: ^8.12.0
         version: 8.12.0
@@ -336,7 +336,7 @@ importers:
         specifier: ^5.3.2
         version: 5.3.3
 
-  client/libs/api-ui:
+  client/libs/api:
     dependencies:
       axios:
         specifier: ^1.6.5
@@ -361,7 +361,47 @@ importers:
         specifier: ^5.3.2
         version: 5.3.3
 
-  client/libs/mantine-ui:
+  client/libs/auto-form:
+    dependencies:
+      react:
+        specifier: 18.2.0
+        version: 18.2.0
+    devDependencies:
+      '@mantine/core':
+        specifier: ^7.3.2
+        version: 7.3.2(@mantine/hooks@7.3.2)(@types/react@18.2.23)(react-dom@18.2.0)(react@18.2.0)
+      '@mantine/dates':
+        specifier: ^7.3.2
+        version: 7.3.2(@mantine/core@7.3.2)(@mantine/hooks@7.3.2)(dayjs@1.11.10)(react-dom@18.2.0)(react@18.2.0)
+      '@mantine/dropzone':
+        specifier: ^7.3.2
+        version: 7.3.2(@mantine/core@7.3.2)(@mantine/hooks@7.3.2)(react-dom@18.2.0)(react@18.2.0)
+      '@mantine/hooks':
+        specifier: ^7.3.2
+        version: 7.3.2(react@18.2.0)
+      '@shared/tsconfig':
+        specifier: workspace:*
+        version: link:../../../shared/tsconfig
+      '@shared/utils':
+        specifier: workspace:*
+        version: link:../../../shared/utils
+      '@types/react':
+        specifier: 18.2.23
+        version: 18.2.23
+      '@types/react-dom':
+        specifier: 18.2.8
+        version: 18.2.8
+      ajv:
+        specifier: ^8.12.0
+        version: 8.12.0
+      dayjs:
+        specifier: ^1.11.10
+        version: 1.11.10
+      react-hook-form:
+        specifier: ^7.49.2
+        version: 7.49.2(react@18.2.0)
+
+  client/libs/mantine:
     dependencies:
       react:
         specifier: 18.2.0
@@ -376,9 +416,6 @@ importers:
       '@mantine/dates':
         specifier: ^7.3.2
         version: 7.3.2(@mantine/core@7.3.2)(@mantine/hooks@7.3.2)(dayjs@1.11.10)(react-dom@18.2.0)(react@18.2.0)
-      '@mantine/dropzone':
-        specifier: ^7.3.2
-        version: 7.3.2(@mantine/core@7.3.2)(@mantine/hooks@7.3.2)(react-dom@18.2.0)(react@18.2.0)
       '@mantine/hooks':
         specifier: ^7.3.2
         version: 7.3.2(react@18.2.0)
@@ -403,21 +440,12 @@ importers:
       '@types/react-dom':
         specifier: 18.2.8
         version: 18.2.8
-      ajv:
-        specifier: ^8.12.0
-        version: 8.12.0
-      ajv-formats:
-        specifier: ^2.1.1
-        version: 2.1.1(ajv@8.12.0)
       dayjs:
         specifier: ^1.11.10
         version: 1.11.10
       oidc-client-ts:
         specifier: ^3.0.0-rc.0
         version: 3.0.0-rc.0
-      react-hook-form:
-        specifier: ^7.49.2
-        version: 7.49.2(react@18.2.0)
       react-oidc-context:
         specifier: 3.0.0-beta.0
         version: 3.0.0-beta.0(oidc-client-ts@3.0.0-rc.0)(react@18.2.0)
@@ -921,6 +949,9 @@ importers:
 
   shared/cli:
     dependencies:
+      '@apidevtools/json-schema-ref-parser':
+        specifier: ^11.1.0
+        version: 11.1.0
       '@mikro-orm/core':
         specifier: ^5.9.5
         version: 5.9.6(@mikro-orm/migrations@5.9.6)(@mikro-orm/postgresql@5.9.6)
@@ -930,6 +961,9 @@ importers:
       '@mikro-orm/postgresql':
         specifier: ^5.9.5
         version: 5.9.6(@mikro-orm/core@5.9.6)(@mikro-orm/migrations@5.9.6)
+      '@openapi-contrib/openapi-schema-to-json-schema':
+        specifier: ^5.1.0
+        version: 5.1.0
       '@types/webpack-env':
         specifier: ^1.18.1
         version: 1.18.4
@@ -942,6 +976,12 @@ importers:
       commander:
         specifier: ^11.0.0
         version: 11.1.0
+      openapi-jsonschema-parameters:
+        specifier: ^12.1.3
+        version: 12.1.3
+      prettier:
+        specifier: ^3.1.1
+        version: 3.1.1
       promptly:
         specifier: ^3.2.0
         version: 3.2.0
@@ -1056,6 +1096,17 @@ packages:
       '@jridgewell/gen-mapping': 0.3.3
       '@jridgewell/trace-mapping': 0.3.20
     dev: true
+
+  /@apidevtools/json-schema-ref-parser@11.1.0:
+    resolution: {integrity: sha512-g/VW9ZQEFJAOwAyUb8JFf7MLiLy2uEB4rU270rGzDwICxnxMlPy0O11KVePSgS36K1NI29gSlK84n5INGhd4Ag==}
+    engines: {node: '>= 16'}
+    dependencies:
+      '@jsdevtools/ono': 7.1.3
+      '@types/json-schema': 7.0.15
+      '@types/lodash.clonedeep': 4.5.9
+      js-yaml: 4.1.0
+      lodash.clonedeep: 4.5.0
+    dev: false
 
   /@babel/code-frame@7.23.5:
     resolution: {integrity: sha512-CgH3s1a96LipHCmSUmYFPwY7MNx8C3avkq7i4Wl3cfa662ldtUe4VM1TPXX70pfmrlWTb6jLqTYrZyT2ZTJBgA==}
@@ -2203,6 +2254,11 @@ packages:
     resolution: {integrity: sha512-XK6BTq1NDMo9Xqw/YkYyGjSsg44fbNwYRx7QK2CuoQgyy+f1rrTDHoExVM5PsyXCtfl2vs2vVJ0MN0yN6LppRw==}
     engines: {node: '>=14.0.0', npm: '>=6.0.0'}
 
+  /@fastify/busboy@2.1.0:
+    resolution: {integrity: sha512-+KpH+QxZU7O4675t3mnkQKcZZg56u+K/Ct2K+N2AZYNVK8kyeo/bI18tI8aPm3tvNNRyTWfj6s5tnGNlcbQRsA==}
+    engines: {node: '>=14'}
+    dev: false
+
   /@floating-ui/core@1.5.2:
     resolution: {integrity: sha512-Ii3MrfY/GAIN3OhXNzpCKaLxHQfJF9qvwq/kEJYdqDxeIHa01K8sldugal6TmeeXl+WMvhv9cnVzUTaFFJF09A==}
     dependencies:
@@ -2327,6 +2383,10 @@ packages:
       '@jridgewell/resolve-uri': 3.1.1
       '@jridgewell/sourcemap-codec': 1.4.15
 
+  /@jsdevtools/ono@7.1.3:
+    resolution: {integrity: sha512-4JQNk+3mVzK3xh2rqd6RB4J46qUR19azEHBneZyTZM+c456qOrbbM/5xcR8huNCCcbVt7+UmizG6GuUvPvKUYg==}
+    dev: false
+
   /@jspm/core@2.0.1:
     resolution: {integrity: sha512-Lg3PnLp0QXpxwLIAuuJboLeRaIhrgJjeuh797QADg3xz8wGLugQOS5DpsE8A6i6Adgzf+bacllkKZG3J0tGfDw==}
     dev: true
@@ -2399,16 +2459,6 @@ packages:
       react-dom: 18.2.0(react@18.2.0)
       react-dropzone-esm: 15.0.1(react@18.2.0)
     dev: true
-
-  /@mantine/form@7.3.2(react@18.2.0):
-    resolution: {integrity: sha512-/qa1KQKVC46XWgIU190r3XM3Xld8Lsvz4L/an//TO67RnAGEdC5OCvr2JCb+fprZZi3YdxaKOkVNvP20W23qkg==}
-    peerDependencies:
-      react: ^18.2.0
-    dependencies:
-      fast-deep-equal: 3.1.3
-      klona: 2.0.6
-      react: 18.2.0
-    dev: false
 
   /@mantine/hooks@7.3.2(react@18.2.0):
     resolution: {integrity: sha512-xgumuuI3PBWXff5N02HCI7PEy25mDEdyXDQklUYK93J6FKwpcosyZnGVitoUrV1gLtYYa9ZudeAWdhHuh/CpOg==}
@@ -2657,7 +2707,6 @@ packages:
       globby: 11.1.0
       mikro-orm: 5.9.6
       reflect-metadata: 0.1.13
-    dev: false
 
   /@mikro-orm/core@5.9.6(@mikro-orm/migrations@5.9.6)(@mikro-orm/postgresql@5.9.6)(@mikro-orm/seeder@5.9.6):
     resolution: {integrity: sha512-lUEjkxfRHHX4RgScOBwuxYWl81zMW3nK+0ovmUUKxGecxl09Uxulwm3d0hmmKoot/jhX1I62/DVtRxq5p2apVA==}
@@ -2737,7 +2786,7 @@ packages:
       sqlite3:
         optional: true
     dependencies:
-      '@mikro-orm/core': 5.9.6(@mikro-orm/migrations@5.9.6)(@mikro-orm/postgresql@5.9.6)(@mikro-orm/seeder@5.9.6)
+      '@mikro-orm/core': 5.9.6(@mikro-orm/migrations@5.9.6)(@mikro-orm/postgresql@5.9.6)
       '@mikro-orm/migrations': 5.9.6(@mikro-orm/core@5.9.6)(pg@8.11.3)
       fs-extra: 11.1.1
       knex: 2.5.1(pg@8.11.3)
@@ -2754,7 +2803,7 @@ packages:
     peerDependencies:
       '@mikro-orm/core': ^5.0.0
     dependencies:
-      '@mikro-orm/core': 5.9.6(@mikro-orm/migrations@5.9.6)(@mikro-orm/postgresql@5.9.6)(@mikro-orm/seeder@5.9.6)
+      '@mikro-orm/core': 5.9.6(@mikro-orm/migrations@5.9.6)(@mikro-orm/postgresql@5.9.6)
       '@mikro-orm/knex': 5.9.6(@mikro-orm/core@5.9.6)(@mikro-orm/migrations@5.9.6)(pg@8.11.3)
       fs-extra: 11.1.1
       knex: 2.5.1(pg@8.11.3)
@@ -2800,7 +2849,6 @@ packages:
       - sqlite3
       - supports-color
       - tedious
-    dev: false
 
   /@mikro-orm/postgresql@5.9.6(@mikro-orm/core@5.9.6)(@mikro-orm/migrations@5.9.6)(@mikro-orm/seeder@5.9.6):
     resolution: {integrity: sha512-QoZI3wYN8FrGFs3MEkv9X8XyICmYLp7vlhwyEYQXc5XevKMLDEgqZA3qps99/3EsrbQLSaXssEytetFaCMm8wA==}
@@ -3015,6 +3063,20 @@ packages:
     dependencies:
       '@octokit/openapi-types': 19.1.0
     dev: true
+
+  /@openapi-contrib/openapi-schema-to-json-schema@5.1.0:
+    resolution: {integrity: sha512-MJnq+CxD8JAufiJoa8RK6D/8P45MEBe0teUi30TNoHRrI6MZRNgetK2Y2IfDXWGLTHMopb1d9GHonqlV2Yvztg==}
+    engines: {node: '>=14.0.0'}
+    hasBin: true
+    dependencies:
+      '@types/json-schema': 7.0.15
+      '@types/lodash': 4.14.202
+      '@types/node': 20.10.8
+      fast-deep-equal: 3.1.3
+      lodash: 4.17.21
+      openapi-typescript: 5.4.1
+      yargs: 17.7.2
+    dev: false
 
   /@panva/asn1.js@1.0.0:
     resolution: {integrity: sha512-UdkG3mLEqXgnlKsWanWcgb6dOjUzJ+XC5f+aWw30qrtjxeNUSfKX1cd5FBzOaXQumoe9nIqeZUvrRJS03HCCtw==}
@@ -4242,7 +4304,7 @@ packages:
   /@types/ioredis-mock@8.2.5:
     resolution: {integrity: sha512-cZyuwC9LGtg7s5G9/w6rpy3IOZ6F/hFR0pQlWYZESMo1xQUYbDpa6haqB4grTePjsGzcB/YLBFCjqRunK5wieg==}
     dependencies:
-      '@types/node': 20.10.7
+      '@types/node': 20.10.8
       ioredis: 5.3.2
     transitivePeerDependencies:
       - supports-color
@@ -4276,6 +4338,12 @@ packages:
       '@types/keygrip': 1.0.6
       '@types/koa-compose': 3.2.8
       '@types/node': 20.10.7
+
+  /@types/lodash.clonedeep@4.5.9:
+    resolution: {integrity: sha512-19429mWC+FyaAhOLzsS8kZUsI+/GmBAQ0HFiCPsKGU+7pBXOQWhyrY6xNNDwUSX8SMZMJvuFVMF9O5dQOlQK9Q==}
+    dependencies:
+      '@types/lodash': 4.14.202
+    dev: false
 
   /@types/lodash@4.14.202:
     resolution: {integrity: sha512-OvlIYQK9tNneDlS0VN54LLd5uiPCBOp7gS5Z0f1mjoJYBrtStzgmJBxONW3U6OZqdtNzZPmn9BS/7WI7BFFcFQ==}
@@ -4341,7 +4409,6 @@ packages:
     resolution: {integrity: sha512-f8nQs3cLxbAFc00vEU59yf9UyGUftkPaLGfvbVOIDdx2i1b8epBqj2aNGyP19fiyXWvlmZ7qC1XLjAzw/OKIeA==}
     dependencies:
       undici-types: 5.26.5
-    dev: true
 
   /@types/normalize-package-data@2.4.4:
     resolution: {integrity: sha512-37i+OaWTh9qeK4LSHPsyRC7NahnGotNuZvjLSgcPzblpHB3rrCJxAOgI5gCdKm7coonsaX1Of0ILiTcnZjbfxA==}
@@ -7867,6 +7934,10 @@ packages:
       define-properties: 1.2.1
     dev: true
 
+  /globalyzer@0.1.0:
+    resolution: {integrity: sha512-40oNTM9UfG6aBmuKxk/giHn5nQ8RVz/SS4Ir6zgzOv9/qC3kKZ9v4etGTcJbEl/NyVQH7FGU7d+X1egr57Md2Q==}
+    dev: false
+
   /globby@11.1.0:
     resolution: {integrity: sha512-jhIXaOzy1sb8IyocaruWSn1TjmnBVs8Ayhcy83rmxNJ8q2uWKCAj3CnJY+KpGSXCueAPc0i05kVvVKtP1t9S3g==}
     engines: {node: '>=10'}
@@ -7900,6 +7971,10 @@ packages:
       slash: 5.1.0
       unicorn-magic: 0.1.0
     dev: true
+
+  /globrex@0.1.2:
+    resolution: {integrity: sha512-uHJgbwAMwNFf5mLst7IWLNg14x1CkeqglJb/K3doi4dw6q2IvAAmM/Y81kevy83wP+Sst+nutFTYOGg3d1lsxg==}
+    dev: false
 
   /gopd@1.0.1:
     resolution: {integrity: sha512-d65bNlIadxvpb/A2abVdlqKqV563juRnZ1Wtk6s1sIR8uNsXR70xqIzVqxVf1eTqDunwT2MkczEeaezCKTZhwA==}
@@ -8808,11 +8883,6 @@ packages:
     engines: {node: '>=6'}
     dev: true
 
-  /klona@2.0.6:
-    resolution: {integrity: sha512-dhG34DXATL5hSxJbIexCft8FChFXtmskoZYnoPWjXQuebWYCNkVeV3KkGegCK9CP1oswI/vQibS2GY7Em/sJJA==}
-    engines: {node: '>= 8'}
-    dev: false
-
   /knex@2.5.1(pg@8.11.3):
     resolution: {integrity: sha512-z78DgGKUr4SE/6cm7ku+jHvFT0X97aERh/f0MUKAKgFnwCYBEW4TFBqtHWFYiJFid7fMrtpZ/gxJthvz5mEByA==}
     engines: {node: '>=12'}
@@ -9181,17 +9251,6 @@ packages:
 
   /make-error@1.3.6:
     resolution: {integrity: sha512-s8UhlNe7vPKomQhC1qFelMokr/Sc3AgNbso3n74mVPA5LTZwkB9NlXf4XPamLxJE8h0gh73rM94xvwRT2CVInw==}
-
-  /mantine-form-valibot-resolver@1.0.0(@mantine/form@7.3.2)(valibot@0.24.1):
-    resolution: {integrity: sha512-OpqJc3wA17jhcO4FXi0Ku2lfoWnQMN6ExmTUZWBY6TGKY7mfc4v3Bkacacz1CvbYeQ7qOdf+uZLarrjwSoXiVQ==}
-    engines: {node: '>=16.6.0'}
-    peerDependencies:
-      '@mantine/form': '>=7.0.0'
-      valibot: '>=0.24.1'
-    dependencies:
-      '@mantine/form': 7.3.2(react@18.2.0)
-      valibot: 0.24.1
-    dev: false
 
   /map-obj@1.0.1:
     resolution: {integrity: sha512-7N/q3lyZ+LVCp7PzuxrJr4KMbBE2hW7BT7YNia330OFxIf4d3r5zVpicP2650l7CPN6RM9zOJRl3NGpqSiw3Eg==}
@@ -9713,6 +9772,12 @@ packages:
     resolution: {integrity: sha512-x0Vn8spI+wuJ1O6S7gnbaQg8Pxh4NNHb7KSINmEWKiPE4RKOplvijn+NkmYmmRgP68mc70j2EbeTFRsrswaQeg==}
     engines: {node: '>=4'}
     hasBin: true
+
+  /mime@3.0.0:
+    resolution: {integrity: sha512-jSCU7/VB1loIWBZe14aEYHU/+1UMEHoaO7qxCOVJOw9GgH72VAWppxNcjU+x9a2k3GSIBXNKxXQFqRvvZ7vr3A==}
+    engines: {node: '>=10.0.0'}
+    hasBin: true
+    dev: false
 
   /mime@4.0.1:
     resolution: {integrity: sha512-5lZ5tyrIfliMXzFtkYyekWbtRXObT9OWa8IwQ5uxTBDHucNNwniRqo0yInflj+iYi5CBa6qxadGzGarDfuEOxA==}
@@ -10396,6 +10461,29 @@ packages:
   /only@0.0.2:
     resolution: {integrity: sha512-Fvw+Jemq5fjjyWz6CpKx6w9s7xxqo3+JCyM0WXWeCSOboZ8ABkyvP8ID4CZuChA/wxSx+XSJmdOm8rGVyJ1hdQ==}
 
+  /openapi-jsonschema-parameters@12.1.3:
+    resolution: {integrity: sha512-aHypKxWHwu2lVqfCIOCZeJA/2NTDiP63aPwuoIC+5ksLK5/IQZ3oKTz7GiaIegz5zFvpMDxDvLR2DMQQSkOAug==}
+    dependencies:
+      openapi-types: 12.1.3
+    dev: false
+
+  /openapi-types@12.1.3:
+    resolution: {integrity: sha512-N4YtSYJqghVu4iek2ZUvcN/0aqH1kRDuNqzcycDxhOUpg7GdvLa2F3DgS6yBNhInhv2r/6I0Flkn7CqL8+nIcw==}
+    dev: false
+
+  /openapi-typescript@5.4.1:
+    resolution: {integrity: sha512-AGB2QiZPz4rE7zIwV3dRHtoUC/CWHhUjuzGXvtmMQN2AFV8xCTLKcZUHLcdPQmt/83i22nRE7+TxXOXkK+gf4Q==}
+    engines: {node: '>= 14.0.0'}
+    hasBin: true
+    dependencies:
+      js-yaml: 4.1.0
+      mime: 3.0.0
+      prettier: 2.8.8
+      tiny-glob: 0.2.9
+      undici: 5.28.2
+      yargs-parser: 21.1.1
+    dev: false
+
   /optionator@0.9.3:
     resolution: {integrity: sha512-JjCoypp+jKn1ttEFExxhetCKeJt9zhAgAve5FXHixTvFDW/5aEktX9bufBKLRRMdU7bNtpLfcGu94B3cdEJgjg==}
     engines: {node: '>= 0.8.0'}
@@ -11022,7 +11110,6 @@ packages:
     resolution: {integrity: sha512-tdN8qQGvNjw4CHbY+XXk0JgCXn9QiF21a55rBe5LJAU+kDyC4WQn4+awm2Xfk2lQMk5fKup9XgzTZtGkjBdP9Q==}
     engines: {node: '>=10.13.0'}
     hasBin: true
-    dev: true
 
   /prettier@3.0.0:
     resolution: {integrity: sha512-zBf5eHpwHOGPC47h0zrPyNn+eAEIdEzfywMoYn2XPi0P44Zp0tSq64rq0xAREh4auw2cJZHo9QUob+NqCQky4g==}
@@ -11034,7 +11121,6 @@ packages:
     resolution: {integrity: sha512-22UbSzg8luF4UuZtzgiUOfcGM8s4tjBv6dJRT7j275NXsy2jb4aJa4NNveul5x4eqlF1wuhuR2RElK71RvmVaw==}
     engines: {node: '>=14'}
     hasBin: true
-    dev: true
 
   /pretty-ms@7.0.1:
     resolution: {integrity: sha512-973driJZvxiGOQ5ONsFhOF/DtzPMOMtgC11kCpUrPGMTgqp2q/1gwzCquocrN33is0VZ5GFHXZYMM9l6h67v2Q==}
@@ -12530,6 +12616,13 @@ packages:
     resolution: {integrity: sha512-Cc+OraorugtXNfs50hU9KS369rFXCfgGLpfCfvlc+Ud5u6VWmUQsOAa9HbTvheQdYnrdJqqv1e5oIqXppMYnSw==}
     engines: {node: '>=8'}
 
+  /tiny-glob@0.2.9:
+    resolution: {integrity: sha512-g/55ssRPUjShh+xkfx9UPDXqhckHEsHr4Vd9zX55oSdGZc/MD0m3sferOkwWtp98bv+kcVfEHtRJgBVJzelrzg==}
+    dependencies:
+      globalyzer: 0.1.0
+      globrex: 0.1.2
+    dev: false
+
   /tmp@0.0.33:
     resolution: {integrity: sha512-jRCJlojKnZ3addtTOjdIqoRuPEKBvNXcGYqzO6zWZX8KfKEpnGY5jfggJQ3EjKuu8D4bJRr0y+cYJFmYbImXGw==}
     engines: {node: '>=0.6.0'}
@@ -13009,6 +13102,13 @@ packages:
   /undici-types@5.26.5:
     resolution: {integrity: sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA==}
 
+  /undici@5.28.2:
+    resolution: {integrity: sha512-wh1pHJHnUeQV5Xa8/kyQhO7WFa8M34l026L5P/+2TYiakvGy5Rdc8jWZVyG7ieht/0WgJLEd3kcU5gKx+6GC8w==}
+    engines: {node: '>=14.0'}
+    dependencies:
+      '@fastify/busboy': 2.1.0
+    dev: false
+
   /unicode-emoji-modifier-base@1.0.0:
     resolution: {integrity: sha512-yLSH4py7oFH3oG/9K+XWrz1pSi3dfUrWEnInbxMfArOfc1+33BlGPQtLsOYwvdMy11AwUBetYuaRxSPqgkq+8g==}
     engines: {node: '>=4'}
@@ -13264,10 +13364,6 @@ packages:
 
   /v8-compile-cache-lib@3.0.1:
     resolution: {integrity: sha512-wa7YjyUGfNZngI/vtK0UHAN+lgDCxBPCylVXGp0zu59Fz5aiGtNXaq3DhIov063MorB+VfufLh3JlF2KdTK3xg==}
-
-  /valibot@0.24.1:
-    resolution: {integrity: sha512-Toclbuy20XsECZiueh2dkQ63he2AGaBIj/FJRDAFti2kueFldm9bjJzSYvPaL5CE1HXDMRhq7olak8at7xCz5A==}
-    dev: false
 
   /validate-npm-package-license@3.0.4:
     resolution: {integrity: sha512-DpKm2Ui/xN7/HQKCtpZxoRWBhZ9Z0kqtygG8XCgNQ8ZlDnxuQmWhj566j8fN4Cu3/JmbhsDo7fcAJq4s9h27Ew==}

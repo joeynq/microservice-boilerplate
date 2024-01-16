@@ -1,3 +1,4 @@
+import { JSONSchemaType } from "ajv";
 <%
 const { modelTypes, utils, config } = it;
 const { formatDescription, require, _, Ts } = utils;
@@ -37,11 +38,3 @@ const dataContractTemplates = {
   
   
         <% } %>
-
-export namespace Schemas {
-<% for (const contract of modelTypes) { %>
-<%~ includeFile('./data-contract-schema.ejs', { ...it, data: { ...contract, ...contract.typeData } }) %>
-<% }
-
-%>
-}

@@ -2,7 +2,8 @@ import { ensure } from "@shared/utils";
 import { Barrelsby } from "barrelsby/bin";
 import { Command } from "commander";
 import path from "node:path";
-import { generateService } from "../../lib/codegen";
+import * as prettier from "prettier";
+import { generateSchema, generateService } from "../../lib/codegen";
 
 export interface CodeGenOptions {
   input: string;
@@ -34,7 +35,9 @@ export const codegen = async (options: CodeGenOptions) => {
   }
 
   await generateService({ input, output });
+  await generateSchema({ input, output });
 
+  await Barrelsby({ directory: output + "/schemas", name: "index" });
   await Barrelsby({ directory: output, name: "index" });
 };
 
