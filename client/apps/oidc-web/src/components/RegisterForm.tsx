@@ -1,18 +1,15 @@
 import { Anchor, Button, Card, Text, Title } from "@mantine/core";
-import { AutoForm } from "@ui/auto-form";
-import { JSONSchemaType } from "ajv";
+import { RegisterPayload, RegisterPayloadSchema } from "@sdk/oidc";
+import { AutoForm, ajvResolver } from "@ui/auto-form";
 import { useForm } from "react-hook-form";
-import { ajvResolver } from "~/lib/ajv";
-import { RegisterPayload } from "@sdk/oidc";
 
 export interface RegisterFormProps {
-  schema: JSONSchemaType<RegisterPayload>;
   onSwitchMode: () => void;
 }
 
-export const RegisterForm = ({ schema, onSwitchMode }: RegisterFormProps) => {
+export const RegisterForm = ({ onSwitchMode }: RegisterFormProps) => {
   const form = useForm<RegisterPayload>({
-    resolver: ajvResolver(schema),
+    resolver: ajvResolver(RegisterPayloadSchema),
   });
 
   return (
@@ -30,7 +27,7 @@ export const RegisterForm = ({ schema, onSwitchMode }: RegisterFormProps) => {
         </Title>
 
         <Card.Section className="p-8">
-          <AutoForm schema={schema} form={form} />
+          <AutoForm schema={RegisterPayloadSchema} form={form} />
           <Button fullWidth mt="xl" type="submit">
             Create account
           </Button>

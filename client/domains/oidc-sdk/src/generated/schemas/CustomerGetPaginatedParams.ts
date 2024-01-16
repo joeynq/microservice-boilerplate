@@ -1,4 +1,4 @@
-export const customerGetPaginatedParamsSchema = {
+export const CustomerGetPaginatedParamsSchema = {
   properties: {
     page: {
       type: "integer",

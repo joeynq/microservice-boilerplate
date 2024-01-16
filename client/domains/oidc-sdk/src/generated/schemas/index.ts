@@ -1,4 +1,4 @@
-export * from "./CreateCustomerPayload";
+export * from "./CreateCustomerPayloadSchema";
 export * from "./CustomerGetPaginatedParams";
-export * from "./LoginPayload";
-export * from "./RegisterPayload";
+export * from "./LoginPayloadSchema";
+export * from "./RegisterPayloadSchema";

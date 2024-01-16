@@ -35,7 +35,7 @@ export const generateSchema = async (options: GenerateOptions) => {
         const paramName = getVal(
           otherJson,
           `paths.${path}.${method}.requestBody.content.application/json.schema.$ref`,
-          `${operation.operationId}Body`,
+          camelToPascalCase(`${operation.operationId}Body`),
         )
           .split("/")
           .pop() as string;
@@ -44,7 +44,7 @@ export const generateSchema = async (options: GenerateOptions) => {
           operation.requestBody.content["application/json"].schema,
         );
         const typeName = camelToPascalCase(paramName);
-        const schemaName = `${paramName}Schema`;
+        const schemaName = camelToPascalCase(`${paramName}Schema`);
 
         if (!opSchema.properties || !Object.keys(opSchema.properties).length) {
           console.log(
@@ -56,7 +56,7 @@ export const generateSchema = async (options: GenerateOptions) => {
 
         console.log(`Generating schema for`, chalk.green(`${typeName}.ts`));
         writeFileSync(
-          `${schemaPath}/${typeName}.ts`,
+          `${schemaPath}/${schemaName}.ts`,
           `export const ${schemaName} = ${JSON.stringify(
             {
               ...opSchema.properties,
@@ -74,7 +74,7 @@ export const generateSchema = async (options: GenerateOptions) => {
         const paramName = `${operation.operationId}Params`;
         const opSchema = convertParametersToJSONSchema(operation.parameters);
         const typeName = camelToPascalCase(paramName);
-        const schemaName = `${paramName}Schema`;
+        const schemaName = camelToPascalCase(`${paramName}Schema`);
 
         if (!opSchema.query || !Object.keys(opSchema.query).length) {
           console.log(

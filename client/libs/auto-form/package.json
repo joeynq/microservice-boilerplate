@@ -9,16 +9,23 @@
     "build": "echo 'no build'",
     "lint": "prettier --check **/*.{js,jsx,ts,tsx,json,css,scss,md}"
   },
+  "dependencies": {
+    "json-schema-to-ts": "^3.0.0"
+  },
   "peerDependencies": {
+    "@hookform/resolvers": "^3.3.3",
     "@mantine/core": "^7.3.2",
     "@mantine/dropzone": "^7.3.2",
     "@mantine/hooks": "^7.3.2",
     "@shared/utils": "workspace:*",
     "ajv": "^8.12.0",
+    "ajv-errors": "^3.0.0",
+    "ajv-formats": "^2.1.1",
     "react": "18.2.0",
     "react-hook-form": "^7.49.2"
   },
   "devDependencies": {
+    "@hookform/resolvers": "^3.3.3",
     "@mantine/core": "^7.3.2",
     "@mantine/dates": "^7.3.2",
     "@mantine/dropzone": "^7.3.2",
@@ -28,6 +35,8 @@
     "@types/react": "18.2.23",
     "@types/react-dom": "18.2.8",
     "ajv": "^8.12.0",
+    "ajv-errors": "^3.0.0",
+    "ajv-formats": "^2.1.1",
     "dayjs": "^1.11.10",
     "react-hook-form": "^7.49.2"
   }
