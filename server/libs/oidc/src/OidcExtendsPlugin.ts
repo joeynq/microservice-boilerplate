@@ -8,6 +8,9 @@ import {
   Module,
 } from "@tsed/di";
 import { INTERACTIONS, OidcSettings } from "@tsed/oidc-provider";
+import { OidcResourceMethods } from "./interfaces";
+import { ensure } from "@shared/utils";
+import { Type } from "@tsed/core";
 
 declare global {
   namespace TsED {
@@ -15,6 +18,7 @@ declare global {
       extends: {
         url: (provider: any, ctx: any, interaction: any) => string;
         mikroOrmContext?: string;
+        resourceService?: Type<OidcResourceMethods>;
       };
     }
   }
@@ -27,6 +31,9 @@ export class OidcExtendsPlugin {
 
   @Constant("oidc.plugins.extends.url")
   protected url?: (provider: any, ctx: any, interaction: any) => string;
+
+  @Constant("oidc.plugins.extends.resourceService")
+  protected resourceService?: Type<OidcResourceMethods>;
 
   @Inject()
   protected viteService: ViteService;
@@ -57,6 +64,28 @@ export class OidcExtendsPlugin {
         url: (ctx, interaction) => {
           return this.url!(provider, ctx, interaction);
         },
+      };
+    }
+
+    if (config.features?.resourceIndicators?.enabled) {
+      const resourceService =
+        this.injector.get<OidcResourceMethods>(OidcResourceMethods);
+      ensure(resourceService, "Resource service is not defined");
+
+      if (typeof resourceService!.defaultResource === "function") {
+        config.features.resourceIndicators.defaultResource = async () => {
+          return resourceService!.defaultResource!();
+        };
+      }
+      config.features.resourceIndicators.getResourceServerInfo = async (
+        _,
+        resourceIndicator,
+        client,
+      ) => {
+        return resourceService.getResourceServerInfo(
+          resourceIndicator,
+          client.clientId,
+        );
       };
     }
 

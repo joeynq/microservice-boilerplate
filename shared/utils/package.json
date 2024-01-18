@@ -19,6 +19,7 @@
 		"typescript": "^5.2.2"
 	},
 	"dependencies": {
-		"assert": "^2.1.0"
+		"assert": "^2.1.0",
+		"nanoid": "^5.0.4"
 	}
 }

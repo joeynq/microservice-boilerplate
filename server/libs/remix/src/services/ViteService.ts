@@ -11,6 +11,9 @@ export class ViteService {
   @Constant("vite", {})
   protected config: ViteConfig;
 
+  @Constant("envs")
+  envs: NodeJS.ProcessEnv;
+
   @Inject(VITE_SERVER)
   protected server: VITE_SERVER;
 
@@ -46,7 +49,7 @@ export class ViteService {
           this.server.ssrLoadModule(
             "virtual:remix/server-build",
           ) as Promise<ServerBuild>,
-        process.env.NODE_ENV,
+        this.envs.NODE_ENV,
       );
 
       const headers = new Headers();

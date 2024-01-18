@@ -152,7 +152,10 @@ export interface RegisterPayload {
   email?: string;
   /** @minLength 1 */
   password: string;
+  profile?: Profile;
 }
+
+export type Profile = Record<string, any>;
 
 export interface CustomerGetPaginatedParams {
   /**

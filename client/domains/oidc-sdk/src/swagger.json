@@ -416,10 +416,12 @@
         "type": "object",
         "properties": {
           "email": { "type": "string", "format": "email" },
-          "password": { "type": "string", "minLength": 1 }
+          "password": { "type": "string", "minLength": 1 },
+          "profile": { "$ref": "#/components/schemas/Profile" }
         },
         "required": ["password"]
-      }
+      },
+      "Profile": { "type": "object", "additionalProperties": true }
     }
   }
 }

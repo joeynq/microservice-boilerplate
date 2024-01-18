@@ -1,26 +1,8 @@
-import "reflect-metadata";
-import { $log } from "@tsed/common";
-import { PlatformExpress } from "@tsed/platform-express";
-import { Server } from "./Server";
+import { startServer } from "@module/express-server";
 import { config } from "dotenv";
+import "reflect-metadata";
+import { Server } from "./Server";
 
 config();
 
-async function bootstrap() {
-  try {
-    const platform = await PlatformExpress.bootstrap(Server);
-    await platform.listen();
-
-    process.on("SIGINT", () => {
-      platform.stop();
-    });
-  } catch (error) {
-    $log.error({
-      event: "SERVER_BOOTSTRAP_ERROR",
-      message: (error as Error).message,
-      stack: (error as Error).stack,
-    });
-  }
-}
-
-bootstrap();
+startServer(Server, config);

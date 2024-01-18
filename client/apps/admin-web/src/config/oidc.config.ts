@@ -7,6 +7,7 @@ const configuration: AuthProviderProps = {
   silent_redirect_uri: "http://localhost:5173",
   scope: "openid profile email offline_access", // offline_access scope allow your client to retrieve the refresh_token
   authority: "http://localhost:8080",
+  resource: ["http://localhost:8080/admin"],
   userStore:
     typeof window !== "undefined"
       ? new WebStorageStateStore({ store: window.localStorage })

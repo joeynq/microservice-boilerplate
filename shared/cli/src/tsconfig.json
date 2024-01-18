@@ -3,7 +3,7 @@
     "rootDir": ".",
     "outDir": "../dist",
     "strict": true,
-    "lib": ["ESNext", "dom"],
+    "lib": ["ESNext"],
     "target": "es6",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
@@ -13,6 +13,7 @@
     "resolveJsonModule": true,
     "noImplicitAny": false,
     "strictPropertyInitialization": false,
+    "allowSyntheticDefaultImports": true,
     "types": ["node", "webpack-env"]
   },
   "references": [{ "path": "../" }]

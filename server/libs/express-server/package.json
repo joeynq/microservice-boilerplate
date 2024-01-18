@@ -1,0 +1,26 @@
+{
+  "name": "@module/express-server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "./src/index.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "peerDependencies": {
+    "@module/infra": "workspace:*",
+    "@shared/utils": "workspace:*",
+    "@tsed/common": "^7.53.0",
+    "@tsed/di": "^7.53.0",
+    "@tsed/platform-express": "^7.53.0"
+  },
+  "devDependencies": {
+    "@module/infra": "workspace:*",
+    "@shared/utils": "workspace:*",
+    "@tsed/common": "^7.53.0",
+    "@tsed/di": "^7.53.0",
+    "@tsed/platform-express": "^7.53.0",
+    "@types/node": "^20.10.3"
+  }
+}

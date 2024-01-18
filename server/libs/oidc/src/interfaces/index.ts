@@ -1,1 +1,1 @@
-export * from "./OidcClientsMethods";
+export * from "./OidcResourceMethods";

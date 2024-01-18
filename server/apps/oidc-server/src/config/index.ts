@@ -1,7 +1,6 @@
 import { configure, requireDomain } from "@module/infra";
 import {
   useDomain,
-  useExpressMiddlewares,
   useMikroOrm,
   useRedis,
   useSwagger,
@@ -12,7 +11,7 @@ import {
   CustomerController,
   InteractionsController,
 } from "@rest/oidc/controllers";
-import { OidcAdapter } from "@rest/oidc/services";
+import { OidcAdapter, OidcResourceService } from "@rest/oidc/services";
 import { readFileSync } from "fs";
 import { envs, isProduction } from "./envs";
 import { oidcDb } from "./mikro-orm";
@@ -26,7 +25,7 @@ export const config: Partial<TsED.Configuration> = configure(
     disableComponentsScan: true,
     exclude: ["**/*.spec.ts"],
     mount: {
-      "/api": [CustomerController],
+      "/admin": [CustomerController],
     },
   },
   useRedis(
@@ -43,11 +42,11 @@ export const config: Partial<TsED.Configuration> = configure(
     path: "/docs",
     enabled: !isProduction,
   }),
-  useExpressMiddlewares(),
   useVite({ package: require.resolve("@web/oidc") }),
   useOidc({
     Adapter: OidcAdapter,
     controller: InteractionsController,
+    resourceService: OidcResourceService,
   }),
   useMikroOrm({
     default: oidcDb,

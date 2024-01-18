@@ -1,4 +1,9 @@
-import { Email, Required } from "@tsed/schema";
+import { AdditionalProperties, Email, Optional, Required } from "@tsed/schema";
+
+@AdditionalProperties(true)
+export class Profile {
+  [key: string]: any;
+}
 
 export class RegisterPayload {
   @Email()
@@ -6,4 +11,7 @@ export class RegisterPayload {
 
   @Required()
   password: string;
+
+  @Optional()
+  profile?: Profile;
 }

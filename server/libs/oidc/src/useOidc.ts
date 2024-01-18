@@ -2,11 +2,14 @@ import { OIDCRedisAdapter, RedisAdapter } from "@tsed/adapters-redis";
 import { OidcSettings } from "@tsed/oidc-provider";
 import { PlatformViewsSettings } from "@tsed/platform-views";
 import "./OidcExtendsPlugin";
+import { OidcResourceMethods } from "./interfaces";
+import { Type } from "@tsed/core";
 
 export interface UseOidcConfig extends Omit<OidcSettings, "Accounts"> {
   connectionName?: string;
   controller: { new (): unknown };
   views?: PlatformViewsSettings;
+  resourceService?: Type<OidcResourceMethods>;
 }
 
 export const useOidc = (
@@ -39,6 +42,7 @@ export const useOidc = (
               .replace(/:uid/, interaction.uid)
               .replace(/:name/, interaction.prompt.name);
           },
+          resourceService: options.resourceService,
         },
       },
       conformIdTokenClaims: false,
@@ -50,6 +54,9 @@ export const useOidc = (
       },
       features: {
         devInteractions: { enabled: false },
+        resourceIndicators: {
+          enabled: !!options.resourceService,
+        },
       },
       rotateRefreshToken: false,
       issueRefreshToken() {

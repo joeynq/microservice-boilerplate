@@ -5,9 +5,10 @@ import { useForm } from "react-hook-form";
 
 export interface RegisterFormProps {
   onSwitchMode: () => void;
+  schema: unknown;
 }
 
-export const RegisterForm = ({ onSwitchMode }: RegisterFormProps) => {
+export const RegisterForm = ({ onSwitchMode, schema }: RegisterFormProps) => {
   const form = useForm<RegisterPayload>({
     resolver: ajvResolver(RegisterPayloadSchema),
   });
@@ -22,12 +23,18 @@ export const RegisterForm = ({ onSwitchMode }: RegisterFormProps) => {
         className="my-8"
         // onSubmit={handleSubmit((values) => login(values))}
       >
-        <Title className="text-center mt-4" order={2}>
+        <Title className="mt-4 text-center" order={2}>
           Create your account
         </Title>
 
         <Card.Section className="p-8">
-          <AutoForm schema={RegisterPayloadSchema} form={form} />
+          <AutoForm
+            schema={{
+              ...RegisterPayloadSchema,
+              profile: schema,
+            }}
+            form={form}
+          />
           <Button fullWidth mt="xl" type="submit">
             Create account
           </Button>

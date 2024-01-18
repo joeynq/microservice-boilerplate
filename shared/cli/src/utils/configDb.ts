@@ -8,6 +8,7 @@ import { ensure, ensureTruthy } from "@shared/utils/ensure";
 import { isNumberString } from "@shared/utils/number";
 import { parse } from "@shared/utils/url";
 import { requireDomain } from "../lib/requireDomain";
+import { cwd } from "process";
 
 export const configDb = async (
   domain: string,
@@ -38,7 +39,7 @@ export const configDb = async (
     user: username,
     password: password,
     port: parseInt(port),
-    entities: requireDomain(`@domain/${domain}`).entities,
+    entities: requireDomain(`${cwd()}/node_modules/@domain/${domain}`).entities,
     ...options,
   });
 

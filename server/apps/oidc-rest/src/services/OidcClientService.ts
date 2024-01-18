@@ -24,7 +24,8 @@ export class OidcClientService {
   }
 
   constructor(@Configuration() config: Configuration) {
-    const contextName = config.oidc.plugins?.mikroOrm?.contextName ?? "default";
+    const contextName =
+      config.oidc.plugins?.extends?.mikroOrmContext ?? "default";
     const option = config.mikroOrm?.find((o) => o.contextName === contextName);
 
     ensure(option, `MikroORM context "${contextName}" not found`);

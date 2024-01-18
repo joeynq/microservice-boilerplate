@@ -7,6 +7,10 @@ export const RegisterPayloadSchema = {
     type: "string",
     minLength: 1,
   },
+  profile: {
+    type: "object",
+    additionalProperties: true,
+  },
   type: "object",
   additionalProperties: false,
 } as const;

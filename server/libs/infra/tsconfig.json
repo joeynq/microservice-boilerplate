@@ -17,7 +17,7 @@
     "importHelpers": true,
     "noEmit": true,
     "resolveJsonModule": true,
-    "lib": ["es7", "dom", "ESNext.AsyncIterable"],
+    "lib": ["es7", "ESNext.AsyncIterable"],
     "typeRoots": ["./node_modules/@types"]
   },
   "include": ["src"]

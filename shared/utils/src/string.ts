@@ -1,6 +1,10 @@
 import { deburr } from "./internal/deburr";
 import { getVal } from "./object";
 
+export const nanoid = (size = 21) => {
+  return require("nanoid").nanoid(size);
+};
+
 export const format = <O extends object>(str: string, obj: O) => {
   return str.replace(/{([^}]+)}/g, (_, key) => {
     return String(getVal(obj, key, ""));

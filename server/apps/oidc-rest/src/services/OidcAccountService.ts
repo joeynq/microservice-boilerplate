@@ -4,7 +4,7 @@ import { ensurePromise } from "@shared/utils";
 import { Inject, Injectable } from "@tsed/di";
 import { BadRequest } from "@tsed/exceptions";
 import { Em } from "@tsed/mikro-orm";
-import { AccountDTO } from "../dto";
+import { AccountDTO } from "../dto/models";
 import { accountToDto } from "../mapper";
 import { Argon2 } from "./argon2";
 import { InjectService } from "@module/infra";

@@ -35,7 +35,7 @@ export const migrate = async (domain: string, options: MigrateOptions) => {
   });
 
   if (options.reset) {
-    if (options.yes) {
+    if (!options.yes) {
       const confirm = await choose(
         "Reset flag is set, all data will be lost! Do you want to continue? (y/n)",
         ["y", "n"],
@@ -52,7 +52,8 @@ export const migrate = async (domain: string, options: MigrateOptions) => {
     await rimraf(migrationsDir);
 
     console.log("Resetting database...");
-    await orm.schema.refreshDatabase();
+    await orm.schema.dropSchema();
+    await orm.schema.createSchema();
   }
 
   const migrator = orm.getMigrator();

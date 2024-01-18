@@ -1,6 +1,6 @@
 import { Account as AccountEntity } from "@domain/oidc/entities";
 import { wrap } from "@mikro-orm/core";
-import { AutoMap } from "@module/infra";
+import { AutoMap, Resource } from "@module/infra";
 import { AdapterModel } from "@tsed/adapters";
 import {
   AdditionalProperties,
@@ -16,6 +16,7 @@ const { MapValue, MapTarget } = AutoMap(AccountEntity, {
 
 @AdditionalProperties(true)
 @MapTarget()
+@Resource("Account")
 export class AccountDTO implements AdapterModel {
   @Name("id")
   @MapValue()
