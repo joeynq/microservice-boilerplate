@@ -1,8 +1,8 @@
 import { BaseService, Params } from "@ui/api";
-import { ApiRoutes } from "../generated";
+import { AdminRoutes } from "../generated";
 
-export class CustomerService extends BaseService<ApiRoutes> {
-  getCustomers(filter: Params<ApiRoutes, "/customers", "get"> = {}) {
+export class CustomerService extends BaseService<AdminRoutes> {
+  getCustomers(filter: Params<AdminRoutes, "/customers", "get"> = {}) {
     return this.api.get("/customers", filter);
   }
   getCustomer(id: string) {

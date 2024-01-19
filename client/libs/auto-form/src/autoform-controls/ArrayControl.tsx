@@ -1,12 +1,12 @@
 import { Flex, FlexProps, Text } from "@mantine/core";
-import { JSONSchemaType } from "ajv";
+import { IArraySchemaProperty, ISchemaProperty } from "@shared/json-schema";
 import { forwardRef } from "react";
 import { ControlMapper } from "../autoform/controls-mapper";
 import { ControlProps } from "../autoform/types";
 import { controlProps } from "../autoform/utils";
 
 export interface ArrayControlProps
-  extends ControlProps<Array<any>, FlexProps> {}
+  extends ControlProps<IArraySchemaProperty, FlexProps> {}
 
 export const ArrayControl = forwardRef<HTMLDivElement, ArrayControlProps>(
   (props: ArrayControlProps, ref) => {
@@ -18,16 +18,16 @@ export const ArrayControl = forwardRef<HTMLDivElement, ArrayControlProps>(
       <Flex ref={ref} {...props}>
         <Text>{title}</Text>
         <Text>{description}</Text>
-        {Object.keys(items as Record<string, JSONSchemaType<unknown>>).map(
-          (key) => {
-            const propertyProps = items[key];
-            return ControlMapper.render({
-              key,
-              ...propertyProps,
-              name: `${name}.${key}`,
-            });
-          },
-        )}
+        {Object.keys(
+          items as unknown as Record<string, ISchemaProperty<any>>,
+        ).map((key) => {
+          const propertyProps = items[key];
+          return ControlMapper.render({
+            key,
+            ...propertyProps,
+            name: `${name}.${key}`,
+          });
+        })}
       </Flex>
     );
   },

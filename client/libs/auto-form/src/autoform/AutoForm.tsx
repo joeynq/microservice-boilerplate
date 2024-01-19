@@ -1,10 +1,10 @@
-import { JSONSchemaType } from "ajv";
-import { ControlMapper } from "./controls-mapper";
+import { IObjectSchemaProperty } from "@shared/json-schema";
 import { FormProvider, UseFormReturn } from "react-hook-form";
+import { ControlMapper } from "./controls-mapper";
 
 export interface AutoFormProps<T extends Record<string, any>> {
   form: UseFormReturn<T>;
-  schema: JSONSchemaType<any>;
+  schema: IObjectSchemaProperty;
 }
 
 export function AutoForm<T extends Record<string, any>>({

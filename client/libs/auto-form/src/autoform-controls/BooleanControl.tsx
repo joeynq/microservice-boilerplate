@@ -1,10 +1,11 @@
 import { Input, Switch, SwitchProps } from "@mantine/core";
-import { useFormContext, get } from "react-hook-form";
+import { IBooleanSchemaProperty } from "@shared/json-schema";
+import { get, useFormContext } from "react-hook-form";
 import { ControlProps } from "../autoform/types";
 import { controlProps } from "../autoform/utils";
 
 export interface BooleanControlProps
-  extends ControlProps<boolean, Omit<SwitchProps, "value">> {
+  extends ControlProps<IBooleanSchemaProperty, Omit<SwitchProps, "value">> {
   value?: boolean;
 }
 

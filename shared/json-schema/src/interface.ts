@@ -1,4 +1,9 @@
-import { JsonSchemaType } from "./enum";
+import {
+  IntegerFormat,
+  JsonSchemaType,
+  NumberFormat,
+  StringFormat,
+} from "./enum";
 
 export interface ISchemaProperty<T = any> {
   type: JsonSchemaType;
@@ -14,6 +19,18 @@ export interface IScalarSchemaProperty<T = any> extends ISchemaProperty<T> {
 }
 
 export interface INumberSchemaProperty extends IScalarSchemaProperty<number> {
+  type: "number";
+  format?: NumberFormat;
+  minimum?: number;
+  maximum?: number;
+  exclusiveMinimum?: number;
+  exclusiveMaximum?: number;
+  multipleOf?: number;
+}
+
+export interface IIntegerSchemaProperty extends IScalarSchemaProperty<number> {
+  type: "integer";
+  format?: IntegerFormat;
   minimum?: number;
   maximum?: number;
   exclusiveMinimum?: number;
@@ -22,16 +39,20 @@ export interface INumberSchemaProperty extends IScalarSchemaProperty<number> {
 }
 
 export interface IStringSchemaProperty extends IScalarSchemaProperty<string> {
+  type: "string";
   minLength?: number;
   maxLength?: number;
   pattern?: string;
-  format?: string;
+  format?: StringFormat;
 }
 
-export interface IBooleanSchemaProperty extends ISchemaProperty<boolean> {}
+export interface IBooleanSchemaProperty extends IScalarSchemaProperty<boolean> {
+  type: "boolean";
+}
 
 export interface IObjectSchemaProperty
   extends ISchemaProperty<ISchemaProperty> {
+  type: "object";
   properties: { [key: string]: ISchemaProperty };
   required?: string[];
   maxProperties?: number;
@@ -41,6 +62,7 @@ export interface IObjectSchemaProperty
 
 export interface IArraySchemaProperty
   extends ISchemaProperty<ISchemaProperty[]> {
+  type: "array";
   items: ISchemaProperty;
   minItems?: number;
   maxItems?: number;

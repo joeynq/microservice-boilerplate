@@ -1,4 +1,12 @@
 import {
+  IArraySchemaProperty,
+  IBooleanSchemaProperty,
+  INumberSchemaProperty,
+  IObjectSchemaProperty,
+  ISchemaProperty,
+  IStringSchemaProperty,
+} from "@shared/json-schema";
+import {
   ArrayControl,
   BooleanControl,
   DateControl,
@@ -15,60 +23,86 @@ import { array, boolean, file, integer, number, object, string } from "./utils";
 export const controls: ControlsMapper[] = [
   {
     match: object(),
-    component: (props) => <ObjectControl {...props} />,
+    component: (props: ControlProps<IObjectSchemaProperty, any>) => (
+      <ObjectControl {...props} />
+    ),
   },
   {
     match: array(),
-    component: (props) => <ArrayControl {...props} />,
+    component: (props: ControlProps<IArraySchemaProperty, any>) => (
+      <ArrayControl {...props} />
+    ),
   },
   {
     match: boolean(),
-    component: (props) => <BooleanControl {...props} />,
+    component: (props: ControlProps<IBooleanSchemaProperty, any>) => (
+      <BooleanControl {...props} />
+    ),
   },
   {
     match: integer(),
-    component: (props) => <NumberControl {...props} />,
+    component: (props: ControlProps<INumberSchemaProperty, any>) => (
+      <NumberControl {...props} />
+    ),
   },
   {
     match: number(),
-    component: (props) => <NumberControl {...props} hideControls />,
+    component: (props: ControlProps<INumberSchemaProperty, any>) => (
+      <NumberControl {...props} hideControls />
+    ),
   },
   {
     match: file(),
-    component: (props) => <FileControl {...props} multiple={false} />,
+    component: (props: ControlProps<IStringSchemaProperty, any>) => (
+      <FileControl {...props} multiple={false} />
+    ),
   },
   {
     match: string("date"),
-    component: (props) => <DateControl {...props} />,
+    component: (props: ControlProps<IStringSchemaProperty, any>) => (
+      <DateControl {...props} />
+    ),
   },
   {
     match: string("date-time"),
-    component: (props) => <DateTimeControl {...props} />,
+    component: (props: ControlProps<IStringSchemaProperty, any>) => (
+      <DateTimeControl {...props} />
+    ),
   },
   {
     match: string("time"),
-    component: (props) => <TimeControl {...props} />,
-  },
-  {
-    match: string("password"),
-    component: (props) => <TextControl {...props} type="password" />,
-  },
-  {
-    match: string("email"),
-    component: (props) => <TextControl {...props} type="email" />,
+    component: (props: ControlProps<IStringSchemaProperty, any>) => (
+      <TimeControl {...props} />
+    ),
   },
   {
     match: string(),
-    component: (props) => <TextControl {...props} />,
+    component: (props: ControlProps<IStringSchemaProperty, any>) => (
+      <TextControl {...props} type="password" />
+    ),
+  },
+  {
+    match: string("email"),
+    component: (props: ControlProps<IStringSchemaProperty, any>) => (
+      <TextControl {...props} type="email" />
+    ),
+  },
+  {
+    match: string(),
+    component: (props: ControlProps<IStringSchemaProperty, any>) => (
+      <TextControl {...props} />
+    ),
   },
 ];
 
 export const ControlMapper = {
   controls,
-  render: (props: ControlProps<unknown, unknown>) => {
+  render: <SchemaType extends ISchemaProperty, Props>(
+    props: ControlProps<SchemaType, Props>,
+  ) => {
     const found = controls.find((control) => control.match(props.schema));
     if (!found) {
-      return <TextControl {...props} />;
+      return <TextControl {...(props as any)} />;
     }
     return <found.component {...props} />;
   },

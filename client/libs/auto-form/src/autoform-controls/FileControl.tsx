@@ -1,5 +1,6 @@
 import { Group, Text, rem } from "@mantine/core";
 import { Dropzone, DropzoneProps, FileWithPath } from "@mantine/dropzone";
+import { IStringSchemaProperty } from "@shared/json-schema";
 import { IconPhoto, IconUpload, IconX } from "@tabler/icons-react";
 import { forwardRef } from "react";
 import { Controller, useFormContext } from "react-hook-form";
@@ -7,7 +8,10 @@ import { ControlProps } from "../autoform/types";
 import { controlProps } from "../autoform/utils";
 
 export interface FileControlProps
-  extends ControlProps<string, Omit<DropzoneProps, "onDrop" | "onChange">> {
+  extends ControlProps<
+    IStringSchemaProperty,
+    Omit<DropzoneProps, "onDrop" | "onChange">
+  > {
   onChange?: (value?: ArrayBuffer) => void;
 }
 

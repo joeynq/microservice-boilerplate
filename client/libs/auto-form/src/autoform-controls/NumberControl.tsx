@@ -1,11 +1,12 @@
 import { NumberInput, NumberInputProps } from "@mantine/core";
+import { INumberSchemaProperty } from "@shared/json-schema";
 import { forwardRef } from "react";
 import { Controller, get, useFormContext } from "react-hook-form";
 import { ControlProps } from "../autoform/types";
 import { controlProps } from "../autoform/utils";
 
 export interface NumberControlProps
-  extends ControlProps<number, NumberInputProps> {}
+  extends ControlProps<INumberSchemaProperty, NumberInputProps> {}
 
 export const NumberControl = forwardRef<HTMLInputElement, NumberControlProps>(
   (props: NumberControlProps, ref) => {

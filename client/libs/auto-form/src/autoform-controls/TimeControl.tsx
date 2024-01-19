@@ -1,11 +1,12 @@
 import { TimeInput, TimeInputProps } from "@mantine/dates";
+import { IStringSchemaProperty } from "@shared/json-schema";
 import { forwardRef } from "react";
 import { Controller, get, useFormContext } from "react-hook-form";
 import { ControlProps } from "../autoform/types";
 import { controlProps } from "../autoform/utils";
 
 export interface TimeControlProps
-  extends ControlProps<string, TimeInputProps> {}
+  extends ControlProps<IStringSchemaProperty, TimeInputProps> {}
 
 export const TimeControl = forwardRef<HTMLInputElement, TimeControlProps>(
   (props: TimeControlProps, ref) => {

@@ -1,10 +1,11 @@
 import { TextInput, TextInputProps } from "@mantine/core";
-import { useFormContext, get } from "react-hook-form";
+import { IStringSchemaProperty } from "@shared/json-schema";
+import { get, useFormContext } from "react-hook-form";
 import { ControlProps } from "../autoform/types";
 import { controlProps } from "../autoform/utils";
 
 export interface TextControlProps
-  extends ControlProps<string, TextInputProps> {}
+  extends ControlProps<IStringSchemaProperty, TextInputProps> {}
 
 export const TextControl = (props: TextControlProps) => {
   const {

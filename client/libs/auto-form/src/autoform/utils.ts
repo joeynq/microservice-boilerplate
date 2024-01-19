@@ -1,59 +1,86 @@
-import { JSONSchemaType } from "ajv";
-import { ControlProps, NumberFormat, StringFormat } from "./types";
+import {
+  IIntegerSchemaProperty,
+  INumberSchemaProperty,
+  ISchemaProperty,
+  IStringSchemaProperty,
+  IntegerFormat,
+  NumberFormat,
+  StringFormat,
+} from "@shared/json-schema";
+import { ControlProps } from "./types";
 
-export const object = () => (schema: JSONSchemaType<object>) => {
+const isStringSchema = (
+  schema: ISchemaProperty,
+): schema is IStringSchemaProperty => {
+  return schema.type === "string";
+};
+
+const isNumberSchema = (
+  schema: ISchemaProperty,
+): schema is INumberSchemaProperty => {
+  return schema.type === "number";
+};
+
+export const isIntegerSchema = (
+  schema: ISchemaProperty,
+): schema is IIntegerSchemaProperty => {
+  return schema.type === "integer";
+};
+
+export const object = () => (schema: ISchemaProperty) => {
   return schema.type === "object";
 };
 
-export const array = () => (schema: JSONSchemaType<Array<any>>) => {
+export const array = () => (schema: ISchemaProperty) => {
   return schema.type === "array";
 };
 
-export const boolean = () => (schema: JSONSchemaType<boolean>) => {
+export const boolean = () => (schema: ISchemaProperty) => {
   return schema.type === "boolean";
 };
 
-export const file = () => (schema: JSONSchemaType<string>) => {
-  if (schema.type !== "string") return false;
-  return schema.format === "binary";
+export const string = (format?: StringFormat) => {
+  return (schema: ISchemaProperty) => {
+    return isStringSchema(schema) && !(format && schema.format !== format);
+  };
 };
 
-export const string = (format?: StringFormat) => {
-  return (schema: JSONSchemaType<string>) => {
-    if (schema.type !== "string") return false;
-    return !(format && schema.format !== format);
-  };
+export const file = () => (schema: ISchemaProperty) => {
+  return string("binary")(schema);
 };
 
 export const number = (format?: NumberFormat) => {
-  return (schema: JSONSchemaType<number>) => {
-    if (schema.type !== "number") return false;
-    return !(format && schema.format !== format);
+  return (schema: ISchemaProperty) => {
+    return isNumberSchema(schema) && !(format && schema.format !== format);
   };
 };
 
-export const integer = (format?: "byte" | "int32" | "int64") => {
-  return (schema: JSONSchemaType<number>) => {
-    if (schema.type !== "integer") return false;
-    return !(format && schema.format !== format);
+export const integer = (format?: IntegerFormat) => {
+  return (schema: ISchemaProperty) => {
+    return isIntegerSchema(schema) && !(format && schema.format !== format);
   };
 };
 
-export function controlProps<S, P>(
-  props: ControlProps<S, P>,
+export function controlProps<SchemaType extends ISchemaProperty, P>(
+  props: ControlProps<SchemaType, P>,
   input: true,
 ): {
   label: string | undefined;
   description: string | undefined;
   withAsterisk: boolean;
-} & Omit<ControlProps<S, P>, "schema" | "required">;
-export function controlProps<S, P>(
-  props: ControlProps<S, P>,
+} & Omit<ControlProps<SchemaType, P>, "schema" | "required">;
+
+export function controlProps<SchemaType extends ISchemaProperty, P>(
+  props: ControlProps<SchemaType, P>,
 ): {
   label: string | undefined;
   description: string | undefined;
-} & Omit<ControlProps<S, P>, "schema" | "required">;
-export function controlProps<S, P>(props: ControlProps<S, P>, input?: boolean) {
+} & Omit<ControlProps<SchemaType, P>, "schema" | "required">;
+
+export function controlProps<SchemaType extends ISchemaProperty, P>(
+  props: ControlProps<SchemaType, P>,
+  input?: boolean,
+) {
   const {
     schema: { title, description },
     required = false,
