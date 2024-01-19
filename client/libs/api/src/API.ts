@@ -1,4 +1,4 @@
-import {
+import axios, {
   AxiosInstance,
   AxiosRequestConfig,
   AxiosResponse,
@@ -6,7 +6,6 @@ import {
   CancelToken,
   RawAxiosResponseHeaders,
   isAxiosError,
-  create,
 } from "axios";
 import { HttpErrorCode, TokenMethod, authorizationKey } from "./consts";
 
@@ -42,7 +41,7 @@ export class API {
     protected readonly baseUrl: string,
     protected readonly config: AxiosRequestConfig = {},
   ) {
-    this.client = create({
+    this.client = axios.create({
       ...config,
       baseURL: baseUrl,
     });

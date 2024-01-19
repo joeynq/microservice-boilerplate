@@ -166,7 +166,7 @@ export class ClientDTO implements AdapterModel {
     | "private_key_jwt"
     | "tls_client_auth"
     | "self_signed_tls_client_auth"
-    | "none";
+    | "none" = "none";
 
   @Property()
   @MapValue("tosUri", { nullable: true })

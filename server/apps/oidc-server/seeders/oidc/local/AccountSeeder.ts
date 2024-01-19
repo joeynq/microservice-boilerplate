@@ -1,5 +1,10 @@
 import { Account, Client, Customer, Resource } from "@domain/oidc/entities";
-import { GrantType, ResponseType, Scope } from "@domain/oidc/value-objects";
+import {
+  ClientAuthMethod,
+  GrantType,
+  ResponseType,
+  Scope,
+} from "@domain/oidc/value-objects";
 import { EntityManager } from "@mikro-orm/core";
 import { Seeder } from "@mikro-orm/seeder";
 import { hash } from "argon2";
@@ -44,6 +49,7 @@ export class AccountSeeder extends Seeder {
         Scope.OfflineAccess,
       ],
       redirectUris: ["http://localhost:5173/auth/callback"],
+      tokenEndpointAuthMethod: ClientAuthMethod.None,
     });
 
     em.create(Account, {

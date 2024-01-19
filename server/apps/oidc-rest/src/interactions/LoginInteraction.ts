@@ -27,7 +27,7 @@ export class LoginInteraction implements InteractionMethods {
   @Inject() oidc: OidcProvider;
   @InjectService("ICustomerService") customerService: ICustomerService;
 
-  @ViteRemix("login")
+  @ViteRemix()
   async $prompt(@OidcCtx() oidcCtx: OidcCtx) {
     await oidcCtx.checkClientId();
 
@@ -45,10 +45,12 @@ export class LoginInteraction implements InteractionMethods {
       title: "Sign-in",
       flash: false,
       profileSchema: profileSchema?.schema,
+      prompt: "login",
     });
   }
 
-  @Post()
+  @Post("/login")
+  @ViteRemix()
   async submit(
     @BodyParams() payload: LoginPayload,
     @OidcCtx() oidcCtx: OidcCtx,

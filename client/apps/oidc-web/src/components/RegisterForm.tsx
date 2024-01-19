@@ -1,4 +1,5 @@
 import { Anchor, Button, Card, Text, Title } from "@mantine/core";
+import { useDocumentTitle } from "@mantine/hooks";
 import { RegisterPayload, RegisterPayloadSchema } from "@sdk/oidc";
 import { AutoForm, ajvResolver } from "@ui/auto-form";
 import { useForm } from "react-hook-form";
@@ -6,19 +7,26 @@ import { useForm } from "react-hook-form";
 export interface RegisterFormProps {
   onSwitchMode: () => void;
   schema: unknown;
+  uid: string;
 }
 
-export const RegisterForm = ({ onSwitchMode, schema }: RegisterFormProps) => {
+export const RegisterForm = ({
+  onSwitchMode,
+  schema,
+  uid,
+}: RegisterFormProps) => {
   const form = useForm<RegisterPayload>({
     resolver: ajvResolver(RegisterPayloadSchema),
   });
+
+  useDocumentTitle("Register");
 
   return (
     <>
       <Card
         withBorder
         component="form"
-        action=""
+        action={`/interaction/${uid}/register`}
         method="post"
         className="my-8"
         // onSubmit={handleSubmit((values) => login(values))}
@@ -31,7 +39,10 @@ export const RegisterForm = ({ onSwitchMode, schema }: RegisterFormProps) => {
           <AutoForm
             schema={{
               ...RegisterPayloadSchema,
-              profile: schema,
+              properties: {
+                ...RegisterPayloadSchema.properties,
+                profile: schema as never,
+              },
             }}
             form={form}
           />

@@ -18,6 +18,8 @@ export class OidcResourceService implements OidcResourceMethods {
     const dto = resourceToDto.map(resource);
     dto.audience = clientId;
 
+    console.log("getResourceServerInfo", dto);
+
     return dto;
   }
 }

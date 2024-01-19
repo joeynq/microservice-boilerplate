@@ -17,7 +17,7 @@ import {
   SingleCustomerDetails,
 } from "./data-contracts";
 
-export interface ApiRoutes {
+export interface AdminRoutes {
   "/customers/{customerId}": {
     get: {
       request: {

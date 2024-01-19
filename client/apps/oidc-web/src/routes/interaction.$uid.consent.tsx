@@ -9,6 +9,7 @@ import {
   Text,
   Title,
 } from "@mantine/core";
+import { useDocumentTitle } from "@mantine/hooks";
 import { LoaderFunction, json } from "@remix-run/node";
 import { useLoaderData } from "@remix-run/react";
 import { IconCheck } from "@tabler/icons-react";
@@ -53,17 +54,19 @@ export default function ConsentPage() {
   const ctx = useLoaderData<typeof loader>();
   const pageProps = ctx.pageProps as ConsentPrompt;
 
+  useDocumentTitle("Consent");
+
   return (
     <Center className="w-full h-screen bg-slate-50">
       <Container className="w-[480px]">
         <Title ta="center">
           <Image
-            className="w-40 inline-block"
+            className="inline-block w-40"
             src="https://upload.wikimedia.org/wikipedia/commons/c/c8/OpenID_logo.svg"
           />
         </Title>
         <Card withBorder className="my-8">
-          <Title className="text-center mt-4" order={2}>
+          <Title className="mt-4 text-center" order={2}>
             Permission Request
           </Title>
           <Card.Section className="p-8 space-y-4">
@@ -109,7 +112,7 @@ export default function ConsentPage() {
               </>
             )}
 
-            <form action="consent" method="POST">
+            <form action="confirm" method="POST">
               <Group grow>
                 <a href={pageProps.exitUrl}>
                   <Button variant="light" fullWidth>

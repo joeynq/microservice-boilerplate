@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": { "title": "Api documentation", "version": "1.0.0" },
   "paths": {
-    "/api/customers/{customer_id}": {
+    "/admin/customers/{customer_id}": {
       "get": {
         "responses": {
           "200": {
@@ -41,7 +41,7 @@
         "operationId": "customerDelete"
       }
     },
-    "/api/customers": {
+    "/admin/customers": {
       "get": {
         "responses": {
           "200": {
@@ -128,7 +128,7 @@
         "operationId": "customerCreate"
       }
     },
-    "/api/customers/{customer_id}/attributes/status": {
+    "/admin/customers/{customer_id}/attributes/status": {
       "put": {
         "responses": {
           "303": {

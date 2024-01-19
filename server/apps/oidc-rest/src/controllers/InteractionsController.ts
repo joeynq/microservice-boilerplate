@@ -9,15 +9,15 @@ import {
 
 @Name("Oidc")
 @Interactions({
-  path: "/interaction/:uid/:name",
+  path: "/interaction/:uid",
   children: [LoginInteraction, ConsentInteraction, AbortInteraction],
 })
 export class InteractionsController {
-  @Get("")
+  @Get("/:interaction?")
   async promptInteraction(
-    @PathParams("name") name: string | undefined,
+    @PathParams("interaction") interaction: string,
     @OidcCtx() oidcCtx: OidcCtx,
   ) {
-    return oidcCtx.runInteraction(name);
+    return oidcCtx.runInteraction(interaction);
   }
 }

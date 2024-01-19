@@ -37,11 +37,6 @@ export const useOidc = (
       connectionName,
       plugins: {
         extends: {
-          url: (provider, _, interaction) => {
-            return provider.path
-              .replace(/:uid/, interaction.uid)
-              .replace(/:name/, interaction.prompt.name);
-          },
           resourceService: options.resourceService,
         },
       },

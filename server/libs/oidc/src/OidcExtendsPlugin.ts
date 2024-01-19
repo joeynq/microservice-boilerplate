@@ -16,7 +16,7 @@ declare global {
   namespace TsED {
     interface OIDCPluginSettings {
       extends: {
-        url: (provider: any, ctx: any, interaction: any) => string;
+        url?: (provider: any, ctx: any, interaction: any) => string;
         mikroOrmContext?: string;
         resourceService?: Type<OidcResourceMethods>;
       };

@@ -9,6 +9,7 @@ import {
   TextInput,
   Title,
 } from "@mantine/core";
+import { useDocumentTitle } from "@mantine/hooks";
 import { LoginPayload, LoginPayloadSchema } from "@sdk/oidc";
 import { ajvResolver } from "@ui/auto-form";
 import { FormEventHandler, useCallback, useRef } from "react";
@@ -16,9 +17,10 @@ import { get, useForm } from "react-hook-form";
 
 export interface LoginFormProps {
   onSwitchMode: () => void;
+  uid: string;
 }
 
-export const LoginForm = ({ onSwitchMode }: LoginFormProps) => {
+export const LoginForm = ({ onSwitchMode, uid }: LoginFormProps) => {
   const {
     trigger,
     register,
@@ -26,6 +28,8 @@ export const LoginForm = ({ onSwitchMode }: LoginFormProps) => {
   } = useForm<LoginPayload>({
     resolver: ajvResolver(LoginPayloadSchema),
   });
+
+  useDocumentTitle("Login");
 
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -45,13 +49,14 @@ export const LoginForm = ({ onSwitchMode }: LoginFormProps) => {
       <Card
         withBorder
         component="form"
-        action=""
+        action={`/interaction/${uid}/login`}
         method="post"
         className="my-8"
         onSubmit={login}
         ref={formRef}
+        data-bitwarden-watching="1"
       >
-        <Title className="text-center mt-4" order={2}>
+        <Title className="mt-4 text-center" order={2}>
           Login to your account
         </Title>
         <Card.Section className="p-8">
@@ -76,7 +81,7 @@ export const LoginForm = ({ onSwitchMode }: LoginFormProps) => {
               Forgot password?
             </Anchor>
           </Group>
-          <Button fullWidth mt="xl" type="submit">
+          <Button fullWidth mt="xl" type="submit" variant="gradient">
             Sign in
           </Button>
         </Card.Section>

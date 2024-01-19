@@ -32,10 +32,11 @@ export class ConsentInteraction implements InteractionMethods {
       account,
       flash: false,
       exitUrl: client?.postLogoutRedirectUris?.[0],
+      prompt: "consent",
     });
   }
 
-  @Post("")
+  @Post("/confirm")
   async confirm(@OidcCtx() oidcCtx: OidcCtx, @Prompt() prompt: Prompt) {
     oidcCtx.checkInteractionName("consent");
 

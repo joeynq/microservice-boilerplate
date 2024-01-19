@@ -59,10 +59,10 @@ export const generateSchema = async (options: GenerateOptions) => {
           `${schemaPath}/${schemaName}.ts`,
           `export const ${schemaName} = ${JSON.stringify(
             {
-              ...opSchema.properties,
               type: "object",
               additionalProperties:
                 opSchema.properties?.additionalProperties || false,
+              properties: opSchema.properties,
             },
             null,
             2,
@@ -89,10 +89,10 @@ export const generateSchema = async (options: GenerateOptions) => {
           `${schemaPath}/${typeName}.ts`,
           `export const ${schemaName} = ${JSON.stringify(
             {
-              ...opSchema.query,
               type: "object",
               additionalProperties:
                 opSchema.query?.additionalProperties || false,
+              properties: opSchema.query,
             },
             null,
             2,
