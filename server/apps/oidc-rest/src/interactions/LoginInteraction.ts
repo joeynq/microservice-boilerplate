@@ -1,6 +1,6 @@
 import { ICustomerService } from "@domain/oidc/interfaces";
 import { InjectService } from "@module/infra";
-import { ViteRemix } from "@module/vite-remix";
+import { Vite } from "@module/vite";
 import { BodyParams, Inject, Post } from "@tsed/common";
 import { Env } from "@tsed/core";
 import { Constant } from "@tsed/di";
@@ -27,7 +27,7 @@ export class LoginInteraction implements InteractionMethods {
   @Inject() oidc: OidcProvider;
   @InjectService("ICustomerService") customerService: ICustomerService;
 
-  @ViteRemix()
+  @Vite()
   async $prompt(@OidcCtx() oidcCtx: OidcCtx) {
     await oidcCtx.checkClientId();
 
@@ -50,7 +50,7 @@ export class LoginInteraction implements InteractionMethods {
   }
 
   @Post("/login")
-  @ViteRemix()
+  @Vite()
   async submit(
     @BodyParams() payload: LoginPayload,
     @OidcCtx() oidcCtx: OidcCtx,

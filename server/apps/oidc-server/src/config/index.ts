@@ -6,7 +6,6 @@ import {
   useSwagger,
 } from "@module/infra/bootstrap";
 import { useOidc } from "@module/oidc";
-import { useVite } from "@module/vite-remix";
 import {
   CustomerController,
   InteractionsController,
@@ -15,6 +14,7 @@ import { OidcAdapter, OidcResourceService } from "@rest/oidc/services";
 import { readFileSync } from "fs";
 import { envs, isProduction } from "./envs";
 import { oidcDb } from "./mikro-orm";
+import { dirname } from "path";
 
 const pkg = JSON.parse(readFileSync("./package.json", { encoding: "utf8" }));
 
@@ -26,6 +26,9 @@ export const config: Partial<TsED.Configuration> = configure(
     exclude: ["**/*.spec.ts"],
     mount: {
       "/admin": [CustomerController],
+    },
+    vite: {
+      root: dirname(require.resolve("@web/oidc")),
     },
   },
   useRedis(
@@ -42,7 +45,6 @@ export const config: Partial<TsED.Configuration> = configure(
     path: "/docs",
     enabled: !isProduction,
   }),
-  useVite({ package: require.resolve("@web/oidc") }),
   useOidc({
     Adapter: OidcAdapter,
     controller: InteractionsController,

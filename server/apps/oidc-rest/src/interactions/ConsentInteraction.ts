@@ -1,4 +1,4 @@
-import { ViteRemix } from "@module/vite-remix";
+import { Vite } from "@module/vite";
 import { Inject, Post } from "@tsed/common";
 import {
   Interaction,
@@ -9,7 +9,6 @@ import {
   Prompt,
 } from "@tsed/oidc-provider";
 import { Name } from "@tsed/schema";
-
 @Interaction({
   name: "consent",
   requestable: true,
@@ -19,7 +18,7 @@ export class ConsentInteraction implements InteractionMethods {
   @Inject()
   oidc: OidcProvider;
 
-  @ViteRemix()
+  @Vite()
   async $prompt(
     @OidcCtx() oidcCtx: OidcCtx,
     @Params("client_id") clientId: string,

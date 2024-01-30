@@ -1,5 +1,6 @@
-import { ViteService } from "@module/vite-remix";
+import { ensure } from "@shared/utils";
 import { PlatformContext } from "@tsed/common";
+import { Type } from "@tsed/core";
 import {
   Constant,
   Inject,
@@ -9,8 +10,6 @@ import {
 } from "@tsed/di";
 import { INTERACTIONS, OidcSettings } from "@tsed/oidc-provider";
 import { OidcResourceMethods } from "./interfaces";
-import { ensure } from "@shared/utils";
-import { Type } from "@tsed/core";
 
 declare global {
   namespace TsED {
@@ -35,9 +34,6 @@ export class OidcExtendsPlugin {
   @Constant("oidc.plugins.extends.resourceService")
   protected resourceService?: Type<OidcResourceMethods>;
 
-  @Inject()
-  protected viteService: ViteService;
-
   @InjectContext()
   $ctx: PlatformContext;
 
@@ -49,14 +45,6 @@ export class OidcExtendsPlugin {
     if (!provider) {
       return config;
     }
-
-    config.renderError = async (ctx, out, error) => {
-      const html = await this.viteService.render("oidc-error.vite", {
-        $ctx: this.$ctx,
-        error,
-      });
-      ctx.body = html;
-    };
 
     if (this.url) {
       config.interactions = {

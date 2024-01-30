@@ -1,5 +1,6 @@
 import { Context, Middleware } from "@tsed/common";
 import { Inject } from "@tsed/di";
+
 import { ViteService } from "../services/ViteService";
 
 @Middleware()
@@ -10,6 +11,6 @@ export class ViteRendererMiddleware {
   async use(@Context() $ctx: Context) {
     const response = await this.viteService.render("*", { $ctx });
 
-    response && $ctx.response.body(response);
+    response && !$ctx.response.isDone() && $ctx.response.body(response);
   }
 }

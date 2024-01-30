@@ -1,4 +1,3 @@
-import { ViteRemix } from "@module/vite-remix";
 import { Inject } from "@tsed/common";
 import {
   Interaction,
@@ -7,6 +6,7 @@ import {
   OidcProvider,
 } from "@tsed/oidc-provider";
 import { Name } from "@tsed/schema";
+import { Vite } from "@module/vite";
 
 @Interaction({
   name: "abort",
@@ -16,7 +16,7 @@ export class AbortInteraction implements InteractionMethods {
   @Inject()
   oidc: OidcProvider;
 
-  @ViteRemix()
+  @Vite()
   $prompt(@OidcCtx() oidcCtx: OidcCtx) {
     return oidcCtx.interactionFinished(
       {

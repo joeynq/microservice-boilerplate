@@ -2,7 +2,8 @@ import { PlatformApplication } from "@tsed/common";
 import { Inject, Module } from "@tsed/di";
 import { PlatformRenderOptions, PlatformViews } from "@tsed/platform-views";
 import { ViteRendererMiddleware } from "./middlewares/ViteRendererMiddleware";
-import { VITE_SERVER, ViteService } from "./services";
+import { VITE_SERVER } from "./services/ViteServer";
+import { ViteService } from "./services/ViteService";
 
 @Module({
   imports: [],

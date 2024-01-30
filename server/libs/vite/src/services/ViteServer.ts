@@ -1,8 +1,8 @@
 import { Logger } from "@tsed/common";
 import { Env } from "@tsed/core";
 import { Configuration, registerProvider } from "@tsed/di";
-import sirv from "sirv";
-import { createServer, LogLevel, ViteDevServer } from "vite";
+// @ts-ignore
+import type { InlineConfig, ViteDevServer } from "vite";
 import { ViteConfig } from "../interfaces/ViteConfig";
 
 export const VITE_SERVER = Symbol.for("VITE_DEV_SERVER");
@@ -11,15 +11,18 @@ export type VITE_SERVER = ViteDevServer;
 registerProvider({
   provide: VITE_SERVER,
   deps: [Configuration, Logger],
-  useAsyncFactory(settings: Configuration, logger: Logger) {
-    const { statics: staticsOpts = {}, ...config } = settings.get<ViteConfig>(
-      "vite",
-      {},
-    );
+  async useAsyncFactory(settings: Configuration, logger: Logger) {
+    const {
+      // enableStream,
+      statics: staticsOpts = {},
+      ...config
+    } = settings.get<ViteConfig & InlineConfig>("vite", {});
     const level = settings.logger.level;
 
     if (settings.env !== Env.PROD) {
       logger.info("Start Vite Dev Server 🚀...");
+      // @ts-ignore
+      const { createServer } = await import("vite");
 
       return createServer({
         ...config,
@@ -28,11 +31,12 @@ registerProvider({
           middlewareMode: true,
         },
         appType: "custom",
-        logLevel: String(config.logLevel || level) as LogLevel,
+        logLevel: String(config.logLevel || level) as any,
       });
     }
 
     logger.info("Initialize statics vite application");
+    const { default: sirv } = await import("sirv");
 
     return Promise.resolve({
       middlewares: sirv(`${config.root || ""}/dist/client`, {
@@ -43,7 +47,7 @@ registerProvider({
     });
   },
   hooks: {
-    $onDestroy(viteDevServer: Partial<ViteDevServer>): Promise<unknown> | void {
+    $onDestroy(viteDevServer: Partial<ViteDevServer>): Promise<any> | void {
       return viteDevServer.close && viteDevServer.close();
     },
   },
