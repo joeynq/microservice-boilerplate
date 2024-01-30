@@ -1,9 +1,3 @@
-import { dirname, resolve } from "path";
-import { fileURLToPath } from "url";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
 export default {
   plugins: {
     "postcss-preset-mantine": {},
@@ -16,13 +10,7 @@ export default {
         "mantine-breakpoint-xl": "88em",
       },
     },
-    tailwindcss: {
-      content: [resolve(__dirname, "./src/**/*.{js,jsx,ts,tsx}")],
-      theme: {
-        extend: {},
-      },
-      plugins: [],
-    },
+    tailwindcss: {},
     autoprefixer: {},
   },
 };

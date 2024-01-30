@@ -1,19 +1,19 @@
 module.exports = {
-  rules: {
-    "react-refresh/only-export-components": "off",
-  },
-  reportUnusedDisableDirectives: true,
-  ignorePatterns: ["dist/*"],
-  env: { browser: true, es2020: true, node: true },
-  parserOptions: { ecmaVersion: "latest", sourceType: "module" },
-  settings: { react: { version: "detect" } },
-  plugins: ["react-refresh"],
+  root: true,
+  env: { browser: true, es2020: true },
   extends: [
-    "eslint:recommended",
-    "plugin:react/recommended",
-    "plugin:react/jsx-runtime",
-    "plugin:react-hooks/recommended",
-    "plugin:@typescript-eslint/recommended",
+    'eslint:recommended',
+    'plugin:@typescript-eslint/recommended',
+    'plugin:react-hooks/recommended',
   ],
-  parser: "@typescript-eslint/parser",
-};
+  ignorePatterns: ['dist', '.eslintrc.cjs'],
+  parser: '@typescript-eslint/parser',
+  plugins: ['react-refresh'],
+  rules: {
+    "@typescript-eslint/no-explicit-any": "off",
+    'react-refresh/only-export-components': [
+      'warn',
+      { allowConstantExport: true },
+    ],
+  },
+}

@@ -1,22 +1,25 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Center, Container, Title } from "@mantine/core";
-import { LoaderFunctionArgs, json } from "@remix-run/node";
-import { useLoaderData } from "@remix-run/react";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import Logo from "~/assets/Logo.svg?react";
-import ConsentForm from "~/components/ConsentForm";
-import { LoginForm } from "~/components/LoginForm";
-import { RegisterForm } from "~/components/RegisterForm";
+import Logo from "../assets/Logo.svg?react";
+import { LoginForm, RegisterForm } from "../components";
 
-export const loader = async ({ context }: LoaderFunctionArgs) => {
-  return json(context.pageProps as any);
-};
+export const Route = createFileRoute("/interaction/$uid")({
+  component: Interaction,
+  loader: ({ context }) => context,
+});
 
-export default function InteractionPage() {
-  const pageProps = useLoaderData<typeof loader>();
-  console.log(pageProps);
+export interface InteractionPageProps {
+  uid: string;
+  prompt?: "login" | "register" | "consent";
+  // profileSchema: any;
+}
+
+function Interaction() {
+  const pageProps = Route.useLoaderData<InteractionPageProps>();
+
   const {
-    profileSchema: schema,
+    // profileSchema: schema,
     uid,
     prompt: defaultPrompt = "login",
   } = pageProps;
@@ -24,24 +27,20 @@ export default function InteractionPage() {
     defaultPrompt,
   );
 
-  if (!uid) {
-    throw new Error("No UID provided");
-  }
-
   return (
     <Center className="w-full h-screen bg-slate-50">
       <Container className="w-[480px]">
         <Title ta="center">
           <Logo className="w-40" />
         </Title>
-        {prompt === "consent" && <ConsentForm {...pageProps} />}
+        {/* {prompt === "consent" && <ConsentForm {...props} />} */}
         {prompt === "login" && (
           <LoginForm uid={uid} onSwitchMode={() => setPrompt("register")} />
         )}
         {prompt === "register" && (
           <RegisterForm
             uid={uid}
-            schema={schema}
+            schema={{}}
             onSwitchMode={() => setPrompt("login")}
           />
         )}

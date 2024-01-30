@@ -34,7 +34,7 @@ const scopeDescriptions: Record<string, string> = {
   offline_access: "Allow offline access",
 };
 
-export default function ConsentForm(props: ConsentFormProps) {
+export function ConsentForm(props: ConsentFormProps) {
   useDocumentTitle("Consent");
 
   return (

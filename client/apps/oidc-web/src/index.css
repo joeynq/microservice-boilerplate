@@ -1,5 +1,8 @@
 @import "@mantine/core/styles.css";
 @import "https://rsms.me/inter/inter.css";
+
+@config "../tailwind.config.js";
+
 @tailwind components;
 @tailwind utilities;
 

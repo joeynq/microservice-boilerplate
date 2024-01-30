@@ -13,17 +13,17 @@
   },
   "peerDependencies": {
     "@shared/utils": "workspace:*",
-    "@ui/api": "workspace:^",
+    "@ui/api": "workspace:*",
     "ajv": "^8.12.0",
     "ajv-formats": "^2.1.1",
     "urlcat": "^3.1.0"
   },
   "devDependencies": {
-    "@shared/cli": "workspace:^",
+    "@shared/cli": "workspace:*",
     "@shared/tsconfig": "workspace:*",
     "@shared/utils": "workspace:*",
     "@types/node": "^20.10.8",
-    "@ui/api": "workspace:^",
+    "@ui/api": "workspace:*",
     "ajv": "^8.12.0",
     "ajv-formats": "^2.1.1",
     "tsconfig-paths": "^4.2.0",
