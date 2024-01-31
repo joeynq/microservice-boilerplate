@@ -19,6 +19,7 @@ import {
 } from "../autoform-controls";
 import { ControlProps, ControlsMapper } from "./types";
 import { array, boolean, file, integer, number, object, string } from "./utils";
+import { ReactNode } from "react";
 
 export const controls: ControlsMapper[] = [
   {
@@ -99,7 +100,7 @@ export const ControlMapper = {
   controls,
   render: <SchemaType extends ISchemaProperty, Props>(
     props: ControlProps<SchemaType, Props>,
-  ) => {
+  ): ReactNode => {
     const found = controls.find((control) => control.match(props.schema));
     if (!found) {
       return <TextControl {...(props as any)} />;

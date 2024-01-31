@@ -14,6 +14,7 @@
     "@remix-run/react": "^2.4.0",
     "@remix-run/serve": "^2.4.0",
     "@tabler/icons-react": "^2.44.0",
+    "@ui/auth": "workspace:*",
     "@ui/mantine": "workspace:*",
     "express": "^4.18.2",
     "isbot": "^3.7.1",
@@ -27,7 +28,7 @@
   "devDependencies": {
     "@remix-run/dev": "^2.4.0",
     "@types/node": "^20.4.10",
-    "@types/react": "^18.2.20",
+    "@types/react": "^18.2.43",
     "@types/react-dom": "^18.2.7",
     "autoprefixer": "^10.4.16",
     "cross-env": "^7.0.3",

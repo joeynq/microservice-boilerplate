@@ -1,0 +1,38 @@
+{
+  "name": "@ui/form-utils",
+  "version": "0.0.0",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "license": "MIT",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "echo 'no build'",
+    "lint": "prettier --check **/*.{js,jsx,ts,tsx,json,css,scss,md}"
+  },
+  "dependencies": {
+    "json-schema-to-ts": "^3.0.0"
+  },
+  "peerDependencies": {
+    "@hookform/resolvers": "^3.3.3",
+    "@shared/json-schema": "workspace:*",
+    "@shared/utils": "workspace:*",
+    "ajv": "^8.12.0",
+    "ajv-errors": "^3.0.0",
+    "ajv-formats": "^2.1.1",
+    "react": "18.2.0",
+    "react-hook-form": "^7.49.2"
+  },
+  "devDependencies": {
+    "@hookform/resolvers": "^3.3.3",
+    "@shared/json-schema": "workspace:*",
+    "@shared/tsconfig": "workspace:*",
+    "@shared/utils": "workspace:*",
+    "@tabler/icons-react": "^2.44.0",
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "18.2.8",
+    "ajv": "^8.12.0",
+    "ajv-errors": "^3.0.0",
+    "ajv-formats": "^2.1.1",
+    "react-hook-form": "^7.49.2"
+  }
+}

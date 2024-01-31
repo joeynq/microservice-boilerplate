@@ -21,6 +21,7 @@
     "@tanstack/react-router": "^1.14.6",
     "@tanstack/react-router-server": "^1.14.6",
     "@tanstack/router-devtools": "^1.14.6",
+    "@ui/form-utils": "workspace:*",
     "@ui/auto-form": "workspace:*",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",

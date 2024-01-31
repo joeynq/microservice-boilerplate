@@ -16,5 +16,5 @@ export interface ControlsMapper {
   match: <SchemaType extends ISchemaProperty>(schema: SchemaType) => boolean;
   component: <SchemaType extends ISchemaProperty, Props>(
     props: ControlProps<SchemaType, Props>,
-  ) => ReactNode;
+  ) => ReactNode | ReactNode[];
 }

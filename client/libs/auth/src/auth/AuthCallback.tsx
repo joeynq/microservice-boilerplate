@@ -1,6 +1,6 @@
-import { useIsomorphicEffect } from "@mantine/hooks";
 import { useAuth } from "react-oidc-context";
 import { useLoginRedirect } from "./store";
+import { useIsomorphicEffect } from "./useIsomorphicEffect";
 
 export interface AuthCallbackProps {
   redirect?: (url: string) => void;

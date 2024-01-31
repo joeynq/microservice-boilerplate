@@ -2,18 +2,17 @@ import { Center, Container, Title } from "@mantine/core";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import Logo from "../assets/Logo.svg?react";
-import { LoginForm, RegisterForm } from "../components";
+import {
+  ConsentForm,
+  InteractionPageProps,
+  LoginForm,
+  RegisterForm,
+} from "../components";
 
 export const Route = createFileRoute("/interaction/$uid")({
   component: Interaction,
   loader: ({ context }) => context,
 });
-
-export interface InteractionPageProps {
-  uid: string;
-  prompt?: "login" | "register" | "consent";
-  // profileSchema: any;
-}
 
 function Interaction() {
   const pageProps = Route.useLoaderData<InteractionPageProps>();
@@ -22,6 +21,7 @@ function Interaction() {
     // profileSchema: schema,
     uid,
     prompt: defaultPrompt = "login",
+    profileSchema,
   } = pageProps;
   const [prompt, setPrompt] = useState<"login" | "register" | "consent">(
     defaultPrompt,
@@ -33,14 +33,14 @@ function Interaction() {
         <Title ta="center">
           <Logo className="w-40" />
         </Title>
-        {/* {prompt === "consent" && <ConsentForm {...props} />} */}
+        {prompt === "consent" && <ConsentForm {...pageProps} />}
         {prompt === "login" && (
           <LoginForm uid={uid} onSwitchMode={() => setPrompt("register")} />
         )}
         {prompt === "register" && (
           <RegisterForm
             uid={uid}
-            schema={{}}
+            schema={profileSchema}
             onSwitchMode={() => setPrompt("login")}
           />
         )}

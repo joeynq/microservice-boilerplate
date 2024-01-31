@@ -6,6 +6,7 @@ import { forwardRef } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { ControlProps } from "../autoform/types";
 import { controlProps } from "../autoform/utils";
+import { useFormError } from "@ui/form-utils";
 
 export interface FileControlProps
   extends ControlProps<
@@ -18,10 +19,9 @@ export interface FileControlProps
 export const FileControl = forwardRef<HTMLDivElement, FileControlProps>(
   (props: FileControlProps, ref) => {
     const { onChange, description, ...other } = controlProps(props);
-    const {
-      control,
-      formState: { errors },
-    } = useFormContext();
+    const { control, formState } = useFormContext();
+    const getError = useFormError(formState);
+
     const handleDrop = async (files: FileWithPath[]) => {
       if (files.length > 0) {
         onChange?.(await files[0]?.arrayBuffer());

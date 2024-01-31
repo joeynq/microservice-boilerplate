@@ -3,11 +3,12 @@ import { IStringSchemaProperty } from "@shared/json-schema";
 import { get, useFormContext } from "react-hook-form";
 import { ControlProps } from "../autoform/types";
 import { controlProps } from "../autoform/utils";
+import { ReactNode } from "react";
 
 export interface TextControlProps
   extends ControlProps<IStringSchemaProperty, TextInputProps> {}
 
-export const TextControl = (props: TextControlProps) => {
+export const TextControl = (props: TextControlProps): ReactNode => {
   const {
     register,
     formState: { errors },

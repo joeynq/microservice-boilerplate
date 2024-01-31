@@ -1,7 +1,7 @@
-import { useIsomorphicEffect } from "@mantine/hooks";
 import { PropsWithChildren, useState } from "react";
 import { hasAuthParams, useAuth } from "react-oidc-context";
 import { useLoginRedirect } from "./store";
+import { useIsomorphicEffect } from "./useIsomorphicEffect";
 
 export interface ProtectedRouteProps {
   authenticating?: React.ReactNode;

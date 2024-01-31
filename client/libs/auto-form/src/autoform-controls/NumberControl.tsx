@@ -1,7 +1,8 @@
 import { NumberInput, NumberInputProps } from "@mantine/core";
 import { INumberSchemaProperty } from "@shared/json-schema";
+import { useFormError } from "@ui/form-utils";
 import { forwardRef } from "react";
-import { Controller, get, useFormContext } from "react-hook-form";
+import { Controller, useFormContext } from "react-hook-form";
 import { ControlProps } from "../autoform/types";
 import { controlProps } from "../autoform/utils";
 
@@ -10,10 +11,9 @@ export interface NumberControlProps
 
 export const NumberControl = forwardRef<HTMLInputElement, NumberControlProps>(
   (props: NumberControlProps, ref) => {
-    const {
-      control,
-      formState: { errors },
-    } = useFormContext();
+    const { control, formState } = useFormContext();
+    const getError = useFormError(formState);
+
     return (
       <Controller
         control={control}
@@ -23,7 +23,7 @@ export const NumberControl = forwardRef<HTMLInputElement, NumberControlProps>(
             {...controlProps(props, true)}
             {...field}
             ref={ref}
-            error={get(errors, `${name}.message`)}
+            error={props.name && getError(props.name)}
           />
         )}
       />

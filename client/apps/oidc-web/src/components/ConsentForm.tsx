@@ -1,29 +1,7 @@
 import { Button, Card, Group, List, Text, Title } from "@mantine/core";
 import { useDocumentTitle } from "@mantine/hooks";
 import { IconCheck } from "@tabler/icons-react";
-
-type ConsentFormProps = {
-  account: {
-    accountId: string;
-  };
-  client: {
-    clientId: string;
-    clientName: string;
-    logoUri?: string;
-  };
-  details: {
-    missingOIDCScope?: string[];
-    missingResourceScopes?: Record<string, string[]>;
-    missingOIDClaims?: string[];
-  };
-  title?: string;
-  exitUrl?: string;
-  dbg: {
-    params: string;
-    prompt: string;
-  };
-  uid: string;
-};
+import { InteractionPageProps } from "./types";
 
 const scopeDescriptions: Record<string, string> = {
   openid: "Access to your identity",
@@ -34,7 +12,7 @@ const scopeDescriptions: Record<string, string> = {
   offline_access: "Allow offline access",
 };
 
-export function ConsentForm(props: ConsentFormProps) {
+export function ConsentForm(props: InteractionPageProps) {
   useDocumentTitle("Consent");
 
   return (

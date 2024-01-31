@@ -1,5 +1,5 @@
 import { Outlet, useLocation } from "@remix-run/react";
-import { ProtectedRoute } from "@ui/mantine";
+import { ProtectedRoute } from "@ui/auth";
 import { DashboardLayout } from "./DashboardLayout";
 
 export default function Layout() {

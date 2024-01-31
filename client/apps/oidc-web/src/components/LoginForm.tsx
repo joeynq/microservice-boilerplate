@@ -2,7 +2,6 @@ import {
   Anchor,
   Button,
   Card,
-  Checkbox,
   Group,
   PasswordInput,
   Text,
@@ -11,9 +10,9 @@ import {
 } from "@mantine/core";
 import { useDocumentTitle } from "@mantine/hooks";
 import { LoginPayload, LoginPayloadSchema } from "@sdk/oidc";
-import { ajvResolver } from "@ui/auto-form";
+import { ajvResolver, useFormError } from "@ui/form-utils";
 import { FormEventHandler, useCallback, useRef } from "react";
-import { get, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 
 export interface LoginFormProps {
   onSwitchMode: () => void;
@@ -21,13 +20,11 @@ export interface LoginFormProps {
 }
 
 export const LoginForm = ({ onSwitchMode, uid }: LoginFormProps) => {
-  const {
-    trigger,
-    register,
-    formState: { errors },
-  } = useForm<LoginPayload>({
+  const { trigger, register, formState } = useForm<LoginPayload>({
     resolver: ajvResolver(LoginPayloadSchema),
   });
+
+  const getError = useFormError<LoginPayload>(formState);
 
   useDocumentTitle("Login");
 
@@ -64,8 +61,8 @@ export const LoginForm = ({ onSwitchMode, uid }: LoginFormProps) => {
             label="Email"
             placeholder="you@mantine.dev"
             required
+            error={getError("email")}
             {...register("email")}
-            error={get(errors, "email.message")}
           />
           <PasswordInput
             label="Password"
@@ -73,10 +70,9 @@ export const LoginForm = ({ onSwitchMode, uid }: LoginFormProps) => {
             required
             mt="md"
             {...register("password")}
-            error={get(errors, "password.message")}
+            error={getError("password")}
           />
           <Group justify="space-between" mt="lg">
-            <Checkbox label="Remember me" />
             <Anchor component="button" size="sm">
               Forgot password?
             </Anchor>
