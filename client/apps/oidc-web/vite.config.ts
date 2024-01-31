@@ -4,7 +4,11 @@ import svgr from "vite-plugin-svgr";
 import { TanStackRouterVite } from "@tanstack/router-vite-plugin";
 
 export default defineConfig({
-  plugins: [react(), svgr(), TanStackRouterVite({
-    routesDirectory: __dirname + "/src/routes",
-  })],
+  plugins: [
+    react(),
+    svgr(),
+    TanStackRouterVite({
+      routesDirectory: __dirname + "/src/routes",
+    }),
+  ],
 });

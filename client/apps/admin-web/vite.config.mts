@@ -1,9 +1,8 @@
-import { unstable_vitePlugin as remix } from "@remix-run/dev";
-import { installGlobals } from "@remix-run/node";
+import { TanStackRouterVite } from "@tanstack/router-vite-plugin";
+import react from "@vitejs/plugin-react-swc";
 import { resolve } from "path";
 import { UserConfig } from "vite";
-
-installGlobals();
+import svgr from "vite-plugin-svgr";
 
 const config: UserConfig = {
   resolve: {
@@ -16,9 +15,11 @@ const config: UserConfig = {
     global: "window",
   },
   plugins: [
-    remix({
-      appDirectory: "src",
-      publicPath: "public",
+    react(),
+    svgr(),
+    TanStackRouterVite({
+      routesDirectory: __dirname + "/src/routes",
+      quoteStyle: "double",
     }),
   ],
 };

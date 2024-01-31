@@ -1,5 +1,5 @@
 import { Avatar, Burger, Group, Image } from "@mantine/core";
-import Logo from "./Logo.svg";
+import Logo from "~/assets/Logo.svg?react";
 
 export interface HeaderProps {
   opened: boolean;
