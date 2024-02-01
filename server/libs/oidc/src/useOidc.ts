@@ -40,6 +40,7 @@ export const useOidc = (
           resourceService: options.resourceService,
         },
       },
+      extraParams: ["view"],
       conformIdTokenClaims: false,
       pkce: {
         methods: ["S256"],

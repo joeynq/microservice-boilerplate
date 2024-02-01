@@ -356,6 +356,10 @@ importers:
         version: 5.3.3
 
   client/libs/auth:
+    dependencies:
+      react:
+        specifier: ^18.2.0
+        version: 18.2.0
     devDependencies:
       '@shared/tsconfig':
         specifier: workspace:*

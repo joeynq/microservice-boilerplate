@@ -44,6 +44,7 @@ export class LoginInteraction implements InteractionMethods {
     return oidcCtx.interactionPrompt({
       title: "Register",
       flash: false,
+      view: oidcCtx.params["view"],
       profileSchema: profileSchema?.schema,
     });
   }

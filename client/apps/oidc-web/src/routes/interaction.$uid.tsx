@@ -19,12 +19,13 @@ function Interaction() {
 
   const {
     // profileSchema: schema,
+    view,
     uid,
     prompt: defaultPrompt = "login",
     profileSchema,
   } = pageProps;
   const [prompt, setPrompt] = useState<"login" | "create" | "consent">(
-    defaultPrompt,
+    view || defaultPrompt,
   );
 
   return (

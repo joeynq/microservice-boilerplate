@@ -17,6 +17,7 @@ export interface InteractionPageProps {
   };
   title?: string;
   exitUrl?: string;
+  view?: "login" | "create"
   dbg: {
     params: string;
     prompt: string;

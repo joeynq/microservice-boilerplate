@@ -30,7 +30,9 @@ export const ProtectedRoute = ({
     ) {
       setLoginRedirect(successRedirect);
       setHasTriedSignin(true);
-      auth.signinRedirect();
+      auth.signinRedirect({
+        extraQueryParams: { view: "create" }
+      });
     }
   }, [auth, hasTriedSignin]);
 
