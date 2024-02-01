@@ -23,7 +23,7 @@ function Interaction() {
     prompt: defaultPrompt = "login",
     profileSchema,
   } = pageProps;
-  const [prompt, setPrompt] = useState<"login" | "register" | "consent">(
+  const [prompt, setPrompt] = useState<"login" | "create" | "consent">(
     defaultPrompt,
   );
 
@@ -35,9 +35,9 @@ function Interaction() {
         </Title>
         {prompt === "consent" && <ConsentForm {...pageProps} />}
         {prompt === "login" && (
-          <LoginForm uid={uid} onSwitchMode={() => setPrompt("register")} />
+          <LoginForm uid={uid} onSwitchMode={() => setPrompt("create")} />
         )}
-        {prompt === "register" && (
+        {prompt === "create" && (
           <RegisterForm
             uid={uid}
             schema={profileSchema}

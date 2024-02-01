@@ -11,7 +11,7 @@ import {
   OidcProvider,
 } from "@tsed/oidc-provider";
 import { Name } from "@tsed/schema";
-import { LoginPayload, RegisterPayload } from "../dto/payloads";
+import { LoginPayload } from "../dto/payloads";
 import { OidcAccountService } from "../services";
 
 @Interaction({
@@ -31,20 +31,9 @@ export class LoginInteraction implements InteractionMethods {
   async $prompt(@OidcCtx() oidcCtx: OidcCtx) {
     await oidcCtx.checkClientId();
 
-    const customer = await this.customerService.getByClientId(
-      oidcCtx.params["client_id"],
-    );
-
-    await customer?.settings.init();
-
-    const profileSchema = customer?.settings.find(
-      (setting) => setting.name === "profile",
-    );
-
     return oidcCtx.interactionPrompt({
       title: "Sign-in",
       flash: false,
-      profileSchema: profileSchema?.schema,
       prompt: "login",
     });
   }
@@ -82,11 +71,5 @@ export class LoginInteraction implements InteractionMethods {
         mergeWithLastSubmission: true,
       },
     );
-  }
-
-  @Post("/register")
-  async register(@BodyParams() payload: RegisterPayload) {
-    console.log(payload);
-    throw new Error("Not implemented");
   }
 }

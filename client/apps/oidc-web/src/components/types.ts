@@ -1,6 +1,6 @@
 export interface InteractionPageProps {
   uid: string;
-  prompt?: "login" | "register" | "consent";
+  prompt?: "login" | "create" | "consent";
   profileSchema: any;
   account: {
     accountId: string;

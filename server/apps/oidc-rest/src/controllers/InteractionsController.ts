@@ -4,13 +4,19 @@ import { Name } from "@tsed/schema";
 import {
   AbortInteraction,
   ConsentInteraction,
+  CreateInteraction,
   LoginInteraction,
 } from "../interactions";
 
 @Name("Oidc")
 @Interactions({
   path: "/interaction/:uid",
-  children: [LoginInteraction, ConsentInteraction, AbortInteraction],
+  children: [
+    CreateInteraction,
+    LoginInteraction,
+    ConsentInteraction,
+    AbortInteraction,
+  ],
 })
 export class InteractionsController {
   @Get("/:interaction?")

@@ -3,3 +3,8 @@ export interface PromptDetail {
   reasons: string[];
   details: Record<string, unknown>;
 }
+
+export const NeedPrompt = {
+  NO_NEED_TO_PROMPT: false,
+  REQUEST_PROMPT: true,
+};
