@@ -26,7 +26,7 @@ export class CustomerController
     ResourceCRUD<CustomerDTO, "Read" | "Create" | "Delete">,
     ResourceAttrUpdate<CustomerDTO, "status">
 {
-  @InjectService("ICustomerService")
+  @InjectService(ICustomerService)
   service: ICustomerService;
 
   @Read(CustomerDTO)

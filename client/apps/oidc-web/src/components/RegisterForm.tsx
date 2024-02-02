@@ -8,11 +8,12 @@ import {
   Title,
 } from "@mantine/core";
 import { useDocumentTitle } from "@mantine/hooks";
-import { RegisterPayload, RegisterPayloadSchema } from "@sdk/oidc";
+import { InteractionService, RegisterPayload, RegisterPayloadSchema } from "@sdk/oidc";
 import { AutoForm } from "@ui/auto-form";
 import { ajvResolver, useFormError } from "@ui/form-utils";
 import { FormEventHandler, useCallback, useRef } from "react";
 import { useForm } from "react-hook-form";
+import { interactionApi } from "../api/interactionApi";
 
 export interface RegisterFormProps {
   onSwitchMode: () => void;
@@ -28,7 +29,7 @@ export const RegisterForm = ({
   const form = useForm<RegisterPayload>({
     resolver: ajvResolver(RegisterPayloadSchema),
   });
-  const { register, trigger } = form;
+  const { register, trigger, getValues } = form;
   const getError = useFormError(form.formState);
 
   useDocumentTitle("Register");
@@ -39,12 +40,16 @@ export const RegisterForm = ({
     async (e) => {
       e.preventDefault();
       const isValid = await trigger();
+
+      console.log(isValid, form.getValues())
       if (isValid) {
-        formRef.current?.submit();
+        interactionApi.register(uid, getValues())
       }
     },
     [trigger],
   );
+
+  // console.log("form", form)
 
   return (
     <>
@@ -74,7 +79,7 @@ export const RegisterForm = ({
             error={getError("password")}
             {...register("password")}
           />
-          <AutoForm schema={schema} form={form} />
+          <AutoForm schema={schema} form={form} name="profile" />
           <Button fullWidth mt="xl" type="submit">
             Create account
           </Button>

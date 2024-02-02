@@ -1,4 +1,4 @@
-import { OidcException } from ".";
+import { OidcException } from "./OidcException";
 
 export class InvalidProfileProperty extends OidcException {
   errCode = "invalid_profile_property";

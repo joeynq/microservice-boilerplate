@@ -7,7 +7,7 @@ import { resourceToDto } from "../mapper/resource";
 
 @Injectable({ provide: OidcResourceMethods })
 export class OidcResourceService implements OidcResourceMethods {
-  @InjectService("IResourceService")
+  @InjectService(IResourceService)
   protected resourceService: IResourceService;
 
   async getResourceServerInfo(resourceIndicator: string, clientId: string) {

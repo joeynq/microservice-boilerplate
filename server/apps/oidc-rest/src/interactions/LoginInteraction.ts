@@ -10,9 +10,10 @@ import {
   OidcCtx,
   OidcProvider,
 } from "@tsed/oidc-provider";
-import { Name } from "@tsed/schema";
+import { Name, Returns } from "@tsed/schema";
 import { LoginPayload, RegisterPayload } from "../dto/payloads";
 import { OidcAccountService } from "../services";
+import { AccountDTO } from "../dto/models";
 
 @Interaction({
   name: "login",
@@ -25,7 +26,7 @@ export class LoginInteraction implements InteractionMethods {
 
   @Inject() accounts: OidcAccountService;
   @Inject() oidc: OidcProvider;
-  @InjectService("ICustomerService") customerService: ICustomerService;
+  @InjectService(ICustomerService) customerService: ICustomerService;
 
   @Vite()
   async $prompt(@OidcCtx() oidcCtx: OidcCtx) {
@@ -86,12 +87,26 @@ export class LoginInteraction implements InteractionMethods {
   }
 
   @Post("/register")
-  @Vite()
+  @Returns(201, AccountDTO)
   async register(
     @BodyParams() payload: RegisterPayload,
     @OidcCtx() oidcCtx: OidcCtx,
   ) {
     oidcCtx.checkInteractionName("login");
-    throw new Error("Not implemented");
+    oidcCtx.checkClientId()
+
+    const clientId = <string>oidcCtx.params["client_id"]
+    const account = await this.accounts.create(payload.email, payload.password, clientId, payload.profile)
+    const query = this.accounts.buildAuthUrl({
+      clientId,
+      hint: payload.email,
+      prompt: "login",
+      view: "email_verification",
+      scope: oidcCtx.params["scope"],
+      redirectUri: oidcCtx.params["redirect_uri"]
+    })
+
+    console.log("query", query)
+    return account
   }
 }

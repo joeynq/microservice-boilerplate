@@ -79,7 +79,7 @@ export const controls: ControlsMapper[] = [
   {
     match: string(),
     component: (props: ControlProps<IStringSchemaProperty, any>) => (
-      <TextControl {...props} type="password" />
+      <TextControl {...props} />
     ),
   },
   {

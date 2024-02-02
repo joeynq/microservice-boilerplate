@@ -11,7 +11,7 @@ export const useDomain = (
 ): Partial<TsED.Configuration> => {
   options.domains.forEach((domain) => {
     domain.services?.forEach((Service) => {
-      const serviceName = `I${Service.name}`;
+      const serviceName = `I${Service.name}` as const;
       $log.info(`Registering service ${serviceName}`, Service);
       Injectable({ provide: serviceName })(Service);
     });

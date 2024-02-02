@@ -66,14 +66,12 @@ export const ajvResolver: Resolver =
   (schema, schemaOptions, resolverOptions = {}) =>
   async (values, _, options) => {
     const ajv = new Ajv(
-      Object.assign(
-        {},
-        {
-          allErrors: true,
-          validateSchema: true,
-        },
-        schemaOptions,
-      ),
+      {
+        allErrors: true,
+        validateSchema: true,
+        removeAdditional: "failing",
+        ...(schemaOptions || {})
+      },
     );
 
     ajvErrors(ajv);

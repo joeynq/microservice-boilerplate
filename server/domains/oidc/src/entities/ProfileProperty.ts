@@ -9,6 +9,9 @@ export class ProfileProperty extends Thing {
   customerSetting: Ref<CustomerSetting>;
 
   @Property()
+  name: string;
+
+  @Property()
   ref: string;
 
   @Property()

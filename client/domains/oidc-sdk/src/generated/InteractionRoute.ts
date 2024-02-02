@@ -12,23 +12,36 @@
 import { LoginPayload, RegisterPayload } from "./data-contracts";
 
 export interface InteractionRoutes {
-  "/{uid}/{name}": {
+  "/{uid}": {
     get: {
       request: {
         path: {
           uid: string;
-          name: object;
         };
       };
       responses: {
         "200": void;
       };
     };
+  };
+  "/{uid}/{interaction}": {
+    get: {
+      request: {
+        path: {
+          uid: string;
+          interaction: string;
+        };
+      };
+      responses: {
+        "200": void;
+      };
+    };
+  };
+  "/{uid}/login": {
     post: {
       request: {
         path: {
           uid: string;
-          name: string;
         };
         body?: LoginPayload;
       };
@@ -37,14 +50,25 @@ export interface InteractionRoutes {
       };
     };
   };
-  "/{uid}/{name}/register": {
+  "/{uid}/register": {
     post: {
       request: {
         path: {
           uid: string;
-          name: string;
         };
         body?: RegisterPayload;
+      };
+      responses: {
+        "200": void;
+      };
+    };
+  };
+  "/{uid}/confirm": {
+    post: {
+      request: {
+        path: {
+          uid: string;
+        };
       };
       responses: {
         "200": void;

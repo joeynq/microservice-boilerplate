@@ -1,6 +1,6 @@
 import { IService } from "@domain/shared";
-import { Account } from "../entities";
-import { Loaded } from "@mikro-orm/core";
+import { Account, ProfileProperty } from "../entities";
+import { Loaded, RequiredEntityData } from "@mikro-orm/core";
 
 export interface IAccountService extends IService<Account> {
   getByEmail(email: string): Promise<Loaded<Account> | null>;
@@ -8,7 +8,7 @@ export interface IAccountService extends IService<Account> {
     email: string,
     hashedPassword: string,
     customerId: string,
-    // profile?: RequiredEntityData<Profile>,
+    profile?: Record<string, any>,
   ): Promise<Loaded<Account> | undefined>;
 }
 

@@ -48,7 +48,7 @@ export const useOidc = (
         methods: ["S256"],
         required: (ctx, client) => {
           return (
-            client.clientAuthMethod !== "client_secret_basic" ||
+            client.clientAuthMethod !== "client_secret_basic" &&
             !ctx.oidc.params?.login_hint
           );
         },

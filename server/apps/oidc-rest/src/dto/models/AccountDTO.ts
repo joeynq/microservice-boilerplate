@@ -47,7 +47,7 @@ export class AccountDTO implements AdapterModel {
   @Property()
   @MapValue((source) =>
     source.profile?.reduce(
-      (acc, item) => ({ ...acc, [item.ref]: item.value }),
+      (acc, item) => ({ ...acc, [item.name]: item.value }),
       {},
     ),
   )

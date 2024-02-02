@@ -222,6 +222,9 @@ importers:
       '@tanstack/router-devtools':
         specifier: ^1.14.6
         version: 1.14.6(react-dom@18.2.0)(react@18.2.0)
+      '@ui/api':
+        specifier: workspace:*
+        version: link:../../libs/api
       '@ui/auto-form':
         specifier: workspace:*
         version: link:../../libs/auto-form

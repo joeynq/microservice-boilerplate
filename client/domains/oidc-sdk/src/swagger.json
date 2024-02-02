@@ -158,7 +158,22 @@
         "operationId": "customerUpdateStatus"
       }
     },
-    "/interaction/{uid}/{name}": {
+    "/interaction/{uid}": {
+      "get": {
+        "responses": { "200": { "description": "Success" } },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "tags": ["Oidc"],
+        "operationId": "oidcPromptInteraction"
+      }
+    },
+    "/interaction/{uid}/{interaction}": {
       "get": {
         "responses": { "200": { "description": "Success" } },
         "parameters": [
@@ -170,26 +185,22 @@
           },
           {
             "in": "path",
-            "name": "name",
+            "name": "interaction",
             "required": true,
-            "schema": { "type": "object" }
+            "schema": { "type": "string" }
           }
         ],
         "tags": ["Oidc"],
-        "operationId": "oidcPromptInteraction"
-      },
+        "operationId": "oidcPromptInteractionByUidInteraction"
+      }
+    },
+    "/interaction/{uid}/login": {
       "post": {
         "responses": { "200": { "description": "Success" } },
         "parameters": [
           {
             "in": "path",
             "name": "uid",
-            "required": true,
-            "schema": { "type": "string" }
-          },
-          {
-            "in": "path",
-            "name": "name",
             "required": true,
             "schema": { "type": "string" }
           }
@@ -203,22 +214,16 @@
           }
         },
         "tags": ["Oidc"],
-        "operationId": "oidcConfirm"
+        "operationId": "oidcSubmit"
       }
     },
-    "/interaction/{uid}/{name}/register": {
+    "/interaction/{uid}/register": {
       "post": {
         "responses": { "200": { "description": "Success" } },
         "parameters": [
           {
             "in": "path",
             "name": "uid",
-            "required": true,
-            "schema": { "type": "string" }
-          },
-          {
-            "in": "path",
-            "name": "name",
             "required": true,
             "schema": { "type": "string" }
           }
@@ -233,6 +238,21 @@
         },
         "tags": ["Oidc"],
         "operationId": "oidcRegister"
+      }
+    },
+    "/interaction/{uid}/confirm": {
+      "post": {
+        "responses": { "200": { "description": "Success" } },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "tags": ["Oidc"],
+        "operationId": "oidcConfirm"
       }
     }
   },
