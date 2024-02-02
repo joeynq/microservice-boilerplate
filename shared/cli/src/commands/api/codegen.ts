@@ -2,7 +2,6 @@ import { ensure } from "@shared/utils";
 import { Barrelsby } from "barrelsby/bin";
 import { Command } from "commander";
 import path from "node:path";
-import * as prettier from "prettier";
 import { generateSchema, generateService } from "../../lib/codegen";
 
 export interface CodeGenOptions {

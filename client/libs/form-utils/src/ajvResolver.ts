@@ -65,14 +65,12 @@ type Resolver = (
 export const ajvResolver: Resolver =
   (schema, schemaOptions, resolverOptions = {}) =>
   async (values, _, options) => {
-    const ajv = new Ajv(
-      {
-        allErrors: true,
-        validateSchema: true,
-        removeAdditional: "failing",
-        ...(schemaOptions || {})
-      },
-    );
+    const ajv = new Ajv({
+      allErrors: true,
+      validateSchema: true,
+      removeAdditional: "failing",
+      ...(schemaOptions || {}),
+    });
 
     ajvErrors(ajv);
     addFormats(ajv);

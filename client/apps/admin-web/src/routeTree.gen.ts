@@ -2,44 +2,44 @@
 
 // Import Routes
 
-import { Route as rootRoute } from "./routes/__root"
-import { Route as LayoutImport } from "./routes/_layout"
-import { Route as LayoutIndexImport } from "./routes/_layout/index"
-import { Route as AuthCallbackImport } from "./routes/auth/callback"
+import { Route as rootRoute } from "./routes/__root";
+import { Route as LayoutImport } from "./routes/_layout";
+import { Route as LayoutIndexImport } from "./routes/_layout/index";
+import { Route as AuthCallbackImport } from "./routes/auth/callback";
 
 // Create/Update Routes
 
 const LayoutRoute = LayoutImport.update({
   id: "/_layout",
   getParentRoute: () => rootRoute,
-} as any)
+} as any);
 
 const LayoutIndexRoute = LayoutIndexImport.update({
   path: "/",
   getParentRoute: () => LayoutRoute,
-} as any)
+} as any);
 
 const AuthCallbackRoute = AuthCallbackImport.update({
   path: "/auth/callback",
   getParentRoute: () => rootRoute,
-} as any)
+} as any);
 
 // Populate the FileRoutesByPath interface
 
 declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
     "/_layout": {
-      preLoaderRoute: typeof LayoutImport
-      parentRoute: typeof rootRoute
-    }
+      preLoaderRoute: typeof LayoutImport;
+      parentRoute: typeof rootRoute;
+    };
     "/auth/callback": {
-      preLoaderRoute: typeof AuthCallbackImport
-      parentRoute: typeof rootRoute
-    }
+      preLoaderRoute: typeof AuthCallbackImport;
+      parentRoute: typeof rootRoute;
+    };
     "/_layout/": {
-      preLoaderRoute: typeof LayoutIndexImport
-      parentRoute: typeof LayoutImport
-    }
+      preLoaderRoute: typeof LayoutIndexImport;
+      parentRoute: typeof LayoutImport;
+    };
   }
 }
 
@@ -48,4 +48,4 @@ declare module "@tanstack/react-router" {
 export const routeTree = rootRoute.addChildren([
   LayoutRoute.addChildren([LayoutIndexRoute]),
   AuthCallbackRoute,
-])
+]);

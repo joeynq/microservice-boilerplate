@@ -8,7 +8,7 @@ import {
   Title,
 } from "@mantine/core";
 import { useDocumentTitle } from "@mantine/hooks";
-import { InteractionService, RegisterPayload, RegisterPayloadSchema } from "@sdk/oidc";
+import { RegisterPayload, RegisterPayloadSchema } from "@sdk/oidc";
 import { AutoForm } from "@ui/auto-form";
 import { ajvResolver, useFormError } from "@ui/form-utils";
 import { FormEventHandler, useCallback, useRef } from "react";
@@ -41,15 +41,12 @@ export const RegisterForm = ({
       e.preventDefault();
       const isValid = await trigger();
 
-      console.log(isValid, form.getValues())
       if (isValid) {
-        interactionApi.register(uid, getValues())
+        interactionApi.register(uid, getValues());
       }
     },
-    [trigger],
+    [getValues, trigger, uid],
   );
-
-  // console.log("form", form)
 
   return (
     <>

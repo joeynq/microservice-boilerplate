@@ -93,20 +93,25 @@ export class LoginInteraction implements InteractionMethods {
     @OidcCtx() oidcCtx: OidcCtx,
   ) {
     oidcCtx.checkInteractionName("login");
-    oidcCtx.checkClientId()
+    oidcCtx.checkClientId();
 
-    const clientId = <string>oidcCtx.params["client_id"]
-    const account = await this.accounts.create(payload.email, payload.password, clientId, payload.profile)
+    const clientId = <string>oidcCtx.params["client_id"];
+    const account = await this.accounts.create(
+      payload.email,
+      payload.password,
+      clientId,
+      payload.profile,
+    );
     const query = this.accounts.buildAuthUrl({
       clientId,
       hint: payload.email,
       prompt: "login",
       view: "email_verification",
       scope: oidcCtx.params["scope"],
-      redirectUri: oidcCtx.params["redirect_uri"]
-    })
+      redirectUri: oidcCtx.params["redirect_uri"],
+    });
 
-    console.log("query", query)
-    return account
+    console.log("query", query);
+    return account;
   }
 }

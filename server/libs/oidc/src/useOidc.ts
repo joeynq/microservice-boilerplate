@@ -99,6 +99,9 @@ export const useOidc = (
         ],
       },
       allowHttpLocalhost: true,
+      renderError(ctx, out) {
+        ctx.body = out;
+      },
       ...other,
     },
     views,

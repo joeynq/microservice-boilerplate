@@ -5,15 +5,17 @@ import { ControlMapper } from "./controls-mapper";
 export interface AutoFormProps<T extends Record<string, any>> {
   form: UseFormReturn<T>;
   schema: IObjectSchemaProperty;
-  name?: Path<T>
+  name?: Path<T>;
 }
 
 export function AutoForm<T extends Record<string, any>>({
   form,
   schema,
-  name
+  name,
 }: AutoFormProps<T>) {
   return (
-    <FormProvider {...form}>{ControlMapper.render({ schema, name })}</FormProvider>
+    <FormProvider {...form}>
+      {ControlMapper.render({ schema, name })}
+    </FormProvider>
   );
 }

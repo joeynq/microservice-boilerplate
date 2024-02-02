@@ -7,11 +7,11 @@ import {
   ref,
   wrap,
 } from "@mikro-orm/core";
+import { ensure } from "@shared/utils";
 import { Account, Customer, ProfileProperty } from "../entities";
+import { InvalidCustomerException } from "../exceptions";
 import { EmailExistsException } from "../exceptions/EmailExistsException";
 import { IAccountService } from "../interfaces/IAccountService";
-import { ensure } from "@shared/utils";
-import { InvalidCustomerException } from "../exceptions";
 
 export class AccountService
   extends BaseService<Account>
@@ -37,9 +37,12 @@ export class AccountService
       customer: customerId,
     });
 
-    // await wrap(entity).populate(["customer", "customer.settings"]);
-    const customer = await this.em.findOne(Customer, { _id: customerId }, { populate: ["settings"] })
-    ensure(customer, new InvalidCustomerException(customerId))
+    const customer = await this.em.findOne(
+      Customer,
+      { _id: customerId },
+      { populate: ["settings"] },
+    );
+    ensure(customer, new InvalidCustomerException(customerId));
 
     const profileSettings = customer.settings
       .getItems()
