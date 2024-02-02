@@ -21,8 +21,8 @@ export class AutoMapper<
 {
   protected config: MapConfig<From, To, Source> | undefined;
 
-  beforeMap = ((source: InstanceType<AnyClass<From>>) =>
-    source as unknown as Source).bind(this);
+  beforeMap = (source: InstanceType<AnyClass<From>>) =>
+    source as unknown as Source;
 
   ensure() {
     const fromName = this.from.name;

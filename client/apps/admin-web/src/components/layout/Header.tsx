@@ -1,4 +1,4 @@
-import { Avatar, Burger, Group, Image } from "@mantine/core";
+import { Avatar, Burger, Group } from "@mantine/core";
 import Logo from "~/assets/Logo.svg?react";
 
 export interface HeaderProps {
@@ -11,7 +11,7 @@ export const Header = ({ opened, toggle }: HeaderProps) => {
     <>
       <Group h="100%" px="md">
         <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" />
-        <Image className="h-8" src={Logo} />
+        <Logo className="h-8" />
       </Group>
       <Group h="100%" px="md">
         <Avatar color="gray" radius="xl">

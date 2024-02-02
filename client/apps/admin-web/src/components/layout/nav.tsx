@@ -1,32 +1,46 @@
+import { NavLink } from "@mantine/core";
 import {
   IconBuildingSkyscraper,
   IconDashboard,
   IconSettings,
   IconUsers,
 } from "@tabler/icons-react";
+import { Link } from "@tanstack/react-router";
 import { NavSections } from "@ui/mantine";
 
 export const nav: NavSections = {
-  default: [
-    {
-      leftSection: <IconDashboard className="w-4 h-4" />,
-      label: "Dashboard",
-      href: "/",
-    },
-    {
-      leftSection: <IconBuildingSkyscraper className="w-4 h-4" />,
-      label: "Customers",
-      href: "/customers",
-    },
-    {
-      leftSection: <IconUsers className="w-4 h-4" />,
-      label: "Users",
-      href: "/users",
-    },
-    {
-      leftSection: <IconSettings className="w-4 h-4" />,
-      label: "Settings",
-      href: "/settings",
-    },
-  ],
+  default: {
+    dashboard: (
+      <NavLink
+        component={Link}
+        leftSection={<IconDashboard size={16} />}
+        to="/"
+        label="Dashboard"
+      />
+    ),
+    customers: (
+      <NavLink
+        component={Link}
+        leftSection={<IconBuildingSkyscraper size={16} />}
+        to="/customers"
+        label="Customers"
+      />
+    ),
+    users: (
+      <NavLink
+        component={Link}
+        leftSection={<IconUsers size={16} />}
+        to="/users"
+        label="Users"
+      />
+    ),
+    settings: (
+      <NavLink
+        component={Link}
+        leftSection={<IconSettings size={16} />}
+        to="/settings"
+        label="Settings"
+      />
+    ),
+  },
 };

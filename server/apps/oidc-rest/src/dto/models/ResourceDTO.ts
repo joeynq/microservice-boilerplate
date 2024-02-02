@@ -1,7 +1,7 @@
-import { AutoMap, Resource } from "@module/infra";
-import { ResourceServer } from "@module/oidc";
 import { Resource as ResourceEntity } from "@domain/oidc/entities";
 import { wrap } from "@mikro-orm/core";
+import { AutoMap, Resource } from "@module/infra";
+import { ResourceServer } from "@module/oidc";
 import { Default, Enum, Optional, Property, Url } from "@tsed/schema";
 
 const { MapValue, MapTarget } = AutoMap(ResourceEntity, {
@@ -31,4 +31,11 @@ export class ResourceDTO implements ResourceServer {
 
   @Optional()
   audience?: string;
+
+  @Optional()
+  jwt = {
+    sign: {
+      alg: "ES256",
+    } as const,
+  };
 }

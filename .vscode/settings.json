@@ -4,9 +4,11 @@
     "autoform",
     "Backchannel",
     "Barrelsby",
+    "birthdate",
     "bitwarden",
     "codegen",
     "consts",
+    "customizers",
     "deburr",
     "dotfiles",
     "Embeddable",
@@ -40,6 +42,7 @@
     "valibot",
     "vike",
     "wordprocessingml",
+    "zoneinfo",
     "zustand"
   ],
   "typescript.disableAutomaticTypeAcquisition": true

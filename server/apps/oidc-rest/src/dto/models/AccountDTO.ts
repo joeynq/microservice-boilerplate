@@ -1,6 +1,7 @@
 import { Account as AccountEntity } from "@domain/oidc/entities";
 import { wrap } from "@mikro-orm/core";
-import { AutoMap, Resource } from "@module/infra";
+import { AutoMap, AutoMapper, Resource } from "@module/infra";
+import { ensure } from "@shared/utils";
 import { AdapterModel } from "@tsed/adapters";
 import {
   AdditionalProperties,
@@ -9,12 +10,12 @@ import {
   Name,
   Property,
 } from "@tsed/schema";
+import { ClaimDTO } from ".";
 
 const { MapValue, MapTarget } = AutoMap(AccountEntity, {
   beforeMap: (source) => wrap(source).toJSON(),
 });
 
-@AdditionalProperties(true)
 @MapTarget()
 @Resource("Account")
 export class AccountDTO implements AdapterModel {
@@ -39,21 +40,37 @@ export class AccountDTO implements AdapterModel {
   @MapValue("phoneNumber.verified", { nullable: true })
   phone_number_verified?: boolean;
 
-  @Hidden()
-  @MapValue("password")
-  password: string;
+  @Property()
+  @MapValue("dateUpdate", { nullable: true })
+  updated_at: Date;
 
-  [key: string]: unknown;
+  @Property()
+  @MapValue((source) =>
+    source.profile?.reduce(
+      (acc, item) => ({ ...acc, [item.ref]: item.value }),
+      {},
+    ),
+  )
+  @AdditionalProperties(true)
+  profile?: Record<string, any>;
+
+  @Hidden()
+  password: string;
 
   get accountId() {
     return this._id;
   }
 
-  async claims() {
-    return {
-      sub: this._id,
-      email: this.email,
-      email_verified: this.emailVerified,
-    };
+  async claims(use: string) {
+    ensure(
+      use === "id_token" || use === "userinfo",
+      "Use should be `id_token` or `userinfo`",
+    );
+    const accountDtoToClaims = new AutoMapper(AccountDTO, ClaimDTO).ensure();
+    const claims = accountDtoToClaims.map(this);
+    console.log(this);
+    console.log(claims);
+
+    return claims;
   }
 }

@@ -1,20 +1,10 @@
-import { AppShell, AppShellProps, NavLink, NavLinkProps } from "@mantine/core";
+import { AppShell, AppShellProps, NavLinkProps } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { PropsWithChildren } from "react";
-
-export type NavItem = NavLinkProps &
-  (
-    | {
-        href: string;
-      }
-    | {
-        onClick: () => void;
-      }
-  );
+import { Fragment, PropsWithChildren, ReactElement } from "react";
 
 export interface NavSections {
-  default: NavItem[];
-  [key: string]: NavItem[];
+  default: { [key: string]: ReactElement<NavLinkProps> };
+  [key: string]: { [key: string]: ReactElement<NavLinkProps> };
 }
 
 export interface AppLayoutProps extends AppShellProps {
@@ -51,9 +41,9 @@ export const AppLayout = ({
       <AppShell.Navbar>
         {Object.entries(navItems).map(([section, links]) => (
           <AppShell.Section key={section}>
-            {links.map((link, index) => (
-              <NavLink key={index} {...link} />
-            ))}
+            {Object.keys(links).map((key) => {
+              return <Fragment key={key}>{links[key]}</Fragment>;
+            })}
           </AppShell.Section>
         ))}
       </AppShell.Navbar>

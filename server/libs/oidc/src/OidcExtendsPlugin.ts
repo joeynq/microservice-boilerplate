@@ -8,8 +8,12 @@ import {
   InjectorService,
   Module,
 } from "@tsed/di";
-import { INTERACTIONS, OidcSettings } from "@tsed/oidc-provider";
-import { OidcResourceMethods } from "./interfaces";
+import {
+  INTERACTIONS,
+  OidcAccountsMethods,
+  OidcSettings,
+} from "@tsed/oidc-provider";
+import { OidcAccountsService, OidcResourceMethods } from "./interfaces";
 
 declare global {
   namespace TsED {
@@ -18,6 +22,7 @@ declare global {
         url?: (provider: any, ctx: any, interaction: any) => string;
         mikroOrmContext?: string;
         resourceService?: Type<OidcResourceMethods>;
+        accountService: Type<OidcAccountsMethods>;
       };
     }
   }
@@ -31,9 +36,6 @@ export class OidcExtendsPlugin {
   @Constant("oidc.plugins.extends.url")
   protected url?: (provider: any, ctx: any, interaction: any) => string;
 
-  @Constant("oidc.plugins.extends.resourceService")
-  protected resourceService?: Type<OidcResourceMethods>;
-
   @InjectContext()
   $ctx: PlatformContext;
 
@@ -45,6 +47,14 @@ export class OidcExtendsPlugin {
     if (!provider) {
       return config;
     }
+
+    const accountService =
+      this.injector.get<OidcAccountsMethods>(OidcAccountsService);
+    ensure(accountService, "Account service is not defined");
+
+    config.findAccount = (_, sub) => {
+      return accountService.findAccount(sub, undefined);
+    };
 
     if (this.url) {
       config.interactions = {
@@ -59,6 +69,25 @@ export class OidcExtendsPlugin {
       const resourceService =
         this.injector.get<OidcResourceMethods>(OidcResourceMethods);
       ensure(resourceService, "Resource service is not defined");
+
+      config.formats = {
+        customizers: {
+          async jwt(ctx, token, parts) {
+            const account = await accountService.findAccount(
+              String(parts.payload.sub),
+              undefined,
+            );
+
+            if (account) {
+              parts.payload = {
+                ...parts.payload,
+                ...account,
+              };
+            }
+            return parts;
+          },
+        },
+      };
 
       if (typeof resourceService!.defaultResource === "function") {
         config.features.resourceIndicators.defaultResource = async () => {

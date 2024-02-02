@@ -10,7 +10,11 @@ import {
   CustomerController,
   InteractionsController,
 } from "@rest/oidc/controllers";
-import { OidcAdapter, OidcResourceService } from "@rest/oidc/services";
+import {
+  OidcAccountService,
+  OidcAdapter,
+  OidcResourceService,
+} from "@rest/oidc/services";
 import { readFileSync } from "fs";
 import { envs, isProduction } from "./envs";
 import { oidcDb } from "./mikro-orm";
@@ -49,6 +53,7 @@ export const config: Partial<TsED.Configuration> = configure(
     Adapter: OidcAdapter,
     controller: InteractionsController,
     resourceService: OidcResourceService,
+    accountService: OidcAccountService,
   }),
   useMikroOrm({
     default: oidcDb,

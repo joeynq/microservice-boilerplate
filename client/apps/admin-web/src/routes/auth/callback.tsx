@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { AuthCallback } from "@ui/auth";
 
 export const Route = createFileRoute("/auth/callback")({
@@ -6,10 +6,15 @@ export const Route = createFileRoute("/auth/callback")({
 });
 
 function Authenticated() {
+  const navigate = useNavigate();
   return (
     <AuthCallback
       redirect={(url) => {
-        window.history.replaceState({}, "", url);
+        navigate({
+          from: "/auth/callback",
+          to: url,
+          replace: true,
+        });
       }}
       defaultRedirectUrl="/"
     />
