@@ -12,7 +12,8 @@
 		"./number": "./src/number.ts",
 		"./object": "./src/object.ts",
 		"./string": "./src/string.ts",
-		"./url": "./src/url.ts"
+		"./url": "./src/url.ts",
+		"./name": "./src/name.ts"
 	},
 	"devDependencies": {
 		"@shared/tsconfig": "workspace:*",
