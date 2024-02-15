@@ -10,19 +10,32 @@ import {
 import { BaseEntity } from "../entities/BaseEntity";
 import { IService } from "./IService";
 import { ISearchQuery } from "..";
+import {
+  EventMap,
+  IEventEmitter,
+  TypedEventEmitter,
+} from "./TypedEventEmitter";
 
-export abstract class BaseService<Entity extends BaseEntity>
-  implements IService<Entity>
+export abstract class BaseService<
+  Entity extends BaseEntity,
+  Events extends EventMap = EventMap,
+> implements IService<Entity, Events>
 {
-  abstract entityName: EntityName<Entity>;
+  protected abstract entityName: EntityName<Entity>;
   protected em: EntityManager;
   protected defaultLimit?: number = 40;
   protected defaultSort?: QueryOrderMap<Entity>;
+
+  public events: TypedEventEmitter<Events> = new TypedEventEmitter();
 
   constructor() {}
 
   get initialized() {
     return !!this.em;
+  }
+
+  overrideEventEmitter(event: IEventEmitter) {
+    this.events = new TypedEventEmitter(event);
   }
 
   init(em: EntityManager) {

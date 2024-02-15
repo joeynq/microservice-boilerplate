@@ -5,4 +5,4 @@ import { Server } from "./Server";
 
 config();
 
-startServer(Server, config);
+startServer(Server);

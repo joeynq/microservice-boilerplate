@@ -10,6 +10,8 @@ import {
   StringFormat,
 } from "@shared/json-schema";
 
+export type EnumValue<T> = T[keyof T];
+
 @Embeddable({
   abstract: true,
   discriminatorColumn: "type",
@@ -26,7 +28,7 @@ export abstract class SchemaProperty implements ISchemaProperty {
   $id: string;
 
   @Enum({ items: () => JsonSchemaType })
-  type: JsonSchemaType;
+  type: EnumValue<JsonSchemaType>;
 
   @Property({ nullable: true })
   title?: string;
@@ -46,6 +48,9 @@ export class StringSchemaProperty
   extends SchemaProperty
   implements IStringSchemaProperty
 {
+  @Enum({ items: () => JsonSchemaType })
+  type: JsonSchemaType.String;
+
   @Property({ nullable: true })
   minLength?: number;
 
@@ -70,6 +75,9 @@ export class NumberSchemaProperty
   extends SchemaProperty
   implements INumberSchemaProperty
 {
+  @Enum({ items: () => JsonSchemaType })
+  type: JsonSchemaType.Number;
+
   @Property({ nullable: true })
   minimum?: number;
 
@@ -97,6 +105,9 @@ export class BooleanSchemaProperty
   extends SchemaProperty
   implements IBooleanSchemaProperty
 {
+  @Enum({ items: () => JsonSchemaType })
+  type: JsonSchemaType.Boolean;
+
   @Property({ nullable: true })
   const?: boolean;
 }
@@ -106,6 +117,9 @@ export class ObjectSchemaProperty
   extends SchemaProperty
   implements IObjectSchemaProperty
 {
+  @Enum({ items: () => JsonSchemaType })
+  type: JsonSchemaType.Object;
+
   @Embedded(() => SchemaProperty, { object: true })
   properties: { [key: string]: SchemaProperty };
 
@@ -136,6 +150,9 @@ export class ArraySchemaProperty
   extends SchemaProperty
   implements IArraySchemaProperty
 {
+  @Enum({ items: () => JsonSchemaType })
+  type: JsonSchemaType.Array;
+
   @Embedded(() => SchemaProperty)
   items: SchemaProperty;
 

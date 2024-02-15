@@ -1,0 +1,32 @@
+{
+  "name": "@domain/wip",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./entities": "./src/entities/index.ts",
+    "./services": "./src/services/index.ts",
+    "./value-objects": "./src/value-objects/index.ts",
+    "./interfaces": "./src/interfaces/index.ts"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@domain/shared": "workspace:*",
+    "@mikro-orm/core": "^5.9.5",
+    "@shared/tsconfig": "workspace:*",
+    "@shared/utils": "workspace:*",
+    "@types/json-schema": "^7.0.15",
+    "@types/node": "^20.10.3",
+    "typescript": "^5.3.2"
+  },
+  "peerDependencies": {
+    "@domain/shared": "workspace:*",
+    "@mikro-orm/core": "^5.9.5",
+    "@shared/utils": "workspace:*"
+  }
+}

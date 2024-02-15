@@ -1,11 +1,13 @@
 import { configure, requireDomain } from "@module/infra";
 import {
+  useControllers,
   useDomain,
   useMikroOrm,
   useRedis,
   useSwagger,
 } from "@module/infra/bootstrap";
 import { useOidc } from "@module/oidc";
+import { useVite } from "@module/vite";
 import {
   CustomerController,
   InteractionsController,
@@ -16,9 +18,9 @@ import {
   OidcResourceService,
 } from "@rest/oidc/services";
 import { readFileSync } from "fs";
+import { dirname } from "path";
 import { envs, isProduction } from "./envs";
 import { oidcDb } from "./mikro-orm";
-import { dirname } from "path";
 
 const pkg = JSON.parse(readFileSync("./package.json", { encoding: "utf8" }));
 
@@ -28,13 +30,11 @@ export const config: Partial<TsED.Configuration> = configure(
     version: pkg.version,
     disableComponentsScan: true,
     exclude: ["**/*.spec.ts"],
-    mount: {
-      "/admin": [CustomerController],
-    },
-    vite: {
-      root: dirname(require.resolve("@web/oidc")),
-    },
   },
+  useControllers("admin", { CustomerController }),
+  useVite({
+    root: dirname(require.resolve("@web/oidc")),
+  }),
   useRedis(
     {
       default: {

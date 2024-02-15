@@ -28,7 +28,6 @@ export class AccountDTO implements AdapterModel {
   email: string;
 
   @Property()
-  @Name("email_verified")
   @MapValue("emailVerified")
   email_verified: boolean;
 

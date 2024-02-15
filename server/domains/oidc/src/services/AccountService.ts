@@ -1,6 +1,6 @@
-import { BaseService } from "@domain/shared";
+import { BaseService, Emit } from "@domain/shared";
 import {
-  Dictionary,
+  type Dictionary,
   EntityManager,
   EntityRepository,
   UniqueConstraintViolationException,
@@ -12,6 +12,7 @@ import { Account, Customer, ProfileProperty } from "../entities";
 import { InvalidCustomerException } from "../exceptions";
 import { EmailExistsException } from "../exceptions/EmailExistsException";
 import { IAccountService } from "../interfaces/IAccountService";
+import { AccountEvents } from "../events";
 
 export class AccountService
   extends BaseService<Account>
@@ -25,6 +26,7 @@ export class AccountService
     this.repository = this.em.getRepository(this.entityName);
   }
 
+  @Emit<AccountEvents>(AccountEvents.AccountCreated)
   async register(
     email: string,
     hashedPassword: string,

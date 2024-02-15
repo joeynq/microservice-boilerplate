@@ -6,7 +6,7 @@ import { PlatformExpress } from "@tsed/platform-express";
 
 export const startServer = async (
   server: AnyClass,
-  config: Partial<TsED.Configuration>,
+  config: Partial<TsED.Configuration> = {},
 ) => {
   try {
     const platform = await PlatformExpress.bootstrap(

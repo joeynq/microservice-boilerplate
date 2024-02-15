@@ -1,3 +1,4 @@
+export * from "./useControllers";
 export * from "./useDomain";
 export * from "./useExpressMiddlewares";
 export * from "./useMikroOrm";
