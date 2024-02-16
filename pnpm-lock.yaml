@@ -265,6 +265,9 @@ importers:
       '@faker-js/faker':
         specifier: ^8.4.1
         version: 8.4.1
+      '@shared/cli':
+        specifier: workspace:*
+        version: link:../../../shared/cli
       '@tanstack/router-vite-plugin':
         specifier: ^1.14.1
         version: 1.14.1

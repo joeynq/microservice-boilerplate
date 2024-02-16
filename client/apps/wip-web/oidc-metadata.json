@@ -1,0 +1,22 @@
+{
+  "client_name": "Work-In-Progress",
+  "application_type": "web",
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "scopes": [
+    "openid",
+    "profile",
+    "email",
+    "offline_access"
+  ],
+  "redirect_uris": [
+    "http://localhost:5173/auth/callback"
+  ],
+  "token_endpoint_auth_method": "client_secret_basic",
+  "webhook_account": "https://localhost:8081/webhooks/member"
+}

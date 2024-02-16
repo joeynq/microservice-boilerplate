@@ -23,6 +23,7 @@ declare global {
         mikroOrmContext?: string;
         resourceService?: Type<OidcResourceMethods>;
         accountService: Type<OidcAccountsMethods>;
+        initialAccessToken?: string;
       };
     }
   }
@@ -35,6 +36,9 @@ export class OidcExtendsPlugin {
 
   @Constant("oidc.plugins.extends.url")
   protected url?: (provider: any, ctx: any, interaction: any) => string;
+
+  @Constant("oidc.plugins.extends.initialAccessToken")
+  protected initialAccessToken?: string;
 
   @InjectContext()
   $ctx: PlatformContext;
@@ -64,6 +68,14 @@ export class OidcExtendsPlugin {
         },
       };
     }
+
+    config.features!.registration!.enabled = !!this.initialAccessToken;
+    if (this.initialAccessToken) {
+      config.features!.registration!.initialAccessToken =
+        this.initialAccessToken;
+    }
+
+    console.log("config", config.features);
 
     if (config.features?.resourceIndicators?.enabled) {
       const resourceService =

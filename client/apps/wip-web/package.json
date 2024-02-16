@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite dev",
     "start": "remix-serve ./build/server/index.js",
-    "build": "vite build && vite build --ssr"
+    "build": "vite build && vite build --ssr",
+    "oidc:register": "pnpm @cli oidc:create-client --issuer http://localhost:8080/oidc --metadata-file ./oidc-metadata.json"
   },
   "dependencies": {
     "@mantine/core": "^7.3.2",
@@ -29,6 +30,7 @@
   },
   "devDependencies": {
     "@faker-js/faker": "^8.4.1",
+    "@shared/cli": "workspace:*",
     "@tanstack/router-vite-plugin": "^1.14.1",
     "@types/node": "^20.4.10",
     "@types/react": "^18.2.43",

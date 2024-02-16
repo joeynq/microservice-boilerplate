@@ -49,6 +49,10 @@ export const config: Partial<TsED.Configuration> = configure(
     controller: InteractionsController,
     resourceService: OidcResourceService,
     accountService: OidcAccountService,
+    initialAccessToken: envs.OIDC_INITIAL_ACCESS_TOKEN,
+    extraClientMetadata: {
+      properties: ["webhook_account"],
+    },
   }),
   useMikroOrm({
     default: oidcDb,

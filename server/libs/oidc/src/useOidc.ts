@@ -11,6 +11,7 @@ export interface UseOidcConfig extends Omit<OidcSettings, "Accounts"> {
   views?: PlatformViewsSettings;
   resourceService?: Type<OidcResourceMethods>;
   accountService: Type<OidcAccountsMethods>;
+  initialAccessToken?: string;
 }
 
 export const useOidc = (
@@ -40,6 +41,7 @@ export const useOidc = (
         extends: {
           resourceService: options.resourceService,
           accountService: options.accountService,
+          initialAccessToken: options.initialAccessToken,
         },
       },
       extraParams: ["view"],
@@ -64,12 +66,7 @@ export const useOidc = (
             return true;
           },
         },
-        registration: {
-          enabled: true,
-        },
-        registrationManagement: {
-          enabled: true,
-        },
+        registration: {},
       },
       rotateRefreshToken: false,
       issueRefreshToken() {
