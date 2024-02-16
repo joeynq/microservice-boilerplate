@@ -9,7 +9,7 @@
  * ---------------------------------------------------------------
  */
 
-import { LoginPayload, RegisterPayload } from "./data-contracts";
+import { Account, LoginPayload, RegisterPayload } from "./data-contracts";
 
 export interface InteractionRoutes {
   "/{uid}": {
@@ -59,7 +59,7 @@ export interface InteractionRoutes {
         body?: RegisterPayload;
       };
       responses: {
-        "200": void;
+        "201": Account;
       };
     };
   };
