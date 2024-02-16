@@ -1,6 +1,5 @@
 import { configure, requireDomain } from "@module/infra";
 import {
-  useControllers,
   useDomain,
   useMikroOrm,
   useRedis,
@@ -8,10 +7,7 @@ import {
 } from "@module/infra/bootstrap";
 import { useOidc } from "@module/oidc";
 import { useVite } from "@module/vite";
-import {
-  CustomerController,
-  InteractionsController,
-} from "@rest/oidc/controllers";
+import { InteractionsController } from "@rest/oidc/controllers";
 import {
   OidcAccountService,
   OidcAdapter,
@@ -31,7 +27,6 @@ export const config: Partial<TsED.Configuration> = configure(
     disableComponentsScan: true,
     exclude: ["**/*.spec.ts"],
   },
-  useControllers("admin", { CustomerController }),
   useVite({
     root: dirname(require.resolve("@web/oidc")),
   }),

@@ -1,4 +1,4 @@
-import { Account, Client, Customer, Resource } from "@domain/oidc/entities";
+import { Account, Client, Resource } from "@domain/oidc/entities";
 import {
   ClientAuthMethod,
   GrantType,
@@ -11,15 +11,10 @@ import { hash } from "argon2";
 
 export class AccountSeeder extends Seeder {
   async run(em: EntityManager): Promise<void> {
-    const customer = em.create(Customer, {
-      name: "Administrator",
-    });
-
     const { nanoid } = await import("nanoid");
 
     em.create(Resource, {
       identifier: "http://localhost:8080/admin",
-      customer,
       name: "oidc-server-admin",
       displayName: "OIDC Server",
       secret: nanoid(),
@@ -27,7 +22,6 @@ export class AccountSeeder extends Seeder {
 
     em.create(Resource, {
       identifier: "http://localhost:8080/api",
-      customer,
       name: "oidc-server-public",
       displayName: "OIDC Server",
       secret: nanoid(),
@@ -35,7 +29,6 @@ export class AccountSeeder extends Seeder {
 
     em.create(Client, {
       _id: "admin",
-      customer,
       clientName: "Administrator",
       clientSecret: "admin",
       grantTypes: [GrantType.AuthenticationCode, GrantType.RefreshToken],
@@ -50,12 +43,12 @@ export class AccountSeeder extends Seeder {
       ],
       redirectUris: ["http://localhost:5173/auth/callback"],
       tokenEndpointAuthMethod: ClientAuthMethod.None,
+      webhook: {},
     });
 
     em.create(Account, {
-      primaryEmail: "admin@localhost",
+      primaryEmail: "admin@localhost.com",
       password: await hash("2022@TiTan"),
-      customer,
     });
   }
 }
