@@ -1,6 +1,6 @@
 import EventEmitter from "events";
 
-export type EventMap = Record<string, any>;
+export type EventMap<T = any> = Record<string, T>;
 
 export type EventListener<TPayload = any> = (arg: TPayload) => void;
 

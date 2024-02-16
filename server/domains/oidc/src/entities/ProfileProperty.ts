@@ -1,12 +1,12 @@
 import { Thing } from "@domain/shared";
 import { Entity, ManyToOne, Property, type Ref } from "@mikro-orm/core";
 import { Account } from "./Account";
-import { CustomerSetting } from ".";
+import { Setting } from "./Setting";
 
 @Entity()
 export class ProfileProperty extends Thing {
-  @ManyToOne(() => CustomerSetting, { ref: true })
-  customerSetting: Ref<CustomerSetting>;
+  @ManyToOne(() => Setting, { ref: true })
+  setting: Ref<Setting>;
 
   @Property()
   name: string;

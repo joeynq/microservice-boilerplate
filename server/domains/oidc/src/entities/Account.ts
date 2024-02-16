@@ -3,11 +3,9 @@ import {
   Collection,
   Embedded,
   Entity,
-  ManyToOne,
   OneToMany,
   Property,
 } from "@mikro-orm/core";
-import { Customer } from ".";
 import { PhoneNumber } from "./PhoneNumber";
 import { ProfileProperty } from "./ProfileProperty";
 
@@ -18,9 +16,6 @@ export class Account extends Thing {
 
   @Property({ unique: true })
   primaryEmail!: string;
-
-  @ManyToOne(() => Customer)
-  customer!: Customer;
 
   @Property({ default: false })
   emailVerified?: boolean = false;

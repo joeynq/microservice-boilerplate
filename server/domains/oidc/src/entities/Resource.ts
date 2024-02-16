@@ -1,6 +1,5 @@
 import { Thing } from "@domain/shared";
-import { Entity, ManyToOne, Property, type Ref } from "@mikro-orm/core";
-import { Customer } from "./Customer";
+import { Entity, Property } from "@mikro-orm/core";
 
 @Entity()
 export class Resource extends Thing {
@@ -24,7 +23,4 @@ export class Resource extends Thing {
 
   @Property({ default: ["*"] })
   targetAudiences?: string[] = [];
-
-  @ManyToOne(() => Customer, { ref: true })
-  customer!: Ref<Customer>;
 }

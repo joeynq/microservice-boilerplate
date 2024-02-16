@@ -24,7 +24,6 @@ export class ResourceService
   async create(payload: ResourceCreatePayload): Promise<Resource> {
     const resource = this.repository.create({
       identifier: payload.identifier,
-      customer: payload.customerId,
       displayName: payload.displayName ?? payload.name,
       name: payload.name,
       scopes: payload.scopes,
@@ -35,9 +34,5 @@ export class ResourceService
     await this.saveEntities(resource);
 
     return resource;
-  }
-
-  getByCustomerId(customerId: string): Promise<Resource[]> {
-    return this.repository.find({ customer: customerId });
   }
 }

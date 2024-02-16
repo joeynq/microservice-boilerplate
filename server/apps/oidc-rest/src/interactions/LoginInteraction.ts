@@ -1,4 +1,4 @@
-import { ICustomerService } from "@domain/oidc/interfaces";
+import { ISettingService } from "@domain/oidc/interfaces";
 import { InjectService } from "@module/infra";
 import { Vite } from "@module/vite";
 import { BodyParams, Inject, Post } from "@tsed/common";
@@ -11,9 +11,9 @@ import {
   OidcProvider,
 } from "@tsed/oidc-provider";
 import { Name, Returns } from "@tsed/schema";
+import { AccountDTO, OidcWebhookEvent } from "../dto/models";
 import { LoginPayload, RegisterPayload } from "../dto/payloads";
-import { OidcAccountService } from "../services";
-import { AccountDTO } from "../dto/models";
+import { AccountWebhookService, OidcAccountService } from "../services";
 
 @Interaction({
   name: "login",
@@ -26,21 +26,16 @@ export class LoginInteraction implements InteractionMethods {
 
   @Inject() accounts: OidcAccountService;
   @Inject() oidc: OidcProvider;
-  @InjectService(ICustomerService) customerService: ICustomerService;
+  @Inject() webhook: AccountWebhookService;
+
+  @InjectService(ISettingService)
+  settings: ISettingService;
 
   @Vite()
   async $prompt(@OidcCtx() oidcCtx: OidcCtx) {
     await oidcCtx.checkClientId();
 
-    const customer = await this.customerService.getByClientId(
-      oidcCtx.params["client_id"],
-    );
-
-    await customer?.settings.init();
-
-    const profileSchema = customer?.settings.find(
-      (setting) => setting.name === "profile",
-    );
+    const profileSchema = await this.settings.getByName("profile");
 
     return oidcCtx.interactionPrompt({
       title: "Register",
@@ -62,7 +57,6 @@ export class LoginInteraction implements InteractionMethods {
       payload.email,
       payload.password,
     );
-    console.log(account);
 
     if (!account) {
       return oidcCtx.interactionPrompt({
@@ -96,10 +90,11 @@ export class LoginInteraction implements InteractionMethods {
     oidcCtx.checkClientId();
 
     const clientId = <string>oidcCtx.params["client_id"];
+    const client = await oidcCtx.findClient(clientId);
+
     const account = await this.accounts.create(
       payload.email,
       payload.password,
-      clientId,
       payload.profile,
     );
     const query = this.accounts.buildAuthUrl({
@@ -110,6 +105,10 @@ export class LoginInteraction implements InteractionMethods {
       scope: oidcCtx.params["scope"],
       redirectUri: oidcCtx.params["redirect_uri"],
     });
+
+    if (client?.account_webhook) {
+      await this.webhook.notify(new OidcWebhookEvent());
+    }
 
     console.log("query", query);
     return account;

@@ -7,7 +7,6 @@ export interface IAccountService extends IService<Account> {
   register(
     email: string,
     hashedPassword: string,
-    customerId: string,
     profile?: Record<string, any>,
   ): Promise<Loaded<Account> | undefined>;
 }

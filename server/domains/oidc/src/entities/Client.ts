@@ -1,12 +1,5 @@
 import { Thing } from "@domain/shared";
-import {
-  Entity,
-  Enum,
-  ManyToOne,
-  Property,
-  types,
-  type Ref,
-} from "@mikro-orm/core";
+import { Embedded, Entity, Enum, Property, types } from "@mikro-orm/core";
 import {
   ApplicationType,
   ClientAuthMethod,
@@ -17,14 +10,11 @@ import {
   SigningAlgorithmWithNone,
   SubjectTypes,
 } from "../value-objects";
-import { Customer } from "./Customer";
+import { Webhook } from "./Webhook";
 
 @Entity()
 export class Client extends Thing {
   data?: object;
-
-  @ManyToOne(() => Customer, { ref: true })
-  customer!: Ref<Customer>;
 
   @Enum({ items: () => ApplicationType, default: ApplicationType.Web })
   applicationType?: ApplicationType = ApplicationType.Web;
@@ -105,4 +95,7 @@ export class Client extends Thing {
 
   @Enum({ items: () => SigningAlgorithmWithNone, nullable: true })
   userInfoSignedResponseAlg?: SigningAlgorithmWithNone;
+
+  @Embedded({ entity: () => Webhook })
+  webhook: Webhook;
 }

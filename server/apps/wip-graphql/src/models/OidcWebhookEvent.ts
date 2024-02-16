@@ -10,8 +10,5 @@ export class OidcWebhookEvent<Payload = any> extends BaseWebhookEvent<
   client_id: string;
 
   @Property()
-  customer_id: string;
-
-  @Property()
   account_impact: string;
 }

@@ -64,6 +64,12 @@ export const useOidc = (
             return true;
           },
         },
+        registration: {
+          enabled: true,
+        },
+        registrationManagement: {
+          enabled: true,
+        },
       },
       rotateRefreshToken: false,
       issueRefreshToken() {

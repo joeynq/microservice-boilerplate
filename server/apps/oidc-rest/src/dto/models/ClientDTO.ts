@@ -176,6 +176,10 @@ export class ClientDTO implements AdapterModel {
   @MapValue("userInfoSignedResponseAlg", { nullable: true })
   user_info_signed_response_alg?: SigningAlgorithmWithNone;
 
+  @Property()
+  @MapValue("webhook.account", { nullable: true })
+  account_webhook?: string;
+
   [key: string]: unknown;
 
   toPlainObject() {

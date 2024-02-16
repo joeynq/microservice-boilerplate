@@ -4,7 +4,6 @@ import { InjectService } from "@module/infra";
 import { OidcAccountsService } from "@module/oidc";
 import { ensurePromise } from "@shared/utils";
 import { Constant, Inject, Injectable } from "@tsed/di";
-import { BadRequest } from "@tsed/exceptions";
 import { Em } from "@tsed/mikro-orm";
 import { OidcProvider, type OidcAccountsMethods } from "@tsed/oidc-provider";
 import { AccountDTO } from "../dto/models";
@@ -44,21 +43,11 @@ export class OidcAccountService implements OidcAccountsMethods {
   async create(
     email: string,
     password: string,
-    clientId: string,
     profile?: Dictionary<any>,
   ): Promise<AccountDTO> {
-    const client = await ensurePromise(
-      this.clientService.getById(clientId),
-      new BadRequest("Invalid client"),
-    );
     const hashedPassword = await this.passwordService.hash(password);
     const account = await ensurePromise(
-      this.accountService.register(
-        email,
-        hashedPassword,
-        client.customer.unwrap()._id,
-        profile,
-      ),
+      this.accountService.register(email, hashedPassword, profile),
     );
     return accountToDto.map(account);
   }

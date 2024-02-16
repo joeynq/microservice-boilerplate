@@ -1,6 +1,6 @@
 import { IClientService } from "@domain/oidc/interfaces";
-import { ClientService } from "@domain/oidc/services";
 import { EntityManager, MikroORM } from "@mikro-orm/core";
+import { InjectService } from "@module/infra";
 import "@module/oidc";
 import { ensure } from "@shared/utils/ensure";
 import { Configuration, Injectable } from "@tsed/di";
@@ -11,17 +11,9 @@ import { clientToDto } from "../mapper/client";
 export class OidcClientService {
   orm: Promise<MikroORM>;
   em: EntityManager;
-  _service: IClientService;
 
-  async service() {
-    if (!this.em) {
-      const orm = await this.orm;
-      this.em = orm.em.fork();
-      this._service = new ClientService();
-    }
-    this._service?.init(this.em);
-    return this._service;
-  }
+  @InjectService(IClientService, undefined, "$afterInit")
+  service: IClientService;
 
   constructor(@Configuration() config: Configuration) {
     const contextName =
@@ -34,8 +26,7 @@ export class OidcClientService {
   }
 
   async findClients() {
-    const service = await this.service();
-    const clients = await service.getAll();
+    const clients = await this.service.getAll();
     return clientToDto.mapArray(clients).map((client) => {
       return client.toPlainObject();
     });

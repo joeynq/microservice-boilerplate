@@ -7,9 +7,7 @@ import {
   ref,
   wrap,
 } from "@mikro-orm/core";
-import { ensure } from "@shared/utils";
-import { Account, Customer, ProfileProperty } from "../entities";
-import { InvalidCustomerException } from "../exceptions";
+import { Account, ProfileProperty, Setting } from "../entities";
 import { EmailExistsException } from "../exceptions/EmailExistsException";
 import { IAccountService } from "../interfaces/IAccountService";
 import { AccountEvents } from "../events";
@@ -30,28 +28,19 @@ export class AccountService
   async register(
     email: string,
     hashedPassword: string,
-    customerId: string,
     profile?: Dictionary<any>,
   ) {
     const entity = this.createEntity({
       primaryEmail: email,
       password: hashedPassword,
-      customer: customerId,
     });
 
-    const customer = await this.em.findOne(
-      Customer,
-      { _id: customerId },
-      { populate: ["settings"] },
-    );
-    ensure(customer, new InvalidCustomerException(customerId));
+    const setting = await this.em.findOne(Setting, {
+      name: "profile",
+    });
 
-    const profileSettings = customer.settings
-      .getItems()
-      .find((setting) => setting.name === "profile");
-
-    if (profileSettings) {
-      const $id = profileSettings?.schema.$id;
+    if (setting) {
+      const $id = setting?.schema.$id;
 
       const jsonRef = (path: string) => `${$id}/${path.replace(".", "/")}`;
 
@@ -60,7 +49,7 @@ export class AccountService
           wrap(new ProfileProperty()).assign(
             {
               account: entity,
-              customerSetting: ref(profileSettings),
+              setting: ref(setting),
               ref: jsonRef(key),
               name: key,
               value,
