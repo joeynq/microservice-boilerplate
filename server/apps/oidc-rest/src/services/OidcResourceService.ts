@@ -1,4 +1,4 @@
-import { IResourceService } from "@domain/oidc/interfaces";
+import { IClientService } from "@domain/oidc/interfaces";
 import { InjectService } from "@module/infra";
 import { OidcResourceMethods } from "@module/oidc";
 import { ensure } from "@shared/utils";
@@ -7,11 +7,12 @@ import { resourceToDto } from "../mapper/resource";
 
 @Injectable({ provide: OidcResourceMethods })
 export class OidcResourceService implements OidcResourceMethods {
-  @InjectService(IResourceService)
-  protected resourceService: IResourceService;
+  @InjectService(IClientService)
+  protected resourceService: IClientService;
 
   async getResourceServerInfo(resourceIndicator: string, clientId: string) {
-    const resource = await this.resourceService.getById(resourceIndicator);
+    const resource =
+      await this.resourceService.getByIdentifier(resourceIndicator);
 
     ensure(resource, `Resource "${resourceIndicator}" not found`);
 

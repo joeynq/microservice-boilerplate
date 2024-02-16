@@ -1,0 +1,15 @@
+{
+  "group": "resource",
+  "identifier": "http://localhost:8081",
+  "client_name": "Work-In-Progress API",
+  "application_type": "web",
+  "scopes": [],
+  "redirect_uris": [
+    "http://localhost:8081"
+  ],
+  "data": {
+    "target_audiences": [
+      ""
+    ]
+  }
+}

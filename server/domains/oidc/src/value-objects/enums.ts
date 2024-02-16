@@ -1,3 +1,8 @@
+export enum Group {
+  Client = "client",
+  Resource = "resource",
+}
+
 export enum SigningAlgorithm {
   RS256 = "RS256",
   RS384 = "RS384",

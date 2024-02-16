@@ -1,4 +1,6 @@
 {
+  "group": "client",
+  "identifier": "http://localhost:5173",
   "client_name": "Work-In-Progress",
   "application_type": "web",
   "grant_types": [

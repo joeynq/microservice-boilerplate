@@ -11,7 +11,8 @@
     "isolatedModules": true,
     "esModuleInterop": true,
     "jsx": "react-jsx",
-    "moduleResolution": "NodeNext",
+    "moduleResolution": "Node16",
+    "module": "Node16",
     "resolveJsonModule": true,
     "target": "ES2019",
     "strict": true,
@@ -21,6 +22,8 @@
     "paths": {
       "~/*": ["./src/*"]
     },
-    "noEmit": true
+    "noEmit": true,
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true
   }
 }

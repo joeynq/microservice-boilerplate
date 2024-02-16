@@ -36,7 +36,7 @@ export const createClient = async (options: CreateClientOptions) => {
   console.log(`CLIENT_ID=${client.client_id}`);
   console.log(`CLIENT_SECRET=${client.client_secret || "(none)"}`);
   console.log(`AUTHORITY=${options.issuer}`);
-  console.log(`REDIRECT_URI=${client.redirect_uris[0]}`);
+  console.log(`REDIRECT_URI=${client.redirect_uris?.[0]}`);
 };
 
 export const command = new Command()

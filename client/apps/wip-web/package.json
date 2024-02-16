@@ -6,7 +6,8 @@
     "dev": "vite dev",
     "start": "remix-serve ./build/server/index.js",
     "build": "vite build && vite build --ssr",
-    "oidc:register": "pnpm @cli oidc:create-client --issuer http://localhost:8080/oidc --metadata-file ./oidc-metadata.json"
+    "oidc:register-client": "pnpm @cli oidc:create-client --issuer http://localhost:8080/oidc --metadata-file ./resources/oidc-metadata.json",
+    "oidc:register-resource": "pnpm @cli oidc:create-client --issuer http://localhost:8080/oidc --metadata-file ./resources/resource-metadata.json"
   },
   "dependencies": {
     "@mantine/core": "^7.3.2",

@@ -46,7 +46,7 @@ export const string = (format?: StringFormat) => {
 };
 
 export const file = () => (schema: ISchemaProperty) => {
-  return string("binary")(schema);
+  return string(StringFormat.Binary)(schema);
 };
 
 export const number = (format?: NumberFormat) => {

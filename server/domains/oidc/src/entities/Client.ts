@@ -1,9 +1,17 @@
 import { Thing } from "@domain/shared";
-import { Embedded, Entity, Enum, Property, types } from "@mikro-orm/core";
+import {
+  type Dictionary,
+  Embedded,
+  Entity,
+  Enum,
+  Property,
+  types,
+} from "@mikro-orm/core";
 import {
   ApplicationType,
   ClientAuthMethod,
   GrantType,
+  Group,
   Jwk,
   ResponseType,
   Scope,
@@ -14,7 +22,11 @@ import { Webhook } from "./Webhook";
 
 @Entity()
 export class Client extends Thing {
-  data?: object;
+  @Property({ default: Group.Client })
+  group: Group = Group.Client;
+
+  @Property()
+  identifier: string;
 
   @Enum({ items: () => ApplicationType, default: ApplicationType.Web })
   applicationType?: ApplicationType = ApplicationType.Web;
@@ -22,8 +34,8 @@ export class Client extends Thing {
   @Property()
   clientName!: string;
 
-  @Property()
-  clientSecret!: string;
+  @Property({ nullable: true })
+  clientSecret?: string;
 
   @Property({ nullable: true, length: 255 })
   clientUri?: string;
@@ -65,8 +77,8 @@ export class Client extends Thing {
   @Property({ default: [] })
   postLogoutRedirectUris?: string[] = [];
 
-  @Property()
-  redirectUris!: string[];
+  @Property({ nullable: true, length: 255 })
+  redirectUris?: string[];
 
   @Property({ default: false })
   requireAuthTime?: boolean = false;
@@ -96,6 +108,9 @@ export class Client extends Thing {
   @Enum({ items: () => SigningAlgorithmWithNone, nullable: true })
   userInfoSignedResponseAlg?: SigningAlgorithmWithNone;
 
-  @Embedded({ entity: () => Webhook })
-  webhook: Webhook;
+  @Embedded({ entity: () => Webhook, nullable: true })
+  webhook?: Webhook;
+
+  @Property({ nullable: true, type: types.json })
+  data?: Dictionary<any>;
 }

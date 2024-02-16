@@ -5,6 +5,7 @@ import {
   IObjectSchemaProperty,
   ISchemaProperty,
   IStringSchemaProperty,
+  StringFormat,
 } from "@shared/json-schema";
 import {
   ArrayControl,
@@ -59,19 +60,19 @@ export const controls: ControlsMapper[] = [
     ),
   },
   {
-    match: string("date"),
+    match: string(StringFormat.Date),
     component: (props: ControlProps<IStringSchemaProperty, any>) => (
       <DateControl {...props} />
     ),
   },
   {
-    match: string("date-time"),
+    match: string(StringFormat.DateTime),
     component: (props: ControlProps<IStringSchemaProperty, any>) => (
       <DateTimeControl {...props} />
     ),
   },
   {
-    match: string("time"),
+    match: string(StringFormat.Time),
     component: (props: ControlProps<IStringSchemaProperty, any>) => (
       <TimeControl {...props} />
     ),
@@ -83,7 +84,7 @@ export const controls: ControlsMapper[] = [
     ),
   },
   {
-    match: string("email"),
+    match: string(StringFormat.Email),
     component: (props: ControlProps<IStringSchemaProperty, any>) => (
       <TextControl {...props} type="email" />
     ),

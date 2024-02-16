@@ -1,17 +1,18 @@
 /* eslint-disable no-case-declarations */
 import { Account, Client } from "@domain/oidc/entities";
-import { EntityManager } from "@mikro-orm/core";
+import {
+  ClientAuthMethod,
+  GrantType,
+  Group,
+  ResponseType,
+  Scope,
+} from "@domain/oidc/value-objects";
+import { Dictionary, EntityManager } from "@mikro-orm/core";
 import { AdapterModel } from "@tsed/adapters";
 import { OIDCRedisAdapter } from "@tsed/adapters-redis";
 import { Em } from "@tsed/mikro-orm";
 import { accountToDto } from "../mapper";
 import { clientToDto } from "../mapper/client";
-import {
-  ClientAuthMethod,
-  GrantType,
-  ResponseType,
-  Scope,
-} from "@domain/oidc/value-objects";
 
 export class OidcAdapter<T extends AdapterModel> extends OIDCRedisAdapter<T> {
   @Em("default") protected em: EntityManager;
@@ -43,8 +44,10 @@ export class OidcAdapter<T extends AdapterModel> extends OIDCRedisAdapter<T> {
         const data = payload as any as import("oidc-provider").ClientMetadata;
         const entity = this.em.create(Client, {
           _id: id,
+          identifier: String(data.identifier),
           clientName: data.client_name!,
           clientSecret: data.client_secret || "(none)",
+          group: (data.group as Group) || Group.Client,
           grantTypes: (data.grant_types as GrantType[]) || [
             GrantType.AuthenticationCode,
           ],
@@ -62,6 +65,7 @@ export class OidcAdapter<T extends AdapterModel> extends OIDCRedisAdapter<T> {
           webhook: {
             account: data.webhook_account as string,
           },
+          data: data.data as Dictionary,
         });
         await this.em.persistAndFlush(entity);
         return clientToDto.map(entity).toPlainObject() as unknown as T;

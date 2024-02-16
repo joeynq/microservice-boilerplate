@@ -22,4 +22,8 @@ export class ClientService
   public async getByClientId(clientId: string) {
     return this.repository.findOne({ _id: clientId });
   }
+
+  public async getByIdentifier(identifier: string) {
+    return this.repository.findOne({ identifier });
+  }
 }

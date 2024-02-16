@@ -51,7 +51,7 @@ export const config: Partial<TsED.Configuration> = configure(
     accountService: OidcAccountService,
     initialAccessToken: envs.OIDC_INITIAL_ACCESS_TOKEN,
     extraClientMetadata: {
-      properties: ["webhook_account"],
+      properties: ["webhook_account", "group", "data", "identifier"],
     },
   }),
   useMikroOrm({
