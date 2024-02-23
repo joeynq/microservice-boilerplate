@@ -9,26 +9,18 @@
  * ---------------------------------------------------------------
  */
 
-export interface LoginPayload {
-  /**
-   * @format email
-   * @minLength 1
-   */
-  email: string;
-  /** @minLength 1 */
-  password: string;
+export interface InteractionResult {
+  /** @format url */
+  continue_uri?: string;
 }
 
-export interface Account {
-  id?: string;
-  /** @format email */
-  email?: string;
-  email_verified?: boolean;
-  phone_number?: string;
-  phone_number_verified?: boolean;
-  updated_at?: string;
-  profile?: Record<string, any>;
-}
+export type PromptName =
+  | "login"
+  | "consent"
+  | "select_account"
+  | "create"
+  | "email_verification"
+  | "none";
 
 export interface RegisterPayload {
   /** @format email */
@@ -39,3 +31,32 @@ export interface RegisterPayload {
 }
 
 export type Profile = Record<string, any>;
+
+export interface VerifyPayload {
+  /**
+   * @format email
+   * @minLength 1
+   */
+  email: string;
+  /** @minLength 1 */
+  password: string;
+}
+
+export interface LoginPayload {
+  /**
+   * @format email
+   * @minLength 1
+   */
+  email: string;
+  /** @minLength 1 */
+  password: string;
+  remember?: boolean;
+}
+
+export interface OidcChangeInteractionPayload {
+  prompt?: PromptName;
+}
+
+export interface OidcResendVerificationPayload {
+  email?: string;
+}

@@ -11,5 +11,8 @@ export const LoginPayloadSchema = {
       type: "string",
       minLength: 1,
     },
+    remember: {
+      type: "boolean",
+    },
   },
 } as const;

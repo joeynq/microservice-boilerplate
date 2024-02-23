@@ -49,6 +49,7 @@
     "@tsed/platform-params": "^7.61.0",
     "@tsed/schema": "^7.61.0",
     "@tsed/swagger": "^7.61.0",
+    "@types/express": "^4.17.21",
     "@types/node": "^20.10.3",
     "ioredis": "^5.3.2",
     "reflect-metadata": "^0.1.13"

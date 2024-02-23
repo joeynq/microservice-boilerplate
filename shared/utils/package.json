@@ -13,6 +13,7 @@
 		"./object": "./src/object.ts",
 		"./string": "./src/string.ts",
 		"./url": "./src/url.ts",
+		"./secret": "./src/secret.ts",
 		"./name": "./src/name.ts"
 	},
 	"devDependencies": {

@@ -5,5 +5,6 @@ export * from "./name";
 export * from "./nil";
 export * from "./number";
 export * from "./object";
+export * from "./secret";
 export * from "./string";
 export * from "./url";

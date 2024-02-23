@@ -38,9 +38,18 @@
         "operationId": "oidcPromptInteractionByUidInteraction"
       }
     },
-    "/interaction/{uid}/login": {
+    "/interaction/{uid}/change-interaction": {
       "post": {
-        "responses": { "200": { "description": "Success" } },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/InteractionResult" }
+              }
+            },
+            "description": "Success"
+          }
+        },
         "parameters": [
           {
             "in": "path",
@@ -53,12 +62,17 @@
           "required": false,
           "content": {
             "application/json": {
-              "schema": { "$ref": "#/components/schemas/LoginPayload" }
+              "schema": {
+                "properties": {
+                  "prompt": { "$ref": "#/components/schemas/PromptName" }
+                },
+                "type": "object"
+              }
             }
           }
         },
         "tags": ["Oidc"],
-        "operationId": "oidcSubmit"
+        "operationId": "oidcChangeInteraction"
       }
     },
     "/interaction/{uid}/register": {
@@ -67,7 +81,7 @@
           "201": {
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/Account" }
+                "schema": { "$ref": "#/components/schemas/InteractionResult" }
               }
             },
             "description": "Created"
@@ -93,6 +107,87 @@
         "operationId": "oidcRegister"
       }
     },
+    "/interaction/{uid}/resend-verification": {
+      "post": {
+        "responses": { "204": { "description": "No Content" } },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": { "email": { "type": "string" } },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "tags": ["Oidc"],
+        "operationId": "oidcResendVerification"
+      }
+    },
+    "/interaction/{uid}/verify-email": {
+      "post": {
+        "responses": { "204": { "description": "No Content" } },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/VerifyPayload" }
+            }
+          }
+        },
+        "tags": ["Oidc"],
+        "operationId": "oidcVerifyEmail"
+      }
+    },
+    "/interaction/{uid}/login": {
+      "post": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/InteractionResult" }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/LoginPayload" }
+            }
+          }
+        },
+        "tags": ["Oidc"],
+        "operationId": "oidcSubmit"
+      }
+    },
     "/interaction/{uid}/confirm": {
       "post": {
         "responses": { "200": { "description": "Success" } },
@@ -112,25 +207,20 @@
   "tags": [{ "name": "Oidc" }],
   "components": {
     "schemas": {
-      "LoginPayload": {
+      "InteractionResult": {
         "type": "object",
-        "properties": {
-          "email": { "type": "string", "format": "email", "minLength": 1 },
-          "password": { "type": "string", "minLength": 1 }
-        },
-        "required": ["email", "password"]
+        "properties": { "continue_uri": { "type": "string", "format": "url" } }
       },
-      "Account": {
-        "type": "object",
-        "properties": {
-          "id": { "type": "string" },
-          "email": { "type": "string", "format": "email" },
-          "email_verified": { "type": "boolean" },
-          "phone_number": { "type": "string" },
-          "phone_number_verified": { "type": "boolean" },
-          "updated_at": { "type": "string" },
-          "profile": { "type": "object", "additionalProperties": true }
-        }
+      "PromptName": {
+        "type": "string",
+        "enum": [
+          "login",
+          "consent",
+          "select_account",
+          "create",
+          "email_verification",
+          "none"
+        ]
       },
       "RegisterPayload": {
         "type": "object",
@@ -141,7 +231,24 @@
         },
         "required": ["password"]
       },
-      "Profile": { "type": "object", "additionalProperties": true }
+      "Profile": { "type": "object", "additionalProperties": true },
+      "VerifyPayload": {
+        "type": "object",
+        "properties": {
+          "email": { "type": "string", "format": "email", "minLength": 1 },
+          "password": { "type": "string", "minLength": 1 }
+        },
+        "required": ["email", "password"]
+      },
+      "LoginPayload": {
+        "type": "object",
+        "properties": {
+          "email": { "type": "string", "format": "email", "minLength": 1 },
+          "password": { "type": "string", "minLength": 1 },
+          "remember": { "type": "boolean" }
+        },
+        "required": ["email", "password"]
+      }
     }
   }
 }

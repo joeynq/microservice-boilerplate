@@ -11,7 +11,8 @@ const config: UserConfig = {
     },
   },
   define: {
-    "process.env": {},
+    process: {},
+    "process.env": process.env,
     global: "window",
   },
   plugins: [

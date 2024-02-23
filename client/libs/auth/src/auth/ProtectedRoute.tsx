@@ -1,3 +1,4 @@
+import { nanoid } from "nanoid";
 import { PropsWithChildren, useState } from "react";
 import { hasAuthParams, useAuth } from "react-oidc-context";
 import { useLoginRedirect } from "./store";
@@ -31,7 +32,8 @@ export const ProtectedRoute = ({
       setLoginRedirect(successRedirect);
       setHasTriedSignin(true);
       auth.signinRedirect({
-        extraQueryParams: { view: "create" },
+        nonce: nanoid(),
+        prompt: "create",
       });
     }
   }, [auth, hasTriedSignin]);

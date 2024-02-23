@@ -22,5 +22,8 @@
     "oidc-client-ts": "^3.0.0-rc.0",
     "react-oidc-context": "3.0.0-beta.0",
     "zustand": "^4.4.7"
+  },
+  "dependencies": {
+    "nanoid": "^5.0.4"
   }
 }

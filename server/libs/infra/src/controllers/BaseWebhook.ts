@@ -1,6 +1,6 @@
 import { $log } from "@tsed/common";
 import { Post } from "@tsed/schema";
-import { WebhookResponse } from "src";
+import { WebhookResponse } from "../models";
 
 export const WebhookEventSymbol = Symbol("WebhookEvent");
 

@@ -16,7 +16,6 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@domain/oidc": "workspace:*",
     "@domain/shared": "workspace:^",
     "@mikro-orm/core": "^5.9.5",
     "@module/infra": "workspace:*",

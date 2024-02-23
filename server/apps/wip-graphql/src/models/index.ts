@@ -1,1 +1,1 @@
-export * from "./OidcWebhookEvent";
+export {};

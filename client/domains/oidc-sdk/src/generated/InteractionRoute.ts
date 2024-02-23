@@ -9,7 +9,14 @@
  * ---------------------------------------------------------------
  */
 
-import { Account, LoginPayload, RegisterPayload } from "./data-contracts";
+import {
+  InteractionResult,
+  LoginPayload,
+  OidcChangeInteractionPayload,
+  OidcResendVerificationPayload,
+  RegisterPayload,
+  VerifyPayload,
+} from "./data-contracts";
 
 export interface InteractionRoutes {
   "/{uid}": {
@@ -37,16 +44,16 @@ export interface InteractionRoutes {
       };
     };
   };
-  "/{uid}/login": {
+  "/{uid}/change-interaction": {
     post: {
       request: {
         path: {
           uid: string;
         };
-        body?: LoginPayload;
+        body?: OidcChangeInteractionPayload;
       };
       responses: {
-        "200": void;
+        "200": InteractionResult;
       };
     };
   };
@@ -59,7 +66,46 @@ export interface InteractionRoutes {
         body?: RegisterPayload;
       };
       responses: {
-        "201": Account;
+        "201": InteractionResult;
+      };
+    };
+  };
+  "/{uid}/resend-verification": {
+    post: {
+      request: {
+        path: {
+          uid: string;
+        };
+        body?: OidcResendVerificationPayload;
+      };
+      responses: {
+        "204": undefined;
+      };
+    };
+  };
+  "/{uid}/verify-email": {
+    post: {
+      request: {
+        path: {
+          uid: string;
+        };
+        body?: VerifyPayload;
+      };
+      responses: {
+        "204": undefined;
+      };
+    };
+  };
+  "/{uid}/login": {
+    post: {
+      request: {
+        path: {
+          uid: string;
+        };
+        body?: LoginPayload;
+      };
+      responses: {
+        "200": InteractionResult;
       };
     };
   };
