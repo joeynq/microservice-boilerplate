@@ -1,34 +1,27 @@
 import { IMemberService } from "@domain/wip/interfaces";
-import { BaseWebhook, InjectService, Webhook } from "@module/infra";
+import {
+  BaseWebhook,
+  InjectService,
+  Webhook,
+  WebhookEvent,
+} from "@module/infra";
+import { ensure } from "@shared/utils/ensure";
+import { LogtoEventType } from "../consts/LogtoEventType";
+import { LogtoWebhookEvent } from "../models/LogtoWebhookEvent";
 
 @Webhook("members")
 export class MemberWebhook extends BaseWebhook {
   @InjectService(IMemberService)
   private memberService: IMemberService;
 
-  // @WebhookEvent<OidcWebhookEvent>(
-  //   (event) => event.action === AccountEvents.AccountCreated,
-  // )
-  // async createMember(event: OidcWebhookEvent) {
-  //   await this.memberService.createMember({
-  //     email: event.payload.email,
-  //     firstName: event.payload.given_name,
-  //     lastName: event.payload.family_name,
-  //     identifier: event.account_impact,
-  //   });
-  // }
-
-  // @WebhookEvent<OidcWebhookEvent>(
-  //   (event) => event.action === AccountEvents.AccountUpdated,
-  // )
-  // async updateMember(event: OidcWebhookEvent) {
-  //   const member = await this.memberService.getById(event.account_impact);
-  //   if (!member) {
-  //     return;
-  //   }
-  //   await this.memberService.updateMember(member, {
-  //     firstName: event.payload.givenName,
-  //     lastName: event.payload.familyName,
-  //   });
-  // }
+  @WebhookEvent<LogtoWebhookEvent>(
+    (data) => data.event === LogtoEventType.PostRegister,
+  )
+  async createMember(event: LogtoWebhookEvent) {
+    ensure(event.userId, "User id is required");
+    await this.memberService.createMember({
+      email: event.user?.primaryEmail,
+      identifier: event.userId,
+    });
+  }
 }

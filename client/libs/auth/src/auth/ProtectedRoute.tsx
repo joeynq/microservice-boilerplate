@@ -33,7 +33,6 @@ export const ProtectedRoute = ({
       setHasTriedSignin(true);
       auth.signinRedirect({
         nonce: nanoid(),
-        prompt: "create",
       });
     }
   }, [auth, hasTriedSignin]);

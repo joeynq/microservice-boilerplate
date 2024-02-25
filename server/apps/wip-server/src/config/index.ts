@@ -16,7 +16,7 @@ const pkg = JSON.parse(readFileSync("./package.json", { encoding: "utf8" }));
 export const config: Partial<TsED.Configuration> = configure(
   {
     envs: envs,
-    port: 8081,
+    port: process.env.PORT ?? 8080,
     version: pkg.version,
     disableComponentsScan: true,
     exclude: ["**/*.spec.ts"],

@@ -8,14 +8,14 @@ export class Member extends Thing {
   @Property()
   identifier: string;
 
-  @Property()
-  firstName: string;
+  @Property({ nullable: true })
+  firstName?: string;
 
-  @Property()
-  lastName: string;
+  @Property({ nullable: true })
+  lastName?: string;
 
-  @Property()
-  email: string;
+  @Property({ nullable: true })
+  email?: string;
 
   @Enum({ items: () => MemberPosition, nullable: true })
   position?: MemberPosition;

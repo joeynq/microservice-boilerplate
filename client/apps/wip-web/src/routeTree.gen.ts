@@ -12,6 +12,7 @@
 
 import { Route as rootRoute } from "./routes/__root"
 import { Route as LayoutImport } from "./routes/_layout"
+import { Route as LayoutNewProjectImport } from "./routes/_layout/new-project"
 import { Route as LayoutIndexImport } from "./routes/_layout/index"
 import { Route as AuthCallbackImport } from "./routes/auth/callback"
 import { Route as LayoutSprintImport } from "./routes/_layout/sprint"
@@ -21,6 +22,11 @@ import { Route as LayoutSprintImport } from "./routes/_layout/sprint"
 const LayoutRoute = LayoutImport.update({
   id: "/_layout",
   getParentRoute: () => rootRoute,
+} as any)
+
+const LayoutNewProjectRoute = LayoutNewProjectImport.update({
+  path: "/new-project",
+  getParentRoute: () => LayoutRoute,
 } as any)
 
 const LayoutIndexRoute = LayoutIndexImport.update({
@@ -58,13 +64,21 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof LayoutIndexImport
       parentRoute: typeof LayoutImport
     }
+    "/_layout/new-project": {
+      preLoaderRoute: typeof LayoutNewProjectImport
+      parentRoute: typeof LayoutImport
+    }
   }
 }
 
 // Create and export the route tree
 
 export const routeTree = rootRoute.addChildren([
-  LayoutRoute.addChildren([LayoutSprintRoute, LayoutIndexRoute]),
+  LayoutRoute.addChildren([
+    LayoutSprintRoute,
+    LayoutIndexRoute,
+    LayoutNewProjectRoute,
+  ]),
   AuthCallbackRoute,
 ])
 
