@@ -15,6 +15,7 @@ export class MemberResolver {
       this.memberService.getById(id),
       "Member not found",
     );
+    console.log(memberMapper.map(member));
     return memberMapper.map(member);
   }
 }

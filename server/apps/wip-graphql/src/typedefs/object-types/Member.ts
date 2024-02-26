@@ -6,7 +6,7 @@ import { wrap } from "@mikro-orm/core";
 
 const { MapTarget, MapValue } = AutoMap(MemberEntity, {
   beforeMap: (source) => {
-    return wrap(source).toPOJO();
+    return wrap(source).toJSON();
   },
 });
 
@@ -17,19 +17,19 @@ export class Member {
   @MapValue("identifier")
   id: string;
 
-  @Field()
-  @MapValue("firstName")
-  firstName: string;
+  @Field({ nullable: true })
+  @MapValue("firstName", { nullable: true })
+  firstName?: string;
 
-  @Field()
-  @MapValue("lastName")
-  lastName: string;
+  @Field({ nullable: true })
+  @MapValue("lastName", { nullable: true })
+  lastName?: string;
 
-  @Field()
-  @MapValue("email")
-  email: string;
+  @Field({ nullable: true })
+  @MapValue("email", { nullable: true })
+  email?: string;
 
   @Field(() => MemberPosition, { nullable: true })
-  @MapValue("position")
+  @MapValue("position", { nullable: true })
   position?: MemberPosition;
 }

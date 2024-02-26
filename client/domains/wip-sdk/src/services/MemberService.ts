@@ -8,6 +8,7 @@ export class MemberService extends BaseGraphQLService<Sdk> {
   }
 
   async getMember(id: string) {
-    return this.sdk.GetMember({ id });
+    const response = await this.sdk.GetMember({ id });
+    return response.member;
   }
 }

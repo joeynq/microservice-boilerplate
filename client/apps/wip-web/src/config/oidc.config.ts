@@ -1,7 +1,7 @@
 import { InMemoryWebStorage, WebStorageStateStore } from "oidc-client-ts";
-import { AuthProviderProps } from "react-oidc-context";
+import { AuthProviderNoUserManagerProps } from "react-oidc-context";
 
-const configuration: AuthProviderProps = {
+const configuration: AuthProviderNoUserManagerProps = {
   client_id: import.meta.env.VITE_CLIENT_ID,
   redirect_uri: import.meta.env.VITE_REDIRECT_URI,
   silent_redirect_uri: import.meta.env.VITE_REDIRECT_URI,
