@@ -1,7 +1,7 @@
 import { Container } from "@mantine/core";
 import { createFileRoute } from "@tanstack/react-router";
-import { KanbanBoard } from "~/components/kanban/KanbanBoard";
-import { myTasks } from "~/data/my-task";
+import { KanbanBoard } from "~/components/kanban/KanbanBoard.js";
+import { myTasks } from "~/data/my-task.js";
 
 export const Route = createFileRoute("/_layout/new-project")({
   component: TaskPage,

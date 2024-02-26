@@ -1,7 +1,7 @@
 import { Project as ProjectEntity } from "@domain/wip/entities";
 import { AutoMap } from "@module/infra";
 import { Field, ID, ObjectType } from "type-graphql";
-import { Member } from "./Member";
+import { ProjectMember } from "./ProjectMember";
 import { ProjectSetting } from "./ProjectSetting";
 
 const { MapTarget, MapValue } = AutoMap(ProjectEntity);
@@ -28,8 +28,8 @@ export class Project {
   @Field(() => ProjectSetting, { nullable: true })
   settings?: ProjectSetting;
 
-  @Field(() => [Member])
-  members: Member[] = [];
+  @Field(() => [ProjectMember])
+  members: ProjectMember[] = [];
 
   @Field(() => Date, { nullable: true })
   @MapValue()

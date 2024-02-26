@@ -12,21 +12,16 @@
 
 import { Route as rootRoute } from "./routes/__root"
 import { Route as LayoutImport } from "./routes/_layout"
-import { Route as LayoutNewProjectImport } from "./routes/_layout/new-project"
 import { Route as LayoutIndexImport } from "./routes/_layout/index"
 import { Route as AuthCallbackImport } from "./routes/auth/callback"
 import { Route as LayoutSprintImport } from "./routes/_layout/sprint"
+import { Route as LayoutNewProjectImport } from "./routes/_layout/new-project"
 
 // Create/Update Routes
 
 const LayoutRoute = LayoutImport.update({
   id: "/_layout",
   getParentRoute: () => rootRoute,
-} as any)
-
-const LayoutNewProjectRoute = LayoutNewProjectImport.update({
-  path: "/new-project",
-  getParentRoute: () => LayoutRoute,
 } as any)
 
 const LayoutIndexRoute = LayoutIndexImport.update({
@@ -44,6 +39,11 @@ const LayoutSprintRoute = LayoutSprintImport.update({
   getParentRoute: () => LayoutRoute,
 } as any)
 
+const LayoutNewProjectRoute = LayoutNewProjectImport.update({
+  path: "/new-project",
+  getParentRoute: () => LayoutRoute,
+} as any)
+
 // Populate the FileRoutesByPath interface
 
 declare module "@tanstack/react-router" {
@@ -51,6 +51,10 @@ declare module "@tanstack/react-router" {
     "/_layout": {
       preLoaderRoute: typeof LayoutImport
       parentRoute: typeof rootRoute
+    }
+    "/_layout/new-project": {
+      preLoaderRoute: typeof LayoutNewProjectImport
+      parentRoute: typeof LayoutImport
     }
     "/_layout/sprint": {
       preLoaderRoute: typeof LayoutSprintImport
@@ -64,10 +68,6 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof LayoutIndexImport
       parentRoute: typeof LayoutImport
     }
-    "/_layout/new-project": {
-      preLoaderRoute: typeof LayoutNewProjectImport
-      parentRoute: typeof LayoutImport
-    }
   }
 }
 
@@ -75,9 +75,9 @@ declare module "@tanstack/react-router" {
 
 export const routeTree = rootRoute.addChildren([
   LayoutRoute.addChildren([
+    LayoutNewProjectRoute,
     LayoutSprintRoute,
     LayoutIndexRoute,
-    LayoutNewProjectRoute,
   ]),
   AuthCallbackRoute,
 ])

@@ -1,0 +1,42 @@
+{
+  "name": "@sdk/wip",
+  "version": "0.0.0",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "echo 'no build'",
+    "lint:fix": "prettier --write **/*.{js,jsx,ts,tsx,json,css,scss,md}",
+    "codegen": "graphql-codegen --config codegen.ts"
+  },
+  "peerDependencies": {
+    "@shared/utils": "workspace:*",
+    "@ui/api": "workspace:*",
+    "graphql": "^16.8.1",
+    "graphql-request": "^6.1.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@graphql-codegen/cli": "5.0.2",
+    "@graphql-codegen/typescript-graphql-request": "^6.2.0",
+    "@graphql-codegen/typescript-operations": "^4.2.0",
+    "@parcel/watcher": "^2.4.1",
+    "@shared/cli": "workspace:*",
+    "@shared/tsconfig": "workspace:*",
+    "@shared/utils": "workspace:*",
+    "@types/node": "^20.10.8",
+    "@ui/api": "workspace:*",
+    "graphql": "^16.8.1",
+    "graphql-codegen-typescript-validation-schema": "^0.12.1",
+    "graphql-request": "^6.1.0",
+    "tsconfig-paths": "^4.2.0",
+    "tslib": "^2.6.2",
+    "typescript": "^5.3.3",
+    "zod": "^3.22.4"
+  },
+  "dependencies": {
+    "graphql-tag": "^2.12.6"
+  }
+}

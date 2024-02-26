@@ -1,0 +1,254 @@
+{
+  "openapi": "3.0.1",
+  "info": { "title": "Api documentation", "version": "1.0.0" },
+  "paths": {
+    "/interaction/{uid}": {
+      "get": {
+        "responses": { "200": { "description": "Success" } },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "tags": ["Oidc"],
+        "operationId": "oidcPromptInteraction"
+      }
+    },
+    "/interaction/{uid}/{interaction}": {
+      "get": {
+        "responses": { "200": { "description": "Success" } },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "path",
+            "name": "interaction",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "tags": ["Oidc"],
+        "operationId": "oidcPromptInteractionByUidInteraction"
+      }
+    },
+    "/interaction/{uid}/change-interaction": {
+      "post": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/InteractionResult" }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "prompt": { "$ref": "#/components/schemas/PromptName" }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "tags": ["Oidc"],
+        "operationId": "oidcChangeInteraction"
+      }
+    },
+    "/interaction/{uid}/register": {
+      "post": {
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/InteractionResult" }
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RegisterPayload" }
+            }
+          }
+        },
+        "tags": ["Oidc"],
+        "operationId": "oidcRegister"
+      }
+    },
+    "/interaction/{uid}/resend-verification": {
+      "post": {
+        "responses": { "204": { "description": "No Content" } },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": { "email": { "type": "string" } },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "tags": ["Oidc"],
+        "operationId": "oidcResendVerification"
+      }
+    },
+    "/interaction/{uid}/verify-email": {
+      "post": {
+        "responses": { "204": { "description": "No Content" } },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/VerifyPayload" }
+            }
+          }
+        },
+        "tags": ["Oidc"],
+        "operationId": "oidcVerifyEmail"
+      }
+    },
+    "/interaction/{uid}/login": {
+      "post": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/InteractionResult" }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/LoginPayload" }
+            }
+          }
+        },
+        "tags": ["Oidc"],
+        "operationId": "oidcSubmit"
+      }
+    },
+    "/interaction/{uid}/confirm": {
+      "post": {
+        "responses": { "200": { "description": "Success" } },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "tags": ["Oidc"],
+        "operationId": "oidcConfirm"
+      }
+    }
+  },
+  "tags": [{ "name": "Oidc" }],
+  "components": {
+    "schemas": {
+      "InteractionResult": {
+        "type": "object",
+        "properties": { "continue_uri": { "type": "string", "format": "url" } }
+      },
+      "PromptName": {
+        "type": "string",
+        "enum": [
+          "login",
+          "consent",
+          "select_account",
+          "create",
+          "email_verification",
+          "none"
+        ]
+      },
+      "RegisterPayload": {
+        "type": "object",
+        "properties": {
+          "email": { "type": "string", "format": "email" },
+          "password": { "type": "string", "minLength": 1 },
+          "profile": { "$ref": "#/components/schemas/Profile" }
+        },
+        "required": ["password"]
+      },
+      "Profile": { "type": "object", "additionalProperties": true },
+      "VerifyPayload": {
+        "type": "object",
+        "properties": {
+          "email": { "type": "string", "format": "email", "minLength": 1 },
+          "password": { "type": "string", "minLength": 1 }
+        },
+        "required": ["email", "password"]
+      },
+      "LoginPayload": {
+        "type": "object",
+        "properties": {
+          "email": { "type": "string", "format": "email", "minLength": 1 },
+          "password": { "type": "string", "minLength": 1 },
+          "remember": { "type": "boolean" }
+        },
+        "required": ["email", "password"]
+      }
+    }
+  }
+}

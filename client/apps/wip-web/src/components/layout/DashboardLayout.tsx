@@ -1,7 +1,7 @@
 import { Stack } from "@mantine/core";
 import { PropsWithChildren } from "react";
-import { Header } from "./Header";
-import { Main } from "./Main";
+import { Header } from "./Header.js";
+import { Main } from "./Main.js";
 
 export const DashboardLayout = ({ children }: PropsWithChildren) => {
   return (

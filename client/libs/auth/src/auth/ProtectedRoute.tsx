@@ -31,9 +31,7 @@ export const ProtectedRoute = ({
     ) {
       setLoginRedirect(successRedirect);
       setHasTriedSignin(true);
-      auth.signinRedirect({
-        nonce: nanoid(),
-      });
+      auth.signinRedirect({ nonce: nanoid() });
     }
   }, [auth, hasTriedSignin]);
 

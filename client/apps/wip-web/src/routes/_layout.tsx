@@ -1,6 +1,6 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router";
 import { ProtectedRoute } from "@ui/auth";
-import { DashboardLayout } from "~/components/layout";
+import { DashboardLayout } from "~/components/layout/index.js";
 
 export const Route = createFileRoute("/_layout")({
   component: Layout,

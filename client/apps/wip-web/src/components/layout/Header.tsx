@@ -18,7 +18,7 @@ import {
   IconTarget,
 } from "@tabler/icons-react";
 import Logo from "../../assets/Logo-sm.svg?react";
-import { NavItem } from "../navigation/NavItem";
+import { NavItem } from "../navigation/NavItem.js";
 
 export interface HeaderProps {}
 

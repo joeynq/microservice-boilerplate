@@ -1,3 +1,3 @@
-export * from "./DashboardLayout";
-export * from "./Header";
-export * from "./nav";
+export * from "./DashboardLayout.js";
+export * from "./Header.js";
+export * from "./nav.js";

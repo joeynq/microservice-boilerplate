@@ -8,7 +8,6 @@ import {
   TableOptions,
 } from "@tanstack/react-table";
 import { useState } from "react";
-import {} from "@mantine/hooks";
 import { IconEye, IconEyeOff } from "@tabler/icons-react";
 
 export interface DataTableProps<T> extends Omit<TableProps, "data"> {

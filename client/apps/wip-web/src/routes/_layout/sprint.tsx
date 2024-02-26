@@ -14,8 +14,8 @@ import { IconDotsVertical, IconExclamationMark } from "@tabler/icons-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { createColumnHelper } from "@tanstack/react-table";
 import { useMemo } from "react";
-import { DataTable } from "~/components/data-table/DataTable";
-import { tasks } from "~/data/tasks";
+import { DataTable } from "~/components/data-table/DataTable.js";
+import { tasks } from "~/data/tasks.js";
 
 export const Route = createFileRoute("/_layout/sprint")({
   component: SprintPage,

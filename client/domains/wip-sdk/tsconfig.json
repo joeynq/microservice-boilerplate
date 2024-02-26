@@ -1,0 +1,25 @@
+{
+  "extends": "@shared/tsconfig/tsed.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "sourceRoot": "src",
+    "module": "NodeNext",
+    "target": "esnext",
+    "sourceMap": true,
+    "moduleResolution": "NodeNext",
+    "isolatedModules": false,
+    "suppressImplicitAnyIndexErrors": false,
+    "noImplicitAny": false,
+    "strictNullChecks": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "allowSyntheticDefaultImports": true,
+    "importHelpers": true,
+    "noEmit": true,
+    "lib": ["es7", "dom", "ESNext.AsyncIterable"],
+    "preserveSymlinks": true,
+    "typeRoots": ["./node_modules/@types"]
+  },
+  "include": ["./src"],
+  "exclude": ["dist", "build", "node_modules"]
+}

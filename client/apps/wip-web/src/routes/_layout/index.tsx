@@ -1,10 +1,17 @@
 import { Container } from "@mantine/core";
 import { createFileRoute } from "@tanstack/react-router";
-import { KanbanBoard } from "~/components/kanban/KanbanBoard";
-import { myTasks } from "~/data/my-task";
+import { KanbanBoard } from "~/components/kanban/index.js";
+import { myTasks } from "~/data/my-task.js";
+import { memberService } from "~/services/member.service.js";
 
 export const Route = createFileRoute("/_layout/")({
   component: TaskPage,
+  loader: async ({ context }) => {
+    // memberService.setToken(context.auth?.accessToken || "");
+    return {
+      member: await memberService.getMember("1"),
+    };
+  },
 });
 
 function TaskPage() {

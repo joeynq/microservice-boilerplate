@@ -2,6 +2,7 @@ import { IService } from "@domain/shared";
 import { Member, Membership, Project } from "../entities";
 
 export interface IMembershipService extends IService<Membership> {
+  getByProject(projectId: string): Promise<Membership[]>;
   addMemberAsOwner(member: Member, project: Project): Promise<Membership>;
   inviteMemberToProject(
     member: Member,

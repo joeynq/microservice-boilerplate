@@ -12,6 +12,7 @@
   "dependencies": {
     "@mantine/core": "^7.3.2",
     "@mantine/hooks": "^7.3.2",
+    "@sdk/wip": "workspace:*",
     "@shared/utils": "workspace:*",
     "@tabler/icons-react": "^2.44.0",
     "@tanstack/react-router": "^1.14.6",
@@ -20,6 +21,7 @@
     "@ui/auth": "workspace:*",
     "@ui/mantine": "workspace:*",
     "clsx": "^2.1.0",
+    "graphql-request": "^6.1.0",
     "isbot": "^3.7.1",
     "mantine-react-table": "2.0.0-alpha.15",
     "oidc-client-ts": "^3.0.0-rc.0",
@@ -44,7 +46,8 @@
     "postcss-simple-vars": "^7.0.1",
     "tailwindcss": "^3.4.0",
     "ts-node": "^10.9.1",
-    "typescript": "^5.1.6",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.3.3",
     "vite-plugin-svgr": "^4.2.0"
   }
 }

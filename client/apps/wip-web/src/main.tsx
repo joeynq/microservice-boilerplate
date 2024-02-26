@@ -1,14 +1,18 @@
 import { RouterProvider, createRouter } from "@tanstack/react-router";
 import { AppProvider } from "@ui/mantine";
 import { createRoot } from "react-dom/client";
-import oidc from "~/config/oidc.config";
-import { routeTree } from "./routeTree.gen";
+import { useAuth } from "react-oidc-context";
+import oidc from "~/config/oidc.config.js";
 import "./assets/index.css";
+import { routeTree } from "./routeTree.gen.js";
 
 // Set up a Router instance
 const router = createRouter({
   routeTree,
   defaultPreload: "intent",
+  context: {
+    auth: undefined!,
+  },
 });
 
 // Register things for type safety
@@ -18,10 +22,15 @@ declare module "@tanstack/react-router" {
   }
 }
 
+function InnerApp() {
+  const auth = useAuth();
+  return <RouterProvider router={router} context={{ auth }} />;
+}
+
 export function App() {
   return (
     <AppProvider auth={oidc}>
-      <RouterProvider router={router} />
+      <InnerApp />
     </AppProvider>
   );
 }

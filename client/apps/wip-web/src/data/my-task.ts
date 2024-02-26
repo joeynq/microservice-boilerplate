@@ -1,5 +1,5 @@
 import { faker } from "@faker-js/faker";
-import { ITask, TaskStatus, TaskType } from "~/components/kanban/interfaces";
+import { ITask, TaskStatus, TaskType } from "~/components/kanban/interfaces.js";
 
 export const myTasks = Array(20)
   .fill(0)

@@ -27,6 +27,13 @@ export class MembershipService
     this.repository = this.em.getRepository(this.entityName);
   }
 
+  getByProject(projectId: string): Promise<Membership[]> {
+    return this.repository.find(
+      { project: projectId },
+      { populate: ["member"] },
+    );
+  }
+
   addMemberAsOwner(member: Member, project: Project): Promise<Membership> {
     return this.addMemberAs(member, project, true, true);
   }
