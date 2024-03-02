@@ -5,6 +5,7 @@ import {
   ManyToOne,
   OneToMany,
   Property,
+  type Ref,
 } from "@mikro-orm/core";
 import { MembershipStatus } from "../value-objects/enums";
 import { Member } from "./Member";
@@ -13,11 +14,11 @@ import { Task } from "./Task";
 
 @Entity()
 export class Membership extends Thing {
-  @ManyToOne()
-  project: Project;
+  @ManyToOne(() => Project)
+  project: Ref<Project>;
 
   @ManyToOne(() => Member)
-  member: Member;
+  member: Ref<Member>;
 
   @Property({ default: false })
   isLead?: boolean = false;

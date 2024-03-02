@@ -19,11 +19,15 @@ import {
 } from "@tabler/icons-react";
 import Logo from "../../assets/Logo-sm.svg?react";
 import { NavItem } from "../navigation/NavItem.js";
+import { UserProfile } from "./DashboardLayout.js";
+import { Link } from "@tanstack/react-router";
+import { getInitialFromFullName } from "@shared/utils";
 
-export interface HeaderProps {}
+export interface HeaderProps {
+  profile?: UserProfile;
+}
 
-export const Header = (props: HeaderProps) => {
-  console.log(props);
+export const Header = ({ profile }: HeaderProps) => {
   return (
     <Box component="header" className="bg-white">
       <Flex className="p-4" gap={16}>
@@ -87,23 +91,31 @@ export const Header = (props: HeaderProps) => {
           </Flex>
         </ScrollArea>
         <Divider orientation="vertical" />
-        <Group className="shrink-0">
-          <ActionIcon variant="light">
-            <IconBell className="w-4 h-4" />
-          </ActionIcon>
-          <Menu withArrow position="bottom-end">
-            <Menu.Target>
-              <UnstyledButton>
-                <Avatar src="https://doodleipsum.com/700x700/avatar?i=8ea4626088daa443e5a3d13e1658f832&bg=lightblue" />
-              </UnstyledButton>
-            </Menu.Target>
-            <Menu.Dropdown>
-              <Menu.Item>Profile</Menu.Item>
-              <Menu.Item>Security</Menu.Item>
-              <Menu.Item>Logout</Menu.Item>
-            </Menu.Dropdown>
-          </Menu>
-        </Group>
+        {profile && (
+          <Group className="shrink-0">
+            <ActionIcon variant="light">
+              <IconBell className="w-4 h-4" />
+            </ActionIcon>
+            <Menu withArrow position="bottom-end">
+              <Menu.Target>
+                <UnstyledButton>
+                  <Avatar src={profile.avatar}>
+                    {getInitialFromFullName(profile.name)}
+                  </Avatar>
+                </UnstyledButton>
+              </Menu.Target>
+              <Menu.Dropdown>
+                <Menu.Item component={Link} to="/profile">
+                  Profile
+                </Menu.Item>
+                <Menu.Item component={Link} to="/security">
+                  Security
+                </Menu.Item>
+                <Menu.Item>Logout</Menu.Item>
+              </Menu.Dropdown>
+            </Menu>
+          </Group>
+        )}
       </Flex>
     </Box>
   );

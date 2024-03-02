@@ -1,16 +1,25 @@
 import { Container } from "@mantine/core";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { KanbanBoard } from "~/components/kanban/index.js";
 import { myTasks } from "~/data/my-task.js";
-import { memberService } from "~/services/member.service.js";
 import { oidcStorageService } from "~/services/oidc-storage.service.js";
+import { projectService } from "~/services/project.service.js";
 
-export const Route = createFileRoute("/_layout/")({
+export const Route = createFileRoute("/_basic/")({
   component: TaskPage,
   loader: async () => {
-    const userId = oidcStorageService.getUser()?.profile.sub
+    const userId = oidcStorageService.getProfile().sub;
+    const projects = await projectService.getMemberProjects(userId);
+
+    if (projects.length === 0) {
+      throw redirect({
+        from: "/_basic/",
+        to: "/new-project",
+      });
+    }
+
     return {
-      member: userId ? await memberService.getMember(userId) : undefined,
+      projects,
     };
   },
 });

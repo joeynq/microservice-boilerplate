@@ -1,5 +1,6 @@
 import { DayOfWeek } from "@domain/shared";
-import { Embeddable, Enum, Property, types } from "@mikro-orm/core";
+import { Embeddable, Embedded, Enum, Property, types } from "@mikro-orm/core";
+import { ProjectConnector } from ".";
 
 @Embeddable()
 export class ProjectSetting {
@@ -20,4 +21,7 @@ export class ProjectSetting {
 
   @Property({ nullable: true })
   defaultTotalPointsPerMember?: number;
+
+  @Embedded({ entity: () => ProjectConnector, nullable: true })
+  pmsConnector?: ProjectConnector;
 }

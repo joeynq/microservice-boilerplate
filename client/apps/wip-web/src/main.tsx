@@ -23,7 +23,7 @@ declare module "@tanstack/react-router" {
 
 export function App() {
   return (
-    <AppProvider auth={oidc}>
+    <AppProvider auth={oidc} theme={{ theme: { fontFamily: "InterVariable" } }}>
       <RouterProvider router={router} />
     </AppProvider>
   );

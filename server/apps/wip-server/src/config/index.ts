@@ -10,6 +10,7 @@ import { readFileSync } from "fs";
 import { envs } from "./envs";
 import { wipDb } from "./mikro-orm";
 import { typegraphql } from "./typegraphql";
+import { useGraphql } from "@module/graphql";
 
 const pkg = JSON.parse(readFileSync("./package.json", { encoding: "utf8" }));
 
@@ -22,7 +23,7 @@ export const config: Partial<TsED.Configuration> = configure(
     exclude: ["**/*.spec.ts"],
   },
   useControllers("webhooks", webhooks),
-  { graphql: typegraphql },
+  useGraphql("graphql", typegraphql),
   useRedis(
     {
       default: {

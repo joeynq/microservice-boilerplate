@@ -1,6 +1,7 @@
 import { Thing } from "@domain/shared";
 import { Collection, Entity, Enum, OneToMany, Property } from "@mikro-orm/core";
 import { MemberPosition } from "../value-objects/enums";
+import { MemberAccessToken } from "./MemberAccessToken";
 import { Membership } from "./Membership";
 
 @Entity()
@@ -22,4 +23,7 @@ export class Member extends Thing {
 
   @OneToMany(() => Membership, (pm) => pm.member)
   projectMemberships = new Collection<Membership>(this);
+
+  @OneToMany(() => MemberAccessToken, (pm) => pm.member)
+  accessTokens = new Collection<MemberAccessToken>(this);
 }

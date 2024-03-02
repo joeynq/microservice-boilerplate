@@ -10,7 +10,7 @@ import {
   enums,
 } from "@tsed/schema";
 
-enum SortDirection {
+export enum SortDirection {
   Ascending = "asc",
   Descending = "desc",
 }

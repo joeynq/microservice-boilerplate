@@ -16,6 +16,7 @@
     "@mikro-orm/core": "^5.9.5",
     "@mikro-orm/postgresql": "^5.9.5",
     "@module/express-server": "workspace:*",
+    "@module/graphql": "workspace:*",
     "@module/infra": "workspace:*",
     "@shared/json-schema": "workspace:*",
     "@shared/utils": "workspace:*",

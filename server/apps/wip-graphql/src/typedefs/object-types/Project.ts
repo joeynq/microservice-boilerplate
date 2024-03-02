@@ -18,11 +18,7 @@ export class Project {
   name: string;
 
   @Field({ nullable: true })
-  @MapValue("taskUrlPatter", { nullable: true })
-  taskUrlPatter?: string;
-
-  @Field({ nullable: true })
-  @MapValue("taskUrlPatter", { nullable: true })
+  @MapValue("branchUrlPattern", { nullable: true })
   branchUrlPattern?: string;
 
   @Field(() => ProjectSetting, { nullable: true })
@@ -32,14 +28,14 @@ export class Project {
   members: ProjectMember[] = [];
 
   @Field(() => Date, { nullable: true })
-  @MapValue()
+  @MapValue("startDate", { nullable: true })
   startDate?: Date;
 
   @Field({ nullable: true })
-  @MapValue()
+  @MapValue("expectedEndDate", { nullable: true })
   expectedEndDate?: Date;
 
   @Field({ nullable: true })
-  @MapValue()
+  @MapValue("actualEndDate", { nullable: true })
   actualEndDate?: Date;
 }

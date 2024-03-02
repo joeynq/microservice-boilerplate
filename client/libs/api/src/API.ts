@@ -7,7 +7,7 @@ import axios, {
   RawAxiosResponseHeaders,
   isAxiosError,
 } from "axios";
-import { HttpErrorCode, TokenMethod, authorizationKey } from "./consts";
+import { HttpErrorCode, TokenMethod, authorizationKey } from "./consts.js";
 
 export interface APIResult<T> {
   abort: () => void;
@@ -74,7 +74,7 @@ export class API {
   protected async request<T>(
     config: AxiosRequestConfig,
   ): Promise<APIResult<T>> {
-    const source = CancelToken.source();
+    const source = axios.CancelToken.source();
     const signalKey = source.token;
     const signal = this.createAbortSignal(signalKey);
 

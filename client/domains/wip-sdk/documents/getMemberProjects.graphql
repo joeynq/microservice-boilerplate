@@ -1,0 +1,14 @@
+query getMemberProjects($filter: ProjectFilter) {
+  projects(filter: $filter) {
+    id
+    name
+    settings {
+      durationWk
+      startDow
+      planningDow
+      dailyMeetingAt
+      dailyMeetingDuration
+      defaultTotalPointsPerMember
+    }
+  }
+}

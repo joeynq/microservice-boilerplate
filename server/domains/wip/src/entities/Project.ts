@@ -16,13 +16,10 @@ export class Project extends Thing {
   name: string;
 
   @Property({ nullable: true })
-  taskUrlPatter?: string;
-
-  @Property({ nullable: true })
   branchUrlPattern?: string;
 
-  @Embedded({ entity: () => ProjectSetting, nullable: true })
-  settings?: ProjectSetting;
+  @Embedded({ entity: () => ProjectSetting })
+  settings: ProjectSetting;
 
   @OneToMany(() => Membership, (pm) => pm.project)
   memberships = new Collection<Membership>(this);

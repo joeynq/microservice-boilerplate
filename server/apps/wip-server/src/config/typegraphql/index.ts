@@ -1,14 +1,17 @@
-import "@tsed/typegraphql";
 import * as resolvers from "@graphql/wip/resolvers";
+import { UseGraphqlOptions } from "@module/graphql";
 
 const isProduction = process.env.NODE_ENV === "production";
 
-export const typegraphql: TsED.Configuration["typegraphql"] = {
-  default: {
-    path: "/graphql",
-    playground: !isProduction,
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-    resolvers: Object.values(resolvers),
+export const typegraphql: UseGraphqlOptions = {
+  playground: !isProduction,
+  resolvers: Object.values(resolvers),
+  jwtVerifyOptions: {
+    issuer: process.env.TOKEN_ISSUER as string,
+    audience: process.env.BASE_URL as string,
+  },
+  authChecker: ({ context }) => {
+    console.log("context", JSON.stringify(context));
+    return true;
   },
 };

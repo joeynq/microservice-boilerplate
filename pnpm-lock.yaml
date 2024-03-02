@@ -161,6 +161,9 @@ importers:
       react-dom:
         specifier: ^18.2.0
         version: 18.2.0(react@18.2.0)
+      react-hook-form:
+        specifier: ^7.49.2
+        version: 7.50.1(react@18.2.0)
       react-oidc-context:
         specifier: 3.0.0-beta.0
         version: 3.0.0-beta.0(oidc-client-ts@3.0.1)(react@18.2.0)
@@ -302,6 +305,9 @@ importers:
       graphql-codegen-typescript-validation-schema:
         specifier: ^0.12.1
         version: 0.12.1(graphql@16.8.1)
+      graphql-config:
+        specifier: ^5.0.3
+        version: 5.0.3(@types/node@20.11.20)(graphql@16.8.1)(typescript@5.3.3)
       graphql-request:
         specifier: ^6.1.0
         version: 6.1.0(graphql@16.8.1)
@@ -590,6 +596,9 @@ importers:
       '@module/express-server':
         specifier: workspace:*
         version: link:../../libs/express-server
+      '@module/graphql':
+        specifier: workspace:*
+        version: link:../../libs/graphql
       '@module/infra':
         specifier: workspace:*
         version: link:../../libs/infra
@@ -842,20 +851,50 @@ importers:
         specifier: workspace:*
         version: link:../../../shared/utils
       '@tsed/common':
-        specifier: ^7.53.0
+        specifier: ^7.61.0
         version: 7.61.2(@tsed/engines@7.61.2)(@tsed/logger-file@6.6.3)(@tsed/logger@6.6.3)(@tsed/openspec@7.61.2)
       '@tsed/di':
-        specifier: ^7.53.0
+        specifier: ^7.61.0
         version: 7.61.2(@tsed/core@7.61.2)(@tsed/logger@6.6.3)(@tsed/schema@7.61.2)
       '@tsed/platform-express':
-        specifier: ^7.53.0
+        specifier: ^7.61.0
         version: 7.61.2(@tsed/common@7.61.2)(@tsed/core@7.61.2)(@tsed/di@7.61.2)(@tsed/json-mapper@7.61.2)(@tsed/logger@6.6.3)(@tsed/openspec@7.61.2)(@tsed/schema@7.61.2)(@types/multer@1.4.11)(body-parser@1.20.2)(cross-env@7.0.3)(multer@1.4.5-lts.1)
       '@types/node':
         specifier: ^20.10.3
         version: 20.11.20
 
+  server/libs/graphql:
+    devDependencies:
+      '@graphql-tools/utils':
+        specifier: ^10.1.0
+        version: 10.1.0(graphql@16.8.1)
+      '@module/infra':
+        specifier: workspace:*
+        version: link:../infra
+      '@shared/utils':
+        specifier: workspace:*
+        version: link:../../../shared/utils
+      '@tsed/di':
+        specifier: ^7.61.0
+        version: 7.61.2(@tsed/core@7.61.2)(@tsed/logger@6.6.3)(@tsed/schema@7.61.2)
+      '@tsed/typegraphql':
+        specifier: ^7.61.0
+        version: 7.61.2(@tsed/common@7.61.2)(@tsed/core@7.61.2)(@tsed/di@7.61.2)(@tsed/logger@6.6.3)(apollo-datasource-rest@3.7.0)(apollo-datasource@3.3.2)(apollo-server-core@3.13.0)(class-validator@0.14.1)(graphql@16.8.1)(type-graphql@2.0.0-beta.6)
+      '@types/node':
+        specifier: ^20.10.3
+        version: 20.11.20
+      apollo-server-core:
+        specifier: ^3.13.0
+        version: 3.13.0(graphql@16.8.1)
+      type-graphql:
+        specifier: 2.0.0-beta.6
+        version: 2.0.0-beta.6(class-validator@0.14.1)(graphql-scalars@1.22.5)(graphql@16.8.1)
+
   server/libs/infra:
     dependencies:
+      jose:
+        specifier: ^5.2.2
+        version: 5.2.2
       node-fetch:
         specifier: ^3.3.2
         version: 3.3.2
@@ -9734,7 +9773,6 @@ packages:
 
   /jose@5.2.2:
     resolution: {integrity: sha512-/WByRr4jDcsKlvMd1dRJnPfS1GVO3WuKyaurJ/vvXcOaUQO8rnNObCQMlv/5uCceVQIq5Q4WLF44ohsdiTohdg==}
-    dev: true
 
   /js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -11627,7 +11665,6 @@ packages:
       react: ^16.8.0 || ^17 || ^18
     dependencies:
       react: 18.2.0
-    dev: true
 
   /react-is@16.13.1:
     resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}

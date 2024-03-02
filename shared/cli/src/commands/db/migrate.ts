@@ -29,10 +29,13 @@ export const migrate = async (domain: string, options: MigrateOptions) => {
     driver: PostgreSqlDriver,
     migrations: {
       snapshot: true,
-      pathTs: migrationsDir,
+      path: migrationsDir,
       emit: "js",
     },
   });
+
+  console.log(`Removing ${migrationsDir}...`);
+  await rimraf(migrationsDir);
 
   if (options.reset) {
     if (!options.yes) {
@@ -48,17 +51,16 @@ export const migrate = async (domain: string, options: MigrateOptions) => {
       }
     }
 
-    console.log(`Removing ${migrationsDir}...`);
-    await rimraf(migrationsDir);
-
     console.log("Resetting database...");
     await orm.schema.dropSchema();
     await orm.schema.createSchema();
   }
 
   const migrator = orm.getMigrator();
-  await migrator.createMigration();
+  const migration = await migrator.createMigration();
+  console.log(`Created migration: ${migrationsDir}/${migration.fileName}`);
   await migrator.up();
+  console.log("Migrations are done");
 
   await orm.close(true);
 };

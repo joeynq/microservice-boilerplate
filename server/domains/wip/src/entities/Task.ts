@@ -1,7 +1,7 @@
 import { Thing } from "@domain/shared";
-import { Entity, Enum, ManyToOne, Property } from "@mikro-orm/core";
-import { Membership } from "./Membership";
+import { Entity, Enum, ManyToOne, Property, type Ref } from "@mikro-orm/core";
 import { TaskStatus, TaskType } from "../value-objects/enums";
+import { Membership } from "./Membership";
 
 @Entity()
 export class Task extends Thing {
@@ -36,5 +36,5 @@ export class Task extends Thing {
   actualEndDate?: Date;
 
   @ManyToOne(() => Membership, { nullable: true })
-  assignee?: Membership;
+  assignee?: Ref<Membership>;
 }

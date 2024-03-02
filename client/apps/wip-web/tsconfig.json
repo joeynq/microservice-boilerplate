@@ -19,6 +19,9 @@
     },
     "noEmit": true,
     "skipLibCheck": true,
-    "skipDefaultLibCheck": true
+    "skipDefaultLibCheck": true,
+    "types": [
+      "graphql-request"
+    ]
   }
 }

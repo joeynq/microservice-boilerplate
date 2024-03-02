@@ -9,6 +9,7 @@ import {
 import { Project, ProjectSetting } from "../entities";
 import { IProjectService } from "../interfaces";
 import { MembershipStatus } from "../value-objects/enums";
+import { ProjectData } from "../dto";
 
 export class ProjectService
   extends BaseService<Project>
@@ -44,18 +45,27 @@ export class ProjectService
     });
   }
 
-  async createProject(name: string, ownerId: string): Promise<Project> {
+  async createProject(data: ProjectData): Promise<Project> {
     const project = this.createEntity({
-      name,
+      name: data.name,
       memberships: [
         {
           member: {
-            identifier: ownerId,
+            identifier: data.ownerId,
           },
           isOwner: true,
           isLead: true,
         },
       ],
+      settings: data.settings
+        ? {
+            pmsConnector: {
+              apiEndpoint: data.settings.pmsEndpoint,
+              provider: data.settings.pmsProvider,
+              taskUrlPattern: data.settings.taskUrlPattern,
+            },
+          }
+        : {},
     });
 
     await this.saveEntities(project);

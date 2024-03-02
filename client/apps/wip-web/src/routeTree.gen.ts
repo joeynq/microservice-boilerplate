@@ -11,22 +11,29 @@
 // Import Routes
 
 import { Route as rootRoute } from "./routes/__root"
-import { Route as LayoutImport } from "./routes/_layout"
-import { Route as LayoutIndexImport } from "./routes/_layout/index"
+import { Route as ProjectImport } from "./routes/_project"
+import { Route as BasicImport } from "./routes/_basic"
+import { Route as BasicIndexImport } from "./routes/_basic/index"
 import { Route as AuthCallbackImport } from "./routes/auth/callback"
-import { Route as LayoutSprintImport } from "./routes/_layout/sprint"
-import { Route as LayoutNewProjectImport } from "./routes/_layout/new-project"
+import { Route as ProjectSprintImport } from "./routes/_project/sprint"
+import { Route as BasicNewProjectImport } from "./routes/_basic/new-project"
+import { Route as ProjectProjectsProjectIdImport } from "./routes/_project/projects/$projectId"
 
 // Create/Update Routes
 
-const LayoutRoute = LayoutImport.update({
-  id: "/_layout",
+const ProjectRoute = ProjectImport.update({
+  id: "/_project",
   getParentRoute: () => rootRoute,
 } as any)
 
-const LayoutIndexRoute = LayoutIndexImport.update({
+const BasicRoute = BasicImport.update({
+  id: "/_basic",
+  getParentRoute: () => rootRoute,
+} as any)
+
+const BasicIndexRoute = BasicIndexImport.update({
   path: "/",
-  getParentRoute: () => LayoutRoute,
+  getParentRoute: () => BasicRoute,
 } as any)
 
 const AuthCallbackRoute = AuthCallbackImport.update({
@@ -34,39 +41,52 @@ const AuthCallbackRoute = AuthCallbackImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
-const LayoutSprintRoute = LayoutSprintImport.update({
+const ProjectSprintRoute = ProjectSprintImport.update({
   path: "/sprint",
-  getParentRoute: () => LayoutRoute,
+  getParentRoute: () => ProjectRoute,
 } as any)
 
-const LayoutNewProjectRoute = LayoutNewProjectImport.update({
+const BasicNewProjectRoute = BasicNewProjectImport.update({
   path: "/new-project",
-  getParentRoute: () => LayoutRoute,
+  getParentRoute: () => BasicRoute,
+} as any)
+
+const ProjectProjectsProjectIdRoute = ProjectProjectsProjectIdImport.update({
+  path: "/projects/$projectId",
+  getParentRoute: () => ProjectRoute,
 } as any)
 
 // Populate the FileRoutesByPath interface
 
 declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    "/_layout": {
-      preLoaderRoute: typeof LayoutImport
+    "/_basic": {
+      preLoaderRoute: typeof BasicImport
       parentRoute: typeof rootRoute
     }
-    "/_layout/new-project": {
-      preLoaderRoute: typeof LayoutNewProjectImport
-      parentRoute: typeof LayoutImport
+    "/_project": {
+      preLoaderRoute: typeof ProjectImport
+      parentRoute: typeof rootRoute
     }
-    "/_layout/sprint": {
-      preLoaderRoute: typeof LayoutSprintImport
-      parentRoute: typeof LayoutImport
+    "/_basic/new-project": {
+      preLoaderRoute: typeof BasicNewProjectImport
+      parentRoute: typeof BasicImport
+    }
+    "/_project/sprint": {
+      preLoaderRoute: typeof ProjectSprintImport
+      parentRoute: typeof ProjectImport
     }
     "/auth/callback": {
       preLoaderRoute: typeof AuthCallbackImport
       parentRoute: typeof rootRoute
     }
-    "/_layout/": {
-      preLoaderRoute: typeof LayoutIndexImport
-      parentRoute: typeof LayoutImport
+    "/_basic/": {
+      preLoaderRoute: typeof BasicIndexImport
+      parentRoute: typeof BasicImport
+    }
+    "/_project/projects/$projectId": {
+      preLoaderRoute: typeof ProjectProjectsProjectIdImport
+      parentRoute: typeof ProjectImport
     }
   }
 }
@@ -74,11 +94,8 @@ declare module "@tanstack/react-router" {
 // Create and export the route tree
 
 export const routeTree = rootRoute.addChildren([
-  LayoutRoute.addChildren([
-    LayoutNewProjectRoute,
-    LayoutSprintRoute,
-    LayoutIndexRoute,
-  ]),
+  BasicRoute.addChildren([BasicNewProjectRoute, BasicIndexRoute]),
+  ProjectRoute.addChildren([ProjectSprintRoute, ProjectProjectsProjectIdRoute]),
   AuthCallbackRoute,
 ])
 

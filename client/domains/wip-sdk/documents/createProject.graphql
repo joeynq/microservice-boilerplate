@@ -1,0 +1,17 @@
+mutation createProject($input: ProjectCreate!) {
+  createProject(payload: $input) {
+    id
+    name
+    settings {
+      durationWk
+      startDow
+      planningDow
+      dailyMeetingAt
+      dailyMeetingDuration
+      defaultTotalPointsPerMember
+    }
+    startDate
+    expectedEndDate
+    actualEndDate
+  }
+}

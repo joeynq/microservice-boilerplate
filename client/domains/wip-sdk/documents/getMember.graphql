@@ -1,0 +1,9 @@
+query getMember($id: ID!) {
+  member(id: $id) {
+    id
+    firstName
+    lastName
+    email
+    position
+  }
+}

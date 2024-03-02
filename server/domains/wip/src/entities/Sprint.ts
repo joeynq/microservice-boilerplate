@@ -1,11 +1,11 @@
 import { Thing } from "@domain/shared";
-import { Entity, ManyToOne, Property } from "@mikro-orm/core";
+import { Entity, ManyToOne, Property, type Ref } from "@mikro-orm/core";
 import { Project } from "./Project";
 
 @Entity()
 export class Sprint extends Thing {
   @ManyToOne(() => Project, { nullable: true, onDelete: "cascade" })
-  project: Project;
+  project: Ref<Project>;
 
   @Property()
   sprintNumber: number;

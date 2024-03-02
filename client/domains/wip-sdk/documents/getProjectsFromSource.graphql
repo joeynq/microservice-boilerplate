@@ -1,0 +1,6 @@
+query getProjectsFromSource($connector: String!, $init: ConnectorInit!) {
+  fetchProjects(connectorName: $connector, initials: $init) {
+    id
+    name
+  }
+}
