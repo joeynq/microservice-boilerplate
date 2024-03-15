@@ -1,5 +1,6 @@
 import { ISearchQuery } from "@domain/shared";
 import { IMembershipService, IProjectService } from "@domain/wip/interfaces";
+import { Project as ProjectEntity } from "@domain/wip/entities";
 import { InjectService } from "@module/infra";
 import { ResolverController } from "@tsed/typegraphql";
 import {
@@ -34,21 +35,27 @@ export class ProjectResolver {
     @Arg("paging", () => ProjectPaging, { nullable: true })
     paging?: ProjectPaging,
   ): Promise<Project[]> {
-    const queryFilter: NonNullable<ISearchQuery<Project>["filter"]> = {};
+    const queryFilter: NonNullable<ISearchQuery<ProjectEntity>["filter"]> = {};
     if (filter?.memberId) {
-      queryFilter.members = {
-        id: filter.memberId,
+      queryFilter.memberships = {
+        member: filter.memberId,
+      };
+    }
+    if (filter?.ownerId) {
+      queryFilter.memberships = {
+        member: filter.ownerId,
+        isOwner: true,
+      };
+    }
+    if (filter?.leaderId) {
+      queryFilter.memberships = {
+        member: filter.leaderId,
+        isLead: true,
       };
     }
 
     const [projects] = await this.projectService.search({
-      filter: {
-        memberships: {
-          member: filter?.memberId || filter?.ownerId || filter?.leaderId,
-          isOwner: filter?.ownerId ? true : undefined,
-          isLead: filter?.leaderId ? true : undefined,
-        },
-      },
+      filter: queryFilter,
       paging: {
         cursor: paging?.offset,
         limit: paging?.limit,

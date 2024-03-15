@@ -17,7 +17,7 @@ import { useMemo } from "react";
 import { DataTable } from "~/components/data-table/DataTable.js";
 import { tasks } from "~/data/tasks.js";
 
-export const Route = createFileRoute("/_project/sprint")({
+export const Route = createFileRoute("/_protected/_global/_project/sprint")({
   component: SprintPage,
 });
 

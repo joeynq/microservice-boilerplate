@@ -10,24 +10,25 @@ import {
   Title,
   UnstyledButton,
 } from "@mantine/core";
+import { getInitials } from "@shared/utils";
 import {
   IconBell,
-  IconDots,
+  IconChevronRight,
   IconLayoutKanban,
   IconPlus,
   IconTarget,
 } from "@tabler/icons-react";
-import Logo from "../../assets/Logo-sm.svg?react";
-import { NavItem } from "../navigation/NavItem.js";
-import { UserProfile } from "./DashboardLayout.js";
 import { Link } from "@tanstack/react-router";
-import { getInitialFromFullName } from "@shared/utils";
+import Logo from "~/assets/Logo-sm.svg?react";
+import { projectStore } from "~/stores/project.store.js";
+import { userStore } from "~/stores/user.store.js";
+import { NavItem } from "../navigation/NavItem.js";
 
-export interface HeaderProps {
-  profile?: UserProfile;
-}
+export interface HeaderProps {}
 
-export const Header = ({ profile }: HeaderProps) => {
+export const Header = () => {
+  const projects = projectStore.useProjects();
+  const user = userStore.useUser();
   return (
     <Box component="header" className="bg-white">
       <Flex className="p-4" gap={16}>
@@ -42,16 +43,27 @@ export const Header = ({ profile }: HeaderProps) => {
           <Menu withArrow position="bottom-end">
             <Menu.Target>
               <ActionIcon variant="light">
-                <IconDots className="w-4 h-4" />
+                <IconChevronRight className="w-4 h-4" />
               </ActionIcon>
             </Menu.Target>
 
             <Menu.Dropdown>
-              <Menu.Item leftSection={<IconPlus className="w-4 h-4" />}>
+              {projects.map((project) => (
+                <Menu.Item
+                  key={project.id}
+                  component={Link}
+                  to={`/projects/${project.id}`}
+                >
+                  {project.name}
+                </Menu.Item>
+              ))}
+              <Menu.Item
+                leftSection={<IconPlus className="w-4 h-4" />}
+                component={Link}
+                to="/new-project"
+              >
                 Add project
               </Menu.Item>
-
-              {/* Other items ... */}
             </Menu.Dropdown>
           </Menu>
         </Group>
@@ -91,7 +103,7 @@ export const Header = ({ profile }: HeaderProps) => {
           </Flex>
         </ScrollArea>
         <Divider orientation="vertical" />
-        {profile && (
+        {user && (
           <Group className="shrink-0">
             <ActionIcon variant="light">
               <IconBell className="w-4 h-4" />
@@ -99,9 +111,7 @@ export const Header = ({ profile }: HeaderProps) => {
             <Menu withArrow position="bottom-end">
               <Menu.Target>
                 <UnstyledButton>
-                  <Avatar src={profile.avatar}>
-                    {getInitialFromFullName(profile.name)}
-                  </Avatar>
+                  <Avatar>{getInitials(user.firstName, user.lastName)}</Avatar>
                 </UnstyledButton>
               </Menu.Target>
               <Menu.Dropdown>

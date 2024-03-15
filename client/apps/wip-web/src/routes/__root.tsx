@@ -1,7 +1,13 @@
-import { Outlet, createRootRoute } from "@tanstack/react-router";
+import { GetMemberProjectsQuery, Member } from "@sdk/wip";
+import { Outlet, createRootRouteWithContext } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/router-devtools";
 
-export const Route = createRootRoute({
+export type AppContext = {
+  user: Member;
+  projects: GetMemberProjectsQuery["projects"];
+};
+
+export const Route = createRootRouteWithContext<AppContext>()({
   component: RootComponent,
 });
 

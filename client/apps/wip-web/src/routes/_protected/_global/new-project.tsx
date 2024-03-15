@@ -11,8 +11,9 @@ import { IconCheck } from "@tabler/icons-react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { projectService } from "~/services/project.service.js";
+import { projectStore } from "~/stores/project.store.js";
 
-export const Route = createFileRoute("/_basic/new-project")({
+export const Route = createFileRoute("/_protected/_global/new-project")({
   component: NewProjectPage,
 });
 
@@ -20,12 +21,18 @@ function NewProjectPage() {
   const { register, handleSubmit } = useForm<ProjectCreate>({});
 
   const navigate = useNavigate();
+  const addProject = projectStore.useAddProject();
 
   const createProject = async (project: ProjectCreate) => {
-    const { id } = await projectService.createProject(project);
+    const created = await projectService.createProject(project);
+    addProject({
+      id: created.id,
+      name: created.name,
+      settings: created.settings,
+    });
     navigate({
-      from: "/_basic/new-project",
-      to: `/projects/${id}`,
+      from: "/_protected/_global/new-project",
+      to: `/projects/${created.id}`,
     });
   };
 

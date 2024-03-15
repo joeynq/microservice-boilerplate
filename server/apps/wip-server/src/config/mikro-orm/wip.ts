@@ -15,4 +15,5 @@ export default defineConfig({
   entities: domainWip.entities,
   clientUrl: process.env.DATABASE_URL,
   driver: PostgreSqlDriver,
+  debug: true,
 });

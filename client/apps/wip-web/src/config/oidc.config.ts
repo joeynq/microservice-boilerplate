@@ -11,6 +11,7 @@ const configuration: AuthProviderNoUserManagerProps = {
   extraTokenParams: {
     resource: import.meta.env.VITE_WIP_API_URL,
   },
+  automaticSilentRenew: false,
   userStore: new WebStorageStateStore({
     store:
       typeof window !== "undefined"

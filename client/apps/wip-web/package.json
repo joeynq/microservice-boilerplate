@@ -20,6 +20,7 @@
     "@tanstack/router-devtools": "^1.14.6",
     "@ui/auth": "workspace:*",
     "@ui/mantine": "workspace:*",
+    "auto-zustand-selectors-hook": "^2.0.0",
     "clsx": "^2.1.0",
     "graphql-request": "^6.1.0",
     "isbot": "^3.7.1",

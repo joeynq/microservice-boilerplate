@@ -11,29 +11,20 @@
 // Import Routes
 
 import { Route as rootRoute } from "./routes/__root"
-import { Route as ProjectImport } from "./routes/_project"
-import { Route as BasicImport } from "./routes/_basic"
-import { Route as BasicIndexImport } from "./routes/_basic/index"
+import { Route as ProtectedImport } from "./routes/_protected"
 import { Route as AuthCallbackImport } from "./routes/auth/callback"
-import { Route as ProjectSprintImport } from "./routes/_project/sprint"
-import { Route as BasicNewProjectImport } from "./routes/_basic/new-project"
-import { Route as ProjectProjectsProjectIdImport } from "./routes/_project/projects/$projectId"
+import { Route as ProtectedGlobalImport } from "./routes/_protected/_global"
+import { Route as ProtectedGlobalIndexImport } from "./routes/_protected/_global/index"
+import { Route as ProtectedGlobalNewProjectImport } from "./routes/_protected/_global/new-project"
+import { Route as ProtectedGlobalProjectImport } from "./routes/_protected/_global/_project"
+import { Route as ProtectedGlobalProjectSprintImport } from "./routes/_protected/_global/_project/sprint"
+import { Route as ProtectedGlobalProjectProjectsProjectIdImport } from "./routes/_protected/_global/_project/projects/$projectId"
 
 // Create/Update Routes
 
-const ProjectRoute = ProjectImport.update({
-  id: "/_project",
+const ProtectedRoute = ProtectedImport.update({
+  id: "/_protected",
   getParentRoute: () => rootRoute,
-} as any)
-
-const BasicRoute = BasicImport.update({
-  id: "/_basic",
-  getParentRoute: () => rootRoute,
-} as any)
-
-const BasicIndexRoute = BasicIndexImport.update({
-  path: "/",
-  getParentRoute: () => BasicRoute,
 } as any)
 
 const AuthCallbackRoute = AuthCallbackImport.update({
@@ -41,52 +32,73 @@ const AuthCallbackRoute = AuthCallbackImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
-const ProjectSprintRoute = ProjectSprintImport.update({
-  path: "/sprint",
-  getParentRoute: () => ProjectRoute,
+const ProtectedGlobalRoute = ProtectedGlobalImport.update({
+  id: "/_global",
+  getParentRoute: () => ProtectedRoute,
 } as any)
 
-const BasicNewProjectRoute = BasicNewProjectImport.update({
+const ProtectedGlobalIndexRoute = ProtectedGlobalIndexImport.update({
+  path: "/",
+  getParentRoute: () => ProtectedGlobalRoute,
+} as any)
+
+const ProtectedGlobalNewProjectRoute = ProtectedGlobalNewProjectImport.update({
   path: "/new-project",
-  getParentRoute: () => BasicRoute,
+  getParentRoute: () => ProtectedGlobalRoute,
 } as any)
 
-const ProjectProjectsProjectIdRoute = ProjectProjectsProjectIdImport.update({
-  path: "/projects/$projectId",
-  getParentRoute: () => ProjectRoute,
+const ProtectedGlobalProjectRoute = ProtectedGlobalProjectImport.update({
+  id: "/_project",
+  getParentRoute: () => ProtectedGlobalRoute,
 } as any)
+
+const ProtectedGlobalProjectSprintRoute =
+  ProtectedGlobalProjectSprintImport.update({
+    path: "/sprint",
+    getParentRoute: () => ProtectedGlobalProjectRoute,
+  } as any)
+
+const ProtectedGlobalProjectProjectsProjectIdRoute =
+  ProtectedGlobalProjectProjectsProjectIdImport.update({
+    path: "/projects/$projectId",
+    getParentRoute: () => ProtectedGlobalProjectRoute,
+  } as any)
 
 // Populate the FileRoutesByPath interface
 
 declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    "/_basic": {
-      preLoaderRoute: typeof BasicImport
+    "/_protected": {
+      preLoaderRoute: typeof ProtectedImport
       parentRoute: typeof rootRoute
     }
-    "/_project": {
-      preLoaderRoute: typeof ProjectImport
-      parentRoute: typeof rootRoute
-    }
-    "/_basic/new-project": {
-      preLoaderRoute: typeof BasicNewProjectImport
-      parentRoute: typeof BasicImport
-    }
-    "/_project/sprint": {
-      preLoaderRoute: typeof ProjectSprintImport
-      parentRoute: typeof ProjectImport
+    "/_protected/_global": {
+      preLoaderRoute: typeof ProtectedGlobalImport
+      parentRoute: typeof ProtectedImport
     }
     "/auth/callback": {
       preLoaderRoute: typeof AuthCallbackImport
       parentRoute: typeof rootRoute
     }
-    "/_basic/": {
-      preLoaderRoute: typeof BasicIndexImport
-      parentRoute: typeof BasicImport
+    "/_protected/_global/_project": {
+      preLoaderRoute: typeof ProtectedGlobalProjectImport
+      parentRoute: typeof ProtectedGlobalImport
     }
-    "/_project/projects/$projectId": {
-      preLoaderRoute: typeof ProjectProjectsProjectIdImport
-      parentRoute: typeof ProjectImport
+    "/_protected/_global/new-project": {
+      preLoaderRoute: typeof ProtectedGlobalNewProjectImport
+      parentRoute: typeof ProtectedGlobalImport
+    }
+    "/_protected/_global/": {
+      preLoaderRoute: typeof ProtectedGlobalIndexImport
+      parentRoute: typeof ProtectedGlobalImport
+    }
+    "/_protected/_global/_project/sprint": {
+      preLoaderRoute: typeof ProtectedGlobalProjectSprintImport
+      parentRoute: typeof ProtectedGlobalProjectImport
+    }
+    "/_protected/_global/_project/projects/$projectId": {
+      preLoaderRoute: typeof ProtectedGlobalProjectProjectsProjectIdImport
+      parentRoute: typeof ProtectedGlobalProjectImport
     }
   }
 }
@@ -94,8 +106,16 @@ declare module "@tanstack/react-router" {
 // Create and export the route tree
 
 export const routeTree = rootRoute.addChildren([
-  BasicRoute.addChildren([BasicNewProjectRoute, BasicIndexRoute]),
-  ProjectRoute.addChildren([ProjectSprintRoute, ProjectProjectsProjectIdRoute]),
+  ProtectedRoute.addChildren([
+    ProtectedGlobalRoute.addChildren([
+      ProtectedGlobalProjectRoute.addChildren([
+        ProtectedGlobalProjectSprintRoute,
+        ProtectedGlobalProjectProjectsProjectIdRoute,
+      ]),
+      ProtectedGlobalNewProjectRoute,
+      ProtectedGlobalIndexRoute,
+    ]),
+  ]),
   AuthCallbackRoute,
 ])
 

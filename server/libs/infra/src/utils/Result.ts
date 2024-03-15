@@ -1,17 +1,18 @@
 import {
   IManyResult,
   IPaginationResult,
+  ISingleResult,
   ManyResult,
   PaginationResult,
   SingleResult,
 } from "../models";
 
 export class Result {
-  static single<T>(data: T) {
+  static single<T>(data: T): ISingleResult<T> {
     return new SingleResult(data);
   }
 
-  static empty() {
+  static empty(): void {
     return undefined;
   }
 

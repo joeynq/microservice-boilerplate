@@ -140,6 +140,9 @@ importers:
       '@ui/mantine':
         specifier: workspace:*
         version: link:../../libs/mantine
+      auto-zustand-selectors-hook:
+        specifier: ^2.0.0
+        version: 2.0.0(zustand@4.5.1)
       clsx:
         specifier: ^2.1.0
         version: 2.1.0
@@ -6306,6 +6309,15 @@ packages:
     resolution: {integrity: sha512-Hdw8qdNiqdJ8LqT0iK0sVzkFbzg6fhnQqqfWhBDxcHZvU75+B+ayzTy8x+k5Ix0Y92XOhOUlx74ps+bA6BeYMQ==}
     engines: {node: '>=8'}
     dev: true
+
+  /auto-zustand-selectors-hook@2.0.0(zustand@4.5.1):
+    resolution: {integrity: sha512-QPmI3PUgTW3np6coV+ffIP/yygYPvi8qWXezPW82u9cVLr79Tsf2TkH5/auFdhnL5iAyLOk4Sjk7XQwnmDsbSw==}
+    engines: {node: '>=14.0.0'}
+    peerDependencies:
+      zustand: '>=4'
+    dependencies:
+      zustand: 4.5.1(@types/react@18.2.58)(react@18.2.0)
+    dev: false
 
   /autoprefixer@10.4.17(postcss@8.4.35):
     resolution: {integrity: sha512-/cpVNRLSfhOtcGflT13P2794gVSgmPgTR+erw5ifnMLZb0UnSlkK4tquLmkd3BhA+nLo5tX8Cu0upUsGKvKbmg==}

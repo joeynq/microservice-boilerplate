@@ -14,7 +14,7 @@ const { MapTarget, MapValue } = AutoMap(MemberEntity, {
 @MapTarget()
 export class Member {
   @Field(() => ID)
-  @MapValue("identifier")
+  @MapValue("_id")
   id: string;
 
   @Field({ nullable: true })
