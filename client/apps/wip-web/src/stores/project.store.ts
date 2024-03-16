@@ -3,22 +3,32 @@ import { createSelectorHooks } from "auto-zustand-selectors-hook";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
+export type MemberProject = GetMemberProjectsQuery["projects"][number];
+
 interface ProjectState {
-  projects: GetMemberProjectsQuery["projects"];
-  saveProjects: (projects: GetMemberProjectsQuery["projects"]) => void;
-  addProject: (project: GetMemberProjectsQuery["projects"][0]) => void;
+  projects: MemberProject[];
+  currentProject?: MemberProject;
+  saveProjects: (projects: MemberProject[]) => void;
+  addProject: (project: MemberProject) => void;
+  setCurrentProject: (id: string) => void;
 }
 
 const store = create<ProjectState>()(
   devtools(
     (set) => ({
       projects: [],
+      currentProject: undefined,
       saveProjects: (projects) => {
         set({ projects });
       },
       addProject: (project) => {
         set((state) => ({
           projects: [...state.projects, project],
+        }));
+      },
+      setCurrentProject: (id) => {
+        set((state) => ({
+          currentProject: state.projects.find((project) => project.id === id),
         }));
       },
     }),

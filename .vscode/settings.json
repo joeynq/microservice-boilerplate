@@ -36,6 +36,7 @@
     "requestable",
     "RJSF",
     "signin",
+    "signout",
     "sirv",
     "sonarjs",
     "spreadsheetml",

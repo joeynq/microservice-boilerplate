@@ -3,24 +3,14 @@ import { PropsWithChildren } from "react";
 import { Header } from "./Header.js";
 import { Main } from "./Main.js";
 
-export interface UserProfile {
-  id: string;
-  name?: string;
-  email?: string;
-  avatar?: string;
-}
-
-export interface DashboardLayoutProps {
-  profile?: UserProfile;
-}
+export interface DashboardLayoutProps {}
 
 export const DashboardLayout = ({
   children,
-  profile,
 }: PropsWithChildren<DashboardLayoutProps>) => {
   return (
     <Stack className="h-screen pb-4 overflow-hidden bg-slate-50">
-      <Header profile={profile} />
+      <Header />
       <Main>{children}</Main>
     </Stack>
   );
